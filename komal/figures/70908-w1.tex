@@ -1,0 +1,21 @@
+% 70908, 2004
+\begin{tikzpicture}[scale=1]
+  % half-base 1.6, height 4.2
+  \coordinate (T) at (0,4.2); \coordinate (U) at (-1.6,0); \coordinate (V) at (1.6,0);
+  % incentre: r = 1.6*4.2/(1.6+sqrt(1.6^2+4.2^2))
+  \coordinate (I) at (0,1.102);
+  \coordinate (M) at (0,0);
+  \coordinate (P) at ($(T)!(I)!(U)$);
+  \coordinate (Q) at ($(T)!(I)!(V)$);
+  \draw[thick] (T) -- (U) -- (V) -- cycle;
+  \draw (I) -- (M) (I) -- (P) (I) -- (Q);
+  \node[left=2pt] at ($(T)!0.5!(P)$) {$a_1$};
+  \node[right=2pt] at ($(T)!0.5!(Q)$) {$a_1$};
+  \node[left=2pt] at ($(U)!0.5!(P)$) {$a_2$};
+  \node[right=2pt] at ($(V)!0.5!(Q)$) {$a_2$};
+  \node[below] at ($(U)!0.5!(M)$) {$a_2$};
+  \node[below] at ($(V)!0.5!(M)$) {$a_2$};
+  \node[above=0pt] at ($(I)!0.55!(P)$) {$r$};
+  \node[above=0pt] at ($(I)!0.55!(Q)$) {$r$};
+  \node[right] at ($(I)!0.55!(M)$) {$r$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% 75550, 2014
+\begin{tikzpicture}
+  % a = 1.5, b = 2.65; the cuts meet on the base at distance b from the left end
+  \draw (0,1.5) -- (0,0) -- (4.15,0) -- (4.15,2.65) -- (1.5,2.65) -- (1.5,1.5);
+  \draw[thin, gray] (0,1.5) -- (1.5,1.5) -- (1.5,0);
+  \draw[thick] (0,1.5) -- (2.65,0) -- (4.15,2.65);
+  \node[left] at (0,0.75) {$a$};
+  \node[above] at (0.75,1.5) {$a$};
+  \node[above] at (2.825,2.65) {$b$};
+  \node[right] at (4.15,1.325) {$b$};
+  \node[below] at (3.4,0) {$a$};
+  \node[below left=-1pt] at (1.1,0.877) {$c$};
+  \node[above left=-1pt] at (3.4,1.325) {$c$};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% 73912, 2010
+\begin{tikzpicture}[scale=0.65,line join=round]
+  \foreach \x in {-1,1} \foreach \y in {-1,1} \draw (\x,\y) circle[radius=1];
+  \draw (-1,2) -- (1,2) arc[start angle=90,end angle=0,radius=1]
+    -- (2,-1) arc[start angle=0,end angle=-90,radius=1]
+    -- (-1,-2) arc[start angle=270,end angle=180,radius=1]
+    -- (-2,1) arc[start angle=180,end angle=90,radius=1] -- cycle;
+  % second arrangement: centres form a rhombus with a 60 degree angle
+  \begin{scope}[shift={(4.9,-0.866)}]
+    \foreach \x/\y in {0/0, 2/0, -1/1.7321, 1/1.7321} \draw (\x,\y) circle[radius=1];
+    \draw (-1,2.7321) -- (1,2.7321) arc[start angle=90,end angle=30,radius=1]
+      -- ($(2,0)+(30:1)$) arc[start angle=30,end angle=-90,radius=1]
+      -- (0,-1) arc[start angle=270,end angle=210,radius=1]
+      -- ($(-1,1.7321)+(210:1)$) arc[start angle=210,end angle=90,radius=1] -- cycle;
+  \end{scope}
+\end{tikzpicture}

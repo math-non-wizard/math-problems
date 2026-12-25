@@ -1,0 +1,14 @@
+% 72857, 2006
+\begin{tikzpicture}[scale=0.66]
+  \pgfmathsetmacro{\t}{tan(22.7)}
+  \pgfmathsetmacro{\c}{10.39}
+  \pgfmathsetmacro{\a}{2.14}
+  \pgfmathsetmacro{\x}{\a/\t}
+  \pgfmathsetmacro{\h}{\a*(1+\t)}
+  \pgfmathsetmacro{\z}{\c-\h*\t}
+  \pgfmathsetmacro{\b}{\a*\t}
+  \draw[thick] (0,0) -- (\c,0) -- ({\c*cos(22.7)*cos(22.7)},{\c*sin(22.7)*cos(22.7)}) -- cycle;
+  \draw (\x,0) rectangle ({\x+\a},\a);
+  \draw ({\x+\a},0) rectangle (\z,\h);
+  \draw (\z,0) rectangle ({\z+\b},\b);
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% 46738, 1971
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+  \draw (0,0) circle (2.8) (0,0) circle (1.36);
+  \draw (-2.8,0)--(2.8,0) (0,-2.8)--(0,2.8);
+  \foreach \a in {0,45,...,315} \draw[fill=white] (\a:2.8) circle (0.36);
+  \foreach \a in {0,90,180,270} \draw[fill=white] (\a:1.36) circle (0.36);
+\end{tikzpicture}

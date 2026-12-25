@@ -1,0 +1,23 @@
+% 71469, 2005
+\begin{tikzpicture}[x={(2.5cm,-0.28cm)}, y={(1.2cm,0.6cm)}, z={(0cm,2.6cm)}]
+  % unit cube: x along AB, y along AD, z along AE
+  \coordinate (A) at (0,0,0);
+  \coordinate (B) at (1,0,0);
+  \coordinate (C) at (1,1,0);
+  \coordinate (D) at (0,1,0);
+  \coordinate (E) at (0,0,1);
+  \coordinate (F) at (1,0,1);
+  \coordinate (G) at (1,1,1);
+  \coordinate (H) at (0,1,1);
+  \draw[thin, dashed] (A) -- (D) -- (C) (D) -- (H);
+  \draw (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle;
+  \draw (E) -- (F) -- (G) (B) -- (F);
+  \node[left] at (A) {$A$};
+  \node[below] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[above left=-1pt] at (D) {$D$};
+  \node[left] at (E) {$E$};
+  \node[below left=-1pt] at (F) {$F$};
+  \node[right] at (G) {$G$};
+  \node[above] at (H) {$H$};
+\end{tikzpicture}

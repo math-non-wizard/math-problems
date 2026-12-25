@@ -1,0 +1,13 @@
+% 73677, 2010
+% edge ratio 1 : 0.7 as in the original (not to scale with the data of the problem)
+\begin{tikzpicture}[scale=1.8,line join=round,
+    x={(1cm,-0.346cm)},y={(0.777cm,0.477cm)},z={(0cm,1.3cm)}]
+  \fill (1,0,0) -- (1.7,0,0) -- (1.7,1,0) -- (1,1,0) -- cycle;
+  \foreach \x/\y/\a in {0/0/1, 1/1/0.7} {
+    \begin{scope}[shift={(\x,\y,0)},scale=\a]
+      \draw[thin,dashed] (0,0,0) -- (0,1,0) -- (1,1,0) (0,1,0) -- (0,1,1);
+      \draw (0,0,0) -- (1,0,0) -- (1,1,0) -- (1,1,1) -- (0,1,1) -- (0,0,1) -- cycle;
+      \draw (0,0,1) -- (1,0,1) -- (1,1,1) (1,0,0) -- (1,0,1);
+    \end{scope}
+  }
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% 79761, 2025
+\begin{tikzpicture}[scale=0.55]
+\fill[gray!45] (5,8.6603) arc[start angle=120,end angle=150,radius=10] arc[start angle=210,end angle=240,radius=10]
+  arc[start angle=300,end angle=330,radius=10] arc[start angle=30,end angle=60,radius=10] -- cycle;
+\draw[thick] (0,0) rectangle (10,10);
+\draw[densely dashed] (10,0) arc[start angle=0,end angle=90,radius=10];
+\draw[densely dashed] (10,10) arc[start angle=90,end angle=180,radius=10];
+\draw[densely dashed] (0,10) arc[start angle=180,end angle=270,radius=10];
+\draw[densely dashed] (0,0) arc[start angle=270,end angle=360,radius=10];
+\foreach \p in {(5,8.6603),(1.3397,5),(5,1.3397),(8.6603,5)} \fill \p circle[radius=2pt];
+\node[above=2pt] at (5,8.6603) {$A$};
+\node[left=2pt] at (1.3397,5) {$B$};
+\node[below=2pt] at (5,1.3397) {$C$};
+\node[right=2pt] at (8.6603,5) {$D$};
+\end{tikzpicture}

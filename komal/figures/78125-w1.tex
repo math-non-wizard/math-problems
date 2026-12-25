@@ -1,0 +1,21 @@
+% 78125, 2021
+\begin{tikzpicture}[x=2.5cm, y=2.5cm]
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (60:1);
+  \coordinate (D) at (2.5874,0);
+  \coordinate (E) at (1.6637,0.3832);
+  \draw[thin] (B) -- (D) -- (C) (B) -- (E);
+  \draw[very thick] (A) -- (B) -- (C) -- cycle;
+  \draw ($(B)!0.13!(C)$) arc[start angle=120, end angle=30, radius=0.13];
+  \fill ($(B)+(75:0.07)$) circle[radius=0.7pt];
+  \foreach \p in {A,B,C,D,E} \fill (\p) circle[radius=1.6pt];
+  \node[below] at (A) {$A$};
+  \node[below] at (B) {$B$};
+  \node[left] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[above right=-1pt] at (E) {$E$};
+  \node[left] at ($(A)!0.5!(C)$) {$1$};
+  \node[right] at ($(B)!0.5!(C)$) {$1$};
+  \node[below] at ($(A)!0.5!(B)$) {$1$};
+  \node[above] at ($(C)!0.5!(E)$) {$x$};
+  \node[above] at ($(E)!0.5!(D)$) {$1$};
+\end{tikzpicture}

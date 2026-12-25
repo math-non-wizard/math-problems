@@ -1,0 +1,18 @@
+% 76664, 2017
+\begin{tikzpicture}[x=0.48cm,y=0.48cm]
+  % side of the rhombus: r + 6r + r, with r = 1
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (8,0);
+  \coordinate (Q) at (63.435:8);
+  \coordinate (R) at ($(P)+(Q)$);
+  \foreach \s/\a in {O/0, Q/0, O/63.435, P/63.435}
+    \draw[shift={(\s)},rotate=\a] (1,-0.5) rectangle (7,0.5);
+  \foreach \p in {O,P,Q,R} {
+    \draw (\p) circle (1);
+    \fill (\p) circle (1.6pt);
+  }
+  \draw[thin] (Q) -- ++(1,0);
+  \node[above] at ($(Q)+(0.5,-0.05)$) {$r$};
+  \node at ($(63.435:1.55)+(0.02,0)$) {$r$};
+  \node[left] at ($(63.435:4.3)+(153.435:0.55)$) {$6r$};
+\end{tikzpicture}

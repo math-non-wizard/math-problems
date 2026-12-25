@@ -1,0 +1,12 @@
+% Problem 352F
+\begin{tikzpicture}[scale=1.7]
+  \coordinate (A) at (140:1);
+  \coordinate (B) at (118:1);
+  \coordinate (P) at (244:1);
+  \coordinate (Q) at (293:1);
+  \coordinate (M) at (intersection of A--Q and B--P);
+  \draw[thick] (0,0) circle[radius=1];
+  \draw (A) -- (Q) (B) -- (P);
+  \foreach \p/\pos in {A/left,B/above,M/right,P/below,Q/below}
+    \node[point,label=\pos:$\p$] at (\p) {};
+\end{tikzpicture}

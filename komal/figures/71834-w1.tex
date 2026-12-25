@@ -1,0 +1,11 @@
+% 71834, 2006
+\begin{tikzpicture}[scale=0.45]
+  \newcommand{\crosscell}[3][]{\draw[thick,#1] (#2,#3) -- ++(1,0) -- ++(0,1) -- ++(1,0) -- ++(0,1)
+    -- ++(-1,0) -- ++(0,1) -- ++(-1,0) -- ++(0,-1) -- ++(-1,0) -- ++(0,-1) -- ++(1,0) -- cycle;}
+  \crosscell[fill=gray]{0}{0}
+  \foreach \x/\y in {1/2,-2/1,2/-1,-1/-2} {\crosscell{\x}{\y}}
+  \begin{scope}[xshift=8.5cm]
+    \crosscell[fill=gray]{0}{0}
+    \foreach \x/\y in {-1/2,2/1,-2/-1,1/-2} {\crosscell{\x}{\y}}
+  \end{scope}
+\end{tikzpicture}

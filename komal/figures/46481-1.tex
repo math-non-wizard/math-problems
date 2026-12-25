@@ -1,0 +1,9 @@
+% 46481, 1970
+\begin{tikzpicture}[x={(17.5mm,0mm)},y={(-1.99mm,-11.9mm)}]
+  % lattice coordinates: x along a horizontal line, y down the left side
+  \foreach \k in {1,2,3} \draw (0,\k)--(\k,\k);
+  \foreach \j in {0,...,3} {
+    \draw (\j,\j)--(\j,3.42);
+    \draw (0,\j)--({3.42-\j},3.42);
+  }
+\end{tikzpicture}

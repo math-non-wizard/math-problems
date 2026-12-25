@@ -1,0 +1,24 @@
+% 70471, 2002
+\begin{tikzpicture}[scale=1]
+  \coordinate (A) at (0,0); \coordinate (B) at (0.93,4.07);
+  \coordinate (C) at (4.52,3.17); \coordinate (D) at (4.52,-0.46);
+  \coordinate (P) at (2.93,1.56);
+  \coordinate (E) at (intersection of P--{$(P)+(C)-(B)$} and A--B);
+  \coordinate (F) at (intersection of P--{$(P)+(B)-(A)$} and B--C);
+  \coordinate (G) at (intersection of P--{$(P)+(D)-(A)$} and C--D);
+  \coordinate (H) at (intersection of P--{$(P)+(D)-(C)$} and A--D);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw ($(E)!-0.2!(P)$) -- ($(E)!1.9!(P)$);
+  \draw ($(F)!-0.08!(P)$) -- ($(F)!2.0!(P)$);
+  \draw ($(G)!-0.07!(P)$) -- ($(G)!2.65!(P)$);
+  \draw ($(H)!-0.2!(P)$) -- ($(H)!2.25!(P)$);
+  \node[below left=-1pt] at (A) {$A$};
+  \node[above left=-1pt] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[right] at (D) {$D$};
+  \node[above left] at (E) {$E$};
+  \node[above right] at (F) {$F$};
+  \node[above right=-1pt] at (G) {$G$};
+  \node[below right=-1pt] at (H) {$H$};
+  \node[below left] at (P) {$P$};
+\end{tikzpicture}

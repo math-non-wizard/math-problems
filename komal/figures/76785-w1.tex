@@ -1,0 +1,35 @@
+% 76785, 2017
+\begin{tikzpicture}[scale=3.6]
+  \def\d{0.222}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1,0);
+  \coordinate (C) at (1,1);
+  \coordinate (D) at (0,1);
+  \coordinate (P) at (0,-\d);
+  \coordinate (Q) at (1+\d,0);
+  \coordinate (R) at (1,1+\d);
+  \coordinate (S) at (-\d,1);
+  \coordinate (X) at (0.40,0);
+  % X is deliberately not the closing position, so X' differs from X
+  \coordinate (Y) at (intersection of P--X and B--C);
+  \coordinate (Z) at (intersection of Q--Y and C--D);
+  \coordinate (V) at (intersection of R--Z and D--A);
+  \coordinate (X') at (intersection of S--V and A--B);
+  \draw[thin] (-0.41,0) -- (A) (B) -- (1.40,0)  (-0.41,1) -- (D)
+              (0,-0.41) -- (A)  (1,1) -- (1,1.41);
+  \draw[thin] ($(P)!-0.5!(X)$) -- ($(P)!1.27!(Y)$);
+  \draw[thin] ($(Q)!-0.3!(Y)$) -- ($(Q)!1.3!(Z)$);
+  \draw[thin] ($(R)!-0.45!(Z)$) -- ($(R)!1.2!(V)$);
+  \draw[thin] ($(S)!-0.9!(V)$) -- ($(S)!1.35!(X')$);
+  \draw[very thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \foreach \p/\pos/\t in {A/left/A, B/below/B, C/right/C, D/above/D, X/below/X,
+      P/right/P, Q/above right/Q,
+      R/above left/R, S/above right/S}
+    {\fill (\p) circle (0.55pt); \node[\pos,inner sep=2.5pt] at (\p) {$\t$};}
+  \foreach \p in {Y,Z,V} \fill (\p) circle (0.55pt);
+  \node[right,inner sep=3.5pt,yshift=-2pt] at (Y) {$Y$};
+  \node[above,inner sep=3pt,xshift=1.5pt] at (Z) {$Z$};
+  \node[right,inner sep=3.5pt,yshift=-2pt] at (V) {$V$};
+  \fill (X') circle (0.55pt);
+  \node[above right,inner sep=2.5pt] at (X') {$X'$};
+\end{tikzpicture}

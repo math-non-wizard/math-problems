@@ -1,0 +1,19 @@
+% 78344, 2021
+\begin{tikzpicture}[x=0.037cm,y=0.037cm, line join=round, line cap=round]
+\coordinate (A) at (0,0);
+\coordinate (B) at (43,-22);
+\coordinate (D) at (59,17);
+\coordinate (C) at ($(B)+(D)$);
+\foreach \P in {A,B,C,D} {\coordinate (\P1) at ($(\P)+(-3,73)$);}
+\coordinate (E) at (A1); \coordinate (F) at (B1); \coordinate (G) at (C1); \coordinate (H) at (D1);
+\draw[thin,dashed] (A)--(D)--(C) (D)--(H);
+\draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+\node[left] at (A) {$A$};
+\node[below left=-1pt] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[above right=-1pt] at (D) {$D$};
+\node[left] at (E) {$E$};
+\node[below left=-1pt] at (F) {$F$};
+\node[right] at (G) {$G$};
+\node[above] at (H) {$H$};
+\end{tikzpicture}

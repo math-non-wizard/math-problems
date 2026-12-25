@@ -1,0 +1,15 @@
+% 76805, 2017
+\begin{tikzpicture}[scale=2.5]
+  \def\c{0.92388}
+  \def\s{0.382683}
+  \def\m{0.541196}
+  \draw[dashed,thin] (0,0) circle (1);
+  % the eight chords of the star {8/3}
+  \draw[dashed,thin] (-\c,\s) -- (\c,\s)  (-\c,-\s) -- (\c,-\s)
+    (\s,\c) -- (\s,-\c)  (-\s,\c) -- (-\s,-\c)
+    (\s,\c) -- (-\c,-\s)  (-\s,\c) -- (\c,-\s)
+    (\c,\s) -- (-\s,-\c)  (-\c,\s) -- (\s,-\c);
+  \draw[very thick] (-\s,\c) -- (0,\m) -- (\s,\c) -- (\s,\s) -- (\c,\s) -- (\m,0)
+    -- (\c,-\s) -- (\s,-\s) -- (\s,-\c) -- (0,-\m) -- (-\s,-\c) -- (-\s,-\s)
+    -- (-\c,-\s) -- (-\m,0) -- (-\c,\s) -- (-\s,\s) -- cycle;
+\end{tikzpicture}

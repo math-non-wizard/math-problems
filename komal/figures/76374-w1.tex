@@ -1,0 +1,19 @@
+% 76374, 2016
+\begin{tikzpicture}[x=1.9cm,y=1.9cm,line join=bevel]
+% left: star on the vertices, small star on the side midpoints of the inner hexagon
+\fill[gray!70] (30:0) +(90:0.28868) -- +(150:0.28868) -- +(210:0.28868)
+  -- +(270:0.28868) -- +(330:0.28868) -- +(30:0.28868) -- cycle;
+\draw (0:1) -- (60:1) -- (120:1) -- (180:1) -- (240:1) -- (300:1) -- cycle;
+\foreach \a in {0,60} {
+  \draw (\a:1) -- (\a+120:1) -- (\a+240:1) -- cycle;
+  \draw (\a:0.5) -- (\a+120:0.5) -- (\a+240:0.5) -- cycle;
+}
+% right: star on the side midpoints, small star on the vertices of the inner hexagon
+\begin{scope}[shift={(2.6,0)}]
+\fill[gray!70] (90:0.28868) -- (150:0.28868) -- (210:0.28868) -- (270:0.28868)
+  -- (330:0.28868) -- (30:0.28868) -- cycle;
+\draw (0:1) -- (60:1) -- (120:1) -- (180:1) -- (240:1) -- (300:1) -- cycle;
+\foreach \a in {30,90} \draw (\a:0.86603) -- (\a+120:0.86603) -- (\a+240:0.86603) -- cycle;
+\foreach \a in {0,60} \draw (\a:0.5) -- (\a+120:0.5) -- (\a+240:0.5) -- cycle;
+\end{scope}
+\end{tikzpicture}

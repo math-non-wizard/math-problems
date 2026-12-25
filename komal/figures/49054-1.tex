@@ -1,0 +1,49 @@
+% 49054, 1969
+\begin{tikzpicture}[x=0.095mm,y=0.095mm,every node/.style={font=\small,inner sep=2pt}]
+  \def\w{660}\def\xo{275}\def\a{260}\def\b{240}\def\c{75}\def\d{263}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (\w,0);
+  \coordinate (E) at (\xo,0);
+  \coordinate (K) at (0,\d);
+  \coordinate (L) at (0,\d+\c);
+  \coordinate (M) at (0,\d+\c+\b);
+  \coordinate (C) at (0,\d+\c+\b+\a);
+  \coordinate (D) at ($(B)+(C)$);
+  \coordinate (F) at ($(E)+(C)$);
+  \coordinate (Gp) at (intersection of D--M and E--F);
+  \coordinate (G) at ($(B)!(Gp)!(D)$);
+  \coordinate (Hp) at (intersection of G--L and E--F);
+  \coordinate (H) at ($(B)!(Hp)!(D)$);
+  \coordinate (J) at (intersection of H--K and E--F);
+  \draw (A)--(B)--(D)--(C)--cycle (E)--(F) (M)--(D) (L)--(G) (K)--(H);
+  \draw[dashed] (Gp)--(G) (Hp)--(H);
+  \node[below left] at (A) {$A$};
+  \node[below] at ($(E)+(14,0)$) {$E$};
+  \node[below] at (B) {$B$};
+  \node[above left] at (C) {$C$};
+  \node[above] at (F) {$F$};
+  \node[above] at (D) {$D$};
+  \node[left] at (M) {$M$};
+  \node[left] at (L) {$L$};
+  \node[left] at (K) {$K$};
+  \node[above left=-1pt] at (Gp) {$G'$};
+  \node[above left=-1pt] at (Hp) {$H'$};
+  \node[above left=1pt] at (J) {$J$};
+  \node[right] at (G) {$G$};
+  \node[right] at (H) {$H$};
+  % braces: x, from, to, direction of the tip, label
+  \foreach \x/\u/\v/\t/\s/\l in {6/585/832/22/right/a, -12/364/552/-22/left/b, 6/270/332/18/right/c,
+      -12/10/245/-22/left/d, 281/10/{\d+(\xo/\w)*(\c+(\xo/\w)*(\b+(\xo/\w)*\a))-12}/24/right/{f(x_0)}} {
+    \pgfmathsetmacro{\uu}{\u}
+    \pgfmathsetmacro{\vv}{\v}
+    \pgfmathsetmacro{\m}{(\uu+\vv)/2}
+    \draw[thin] (\x,\uu) .. controls +(\t,0) and +(0,-22) .. (\x+\t/2,\uu+24) -- (\x+\t/2,\m-18)
+      .. controls +(0,12) and +(-\t/3,0) .. (\x+\t,\m) .. controls +(-\t/3,0) and +(0,-12) .. (\x+\t/2,\m+18)
+      -- (\x+\t/2,\vv-24) .. controls +(0,22) and +(\t,0) .. (\x,\vv);
+    \node[\s] at (\x+\t,\m) {$\l$};
+  }
+  \draw[thin] (10,-8) .. controls +(0,-22) and +(-22,0) .. (34,-19) -- (119,-19)
+    .. controls +(12,0) and +(0,8) .. (137,-30) .. controls +(0,8) and +(-12,0) .. (155,-19)
+    -- (240,-19) .. controls +(22,0) and +(0,-22) .. (264,-8);
+  \node[below] at (137,-30) {$x_0$};
+\end{tikzpicture}

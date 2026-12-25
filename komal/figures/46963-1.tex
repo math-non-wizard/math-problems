@@ -1,0 +1,9 @@
+% 46963, 1989
+\begin{tikzpicture}[scale=1.5]
+\coordinate (O) at (0,0); \coordinate (B) at (1.8,0); \coordinate (A) at (0,3.0);
+\coordinate (T) at (0,3.499);
+\draw[thick] (0,4.4) -- (O) -- (3.2,0);
+\draw[thick] (A) -- (B);
+\foreach \p in {A,B,T} \filldraw[fill=white] (\p) circle (2pt);
+\node[left=2pt] at (T) {$T$}; \node[left=2pt] at (A) {$A$}; \node[below left] at (O) {$O$}; \node[below=2pt] at (B) {$B$};
+\end{tikzpicture}

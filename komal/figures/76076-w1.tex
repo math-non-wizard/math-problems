@@ -1,0 +1,14 @@
+% 76076, 2015
+\begin{tikzpicture}[x=5.5mm,y=5.5mm,v/.style={circle,fill,inner sep=1.5pt}]
+\coordinate (A) at (-3,3); \coordinate (B) at (3,3);
+\coordinate (C) at (-3,-3); \coordinate (D) at (3,-3); \coordinate (R) at (6,0);
+\coordinate (a) at (-1,1); \coordinate (b) at (1,1);
+\coordinate (c) at (-1,-1); \coordinate (d) at (1,-1);
+\coordinate (X) at (-5,1); \coordinate (E) at (-5,-1);
+\draw (X) -- (A) -- (B) -- (R) -- (D) -- (C) -- (E) (A) -- (C) (B) -- (D)
+  (A) -- (a) (B) -- (b) (C) -- (c) (D) -- (d);
+\draw (0,0) circle (1.41421);
+\foreach \p in {A,B,C,D,R,a,b,c,d,X,E} \node[v] at (\p) {};
+\node[left] at (X) {Exit};
+\node[left] at (E) {Entrance};
+\end{tikzpicture}

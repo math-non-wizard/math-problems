@@ -1,0 +1,11 @@
+% 48145, 1967
+\begin{tikzpicture}[scale=1.75,line width=2pt,line join=round,line cap=round]
+  \draw (0:2)--(60:2)--(120:2)--(180:2)--(240:2)--(300:2)--cycle;
+  % six spokes to the inner points
+  \foreach \a in {0,60,...,300} \draw (0,0)--(\a:1);
+  % every inner point to the two neighbouring side midpoints
+  \foreach \a in {0,60,...,300}
+    \draw ({\a+30}:{sqrt(3)})--(\a:1)--({\a-30}:{sqrt(3)});
+  % alternate inner points also to the hexagon vertex
+  \foreach \a in {0,120,240} \draw (\a:1)--(\a:2);
+\end{tikzpicture}

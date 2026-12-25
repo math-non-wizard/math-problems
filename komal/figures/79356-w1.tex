@@ -1,0 +1,24 @@
+% 79356, 2024
+\begin{tikzpicture}[x=0.27cm,y=0.27cm]
+  % ABCD has side 6, the small squares have side 5, so D, E, L are collinear
+  \coordinate (A) at (0,0);   \coordinate (B) at (6,0);
+  \coordinate (C) at (6,6);   \coordinate (D) at (0,6);
+  \coordinate (E) at (6,5);   \coordinate (F) at (11,0);
+  \coordinate (G) at (11,5);  \coordinate (K) at (16,0);
+  \coordinate (L) at (36,0);
+  \coordinate (H) at (intersection of D--K and B--C);
+  \fill[gray!55] (D) -- (E) -- (H) -- cycle;
+  \fill[gray!20] (H) -- (K) -- (L) -- (E) -- cycle;
+  \draw (A) -- (L) (A) -- (D) -- (C) -- (B) (E) -- (36,5);
+  \foreach \x in {11,16,...,36} \draw (\x,0) -- (\x,5);
+  \draw (D) -- (E) -- (L) (D) -- (K);
+  \foreach \p in {A,B,C,D,E,F,G,H,K,L} \fill (\p) circle[radius=1.2pt];
+  \foreach \x in {16,21,26,31,36} \fill (\x,5) circle[radius=1.2pt];
+  \foreach \x in {21,26,31} \fill (\x,0) circle[radius=1.2pt];
+  \node[below] at (A) {$A$};  \node[below] at (B) {$B$};
+  \node[above] at (C) {$C$};  \node[above] at (D) {$D$};
+  \node[above right,inner sep=2pt] at (E) {$E$};
+  \node[below] at (F) {$F$};  \node[above] at (G) {$G$};
+  \node[below left,inner sep=2pt] at (H) {$H$};
+  \node[below] at (K) {$K$};  \node[below] at (L) {$L$};
+\end{tikzpicture}

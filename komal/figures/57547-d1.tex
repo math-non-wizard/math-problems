@@ -1,0 +1,10 @@
+% Problem 463F
+% The wavy line is the edge of the drawing sheet.
+\begin{tikzpicture}[scale=.75]
+  \draw plot[smooth] coordinates {(0,4.1) (.9,4.28) (1.9,4.2) (2.8,4.24) (3.6,4.14)
+    (4.2,4.24) (5,4.2) (5.9,4.15) (6.8,4.25) (7.5,4.2)};
+  \draw[thick] (2.2,0) node[left] {$M$} -- (3,4.2) node[below left,xshift=-3pt] {$P$}
+    (5.8,0) node[right] {$N$} -- (5.05,4.2) node[below right,xshift=3pt] {$R$};
+  \node[point,label=left:$D$] at (1.25,2.05) {};
+  \node[point,label=right:$C$] at (3.55,1.5) {};
+\end{tikzpicture}

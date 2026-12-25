@@ -1,0 +1,16 @@
+% 69564, 1999
+\begin{tikzpicture}[scale=0.9]
+\coordinate (C) at (0,0);
+\coordinate (B) at (3,0);
+\coordinate (A) at (0,2);
+\coordinate (D) at (5,3);
+\coordinate (E) at (2,5);
+\coordinate (F) at (3,-3);
+\coordinate (M) at (intersection of C--E and A--F);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (E) -- (D) -- (B);
+\draw (C) -- (0,-3) -- (F) -- (B);
+\draw[thin] (C) -- (E) (A) -- (F);
+\node[point] at (M) {};
+\node[right] at ($(M)+(0.04,0)$) {$M$};
+\end{tikzpicture}

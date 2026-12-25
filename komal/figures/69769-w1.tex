@@ -1,0 +1,8 @@
+% 69769, 1999
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) rectangle (5,5);
+\coordinate (M) at (0,0); \coordinate (N) at (1,0);
+\foreach \x in {1,...,5} \draw[thick] (M) -- (\x,5) -- (N);
+\foreach \x/\n in {0/P,1/A,2/B,3/C,4/D,5/E} \node[above] at (\x,5) {$\n$};
+\node[below] at (M) {$M$}; \node[below] at (N) {$N$};
+\end{tikzpicture}

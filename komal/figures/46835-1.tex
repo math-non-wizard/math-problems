@@ -1,0 +1,7 @@
+% 46835, 1979
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  \foreach \i in {0,...,5} \draw (\i,0) -- (\i,5) (0,\i) -- (5,\i);
+  \draw[very thick] (0,0) rectangle (5,5);
+  \foreach \t [count=\i from 0] in {a,b,c,d,e} \node at (5.45,4.5-\i) {$\t$};
+  \foreach \t [count=\i from 0] in {A,B,C,D,E} \node at (\i+0.5,-0.45) {$\t$};
+\end{tikzpicture}

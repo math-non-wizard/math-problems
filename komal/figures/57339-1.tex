@@ -1,0 +1,14 @@
+% Problem 255F
+\begin{tikzpicture}[scale=1.4]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.2,0);
+  \coordinate (C) at (0,2.06);
+  \coordinate (D) at ($(C)!.54!(B)$);
+  \coordinate (X) at ($(D)!1!90:(B)$); % DX is perpendicular to BC
+  \coordinate (E) at (intersection of D--X and A--B);
+  \coordinate (F) at (intersection of D--X and A--C);
+  \draw[thick] (A) -- (B) -- (C) -- (F);
+  \draw (D) -- (F);
+  \foreach \p/\pos in {A/left,B/right,C/above left,D/above right,E/below right,
+    F/below right} \node[point,label=\pos:$\p$] at (\p) {};
+\end{tikzpicture}

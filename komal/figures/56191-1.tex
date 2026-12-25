@@ -1,0 +1,11 @@
+% 56191, 1996
+\begin{tikzpicture}[]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2.4,0);
+\coordinate (C) at (3.5,0.8);
+\coordinate (D) at (1.1,0.8);
+\foreach \P/\Q in {A/E,B/F,C/G,D/H} \coordinate (\Q) at ($(\P)+(0,2.4)$);
+\foreach \P/\n in {A/1,B/0,C/0,D/0,E/0,F/0,G/0,H/0}
+  \node[circle,inner sep=1.5pt] (n\P) at (\P) {$\n$};
+\foreach \P/\Q in {A/B,B/C,C/D,D/A,E/F,F/G,G/H,H/E,A/E,B/F,C/G,D/H} \draw (n\P) -- (n\Q);
+\end{tikzpicture}

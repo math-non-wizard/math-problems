@@ -1,0 +1,8 @@
+% 75552, 2014
+\begin{tikzpicture}[x=1.2cm, y=1.04cm,
+    c/.style={circle, draw, fill=white, minimum size=6mm, inner sep=0pt}]
+  \draw (0,0) -- (3,0) -- (1.5,3) -- cycle (0.5,1) -- (2.5,1) (1,2) -- (2,0) (2,2) -- (1,0);
+  \foreach \r in {0,...,3} {
+    \foreach \k in {\r,...,3} \node[c] at ({\k-\r/2},\r) {};
+  }
+\end{tikzpicture}

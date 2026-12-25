@@ -1,0 +1,10 @@
+% 76242, 2016
+\begin{tikzpicture}[x=2.2cm,y=2.2cm,line join=bevel]
+% 12 division points; shared vertices at heights sqrt(3)-1 and 2-sqrt(3)
+\foreach \s in {1,-1} {
+  \filldraw[fill=gray!60] (0,\s) -- (60*\s:1) -- (0,\s*0.73205) -- (120*\s:1) -- cycle;
+  \filldraw[fill=gray!60] (0,\s*0.73205) -- (30*\s:1) -- (0,\s*0.26795) -- (150*\s:1) -- cycle;
+}
+\filldraw[fill=gray!60] (0,0.26795) -- (1,0) -- (0,-0.26795) -- (-1,0) -- cycle;
+\draw (0,0) circle (1);
+\end{tikzpicture}

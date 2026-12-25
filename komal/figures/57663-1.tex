@@ -1,0 +1,22 @@
+% Problem 579F
+\begin{tikzpicture}[scale=2]
+  \def\p{2.25} % x = AP; the radius is 1
+  \coordinate (A) at (0,0);
+  \coordinate (O) at (0,1);
+  \coordinate (P) at (\p,0);
+  \coordinate (B) at ({2*\p/(1+\p^2)},{2*\p^2/(1+\p^2)});
+  \coordinate (H) at (A |- B);
+  \coordinate (I) at (intersection of A--B and P--H);
+  \coordinate (Q) at (A |- I);
+  \coordinate (M) at ({sqrt(12)*\p/(3+\p^2)},{2*\p^2/(3+\p^2)});
+  \fill[pattern=north east lines] (A) -- (P) -- (B)
+    arc[start angle={2*atan(\p)-90},end angle=-90,radius=1];
+  \draw[thick] (O) circle[radius=1] (B) -- (P)
+    (-1.7,0) node[below] {$X$} -- (2.9,0) node[below] {$X$};
+  \draw (A) -- (0,2.6) node[below left] {$Z$} (A) -- (B) -- (H) -- (P) (Q) -- (M);
+  \path (A) -- node[below] {$x$} (P);
+  \foreach \p/\pos in {A/below,H/left,Q/left,O/left,B/above right,P/above right,
+    I/below} \node[point,label=\pos:$\p$] at (\p) {};
+  \node[point] at (M) {};
+  \node[above left,inner sep=0pt,shift={(-4pt,3pt)},font=\small] at (M) {$M$};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% 78459, 2022
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (255:1.932); \coordinate (B) at (285:1.932); \coordinate (C) at (315:1.932);
+\coordinate (D) at (345:1.932); \coordinate (E) at (15:1.932); \coordinate (F) at (45:1.932);
+\coordinate (G) at (75:1.932); \coordinate (H) at (105:1.932); \coordinate (I) at (135:1.932);
+\coordinate (J) at (165:1.932); \coordinate (K) at (195:1.932); \coordinate (L) at (225:1.932);
+\coordinate (P) at ($(B)+(0,1)$); \coordinate (Q) at ($(A)+(0,1)$);
+\coordinate (R) at ($(H)+(0,-1)$); \coordinate (S) at ($(G)+(0,-1)$);
+\draw (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--cycle;
+\draw (A)--(B)--(P)--(Q)--cycle;
+\draw (G)--(H)--(R)--(S)--cycle;
+\foreach \v in {A,B,C,D,E,F,G,H,I,J,K,L,P,Q,R,S} \fill (\v) circle (1pt);
+\node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below right] at (C) {$C$};
+\node[right] at (D) {$D$}; \node[right] at (E) {$E$}; \node[above right] at (F) {$F$};
+\node[above] at (G) {$G$}; \node[above] at (H) {$H$}; \node[above left] at (I) {$I$};
+\node[left] at (J) {$J$}; \node[left] at (K) {$K$}; \node[below left] at (L) {$L$};
+\node[above] at (P) {$P$}; \node[above] at (Q) {$Q$};
+\node[below] at (R) {$R$}; \node[below] at (S) {$S$};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% 79441, 2024
+\begin{tikzpicture}[scale=3]
+\coordinate (P1) at (95.265:1);
+\coordinate (P2) at (49.798:1);
+\coordinate (P3) at (-9.782:1);
+\coordinate (P4) at (-69.833:1);
+\coordinate (P5) at (229.798:1);
+\draw[thick] (0,0) circle[radius=1];
+\draw[thick] (P1)--(P2)--(P3)--(P4)--(P5)--cycle;
+\pic[draw,angle radius=5mm,pic text={$\cdot$},angle eccentricity=0.55] {angle=P5--P1--P2};
+\path (P1)--(P2) node[midway,below] {$5$};
+\path (P2)--(P3) node[midway,left] {$7$};
+\path (P3)--(P4) node[midway,above left] {$7$};
+\path (P4)--(P5) node[midway,above] {$7$};
+\path (P5)--(P1) node[midway,left] {$12$};
+\end{tikzpicture}

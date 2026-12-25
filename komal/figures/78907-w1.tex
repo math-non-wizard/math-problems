@@ -1,0 +1,15 @@
+% 78907, 2023
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+  % BM = 7, BC = 5, MA + AC = CB + BM gives MA = 35/19
+  \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+  \coordinate (M) at (0,7); \coordinate (A) at (0,{7+35/19});
+  \coordinate (N) at (intersection of M--[shift={(1,0)}]M and A--C);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (0.6,0) arc[start angle=0,end angle=90,radius=0.6];
+  \fill (0.23,0.23) circle[radius=0.8pt];
+  \draw[very thick,red!85!black] (M) -- (N);
+  \fill[red!85!black] ($(M)!0.5!(N)$) circle[radius=2.5pt];
+  \foreach \v in {A,B,C,M} \fill (\v) circle[radius=1.2pt];
+  \node[left] at (A) {$A$}; \node[below] at (B) {$B$};
+  \node[below] at (C) {$C$}; \node[left] at (M) {$M$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% 73111, 2008
+\begin{tikzpicture}[scale=1.3,v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=6mm}]
+\foreach \n/\x in {A/0,B/1,C/2,D/3} \node[v,label={above:$\n$}] (\n) at (\x,1) {};
+\foreach \n/\x in {H/1,G/2,F/3,E/4} \node[v,label={below:$\n$}] (\n) at (\x,0) {};
+\foreach \a/\b in {A/B,B/C,C/D,H/G,G/F,F/E,A/H,D/E,B/H,C/G,D/F,B/G,C/H,C/F,D/G}
+  \draw (\a)--(\b);
+\draw (A) to[out=52,in=128] (C);
+\draw (G) to[out=-58,in=-122] (E);
+\end{tikzpicture}

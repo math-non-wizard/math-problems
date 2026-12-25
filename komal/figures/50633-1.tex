@@ -1,0 +1,28 @@
+% 50633, 1975
+\begin{tikzpicture}[scale=2.2, line join=round]
+\fill[gray!30] (0,1) rectangle ++(1,1);
+\fill[gray!30] (1,0) rectangle ++(1,1);
+\fill[gray!30] (1,2) rectangle ++(1,1);
+\fill[gray!30] (2,1) rectangle ++(1,1);
+\foreach \t in {0,...,3} { \draw[thick, line cap=rect] (\t,0) -- (\t,3) (0,\t) -- (3,\t); }
+\begin{scope}[shift={(0,2)}]
+\draw[thick, fill=white] (.30,.17) -- (.78,.17) .. controls (.84,.45) and (.82,.74) .. (.58,.83) -- (.55,.93) -- (.47,.84) .. controls (.36,.76) and (.30,.62) .. (.14,.45) .. controls (.10,.37) and (.18,.29) .. (.27,.34) .. controls (.36,.42) and (.44,.45) .. (.52,.48) .. controls (.48,.37) and (.36,.30) .. (.30,.17) -- cycle;
+\draw[thick, fill=white] (.25,.09) rectangle (.83,.17);
+\fill[black] (.41,.67) circle (.025);
+\end{scope}
+\begin{scope}[shift={(2,2)}]
+\draw[thick, fill=white] (.30,.17) -- (.78,.17) .. controls (.84,.45) and (.82,.74) .. (.58,.83) -- (.55,.93) -- (.47,.84) .. controls (.36,.76) and (.30,.62) .. (.14,.45) .. controls (.10,.37) and (.18,.29) .. (.27,.34) .. controls (.36,.42) and (.44,.45) .. (.52,.48) .. controls (.48,.37) and (.36,.30) .. (.30,.17) -- cycle;
+\draw[thick, fill=white] (.25,.09) rectangle (.83,.17);
+\fill[black] (.41,.67) circle (.025);
+\end{scope}
+\begin{scope}[shift={(0,0)}]
+\draw[thick, fill=gray!80] (.30,.17) -- (.78,.17) .. controls (.84,.45) and (.82,.74) .. (.58,.83) -- (.55,.93) -- (.47,.84) .. controls (.36,.76) and (.30,.62) .. (.14,.45) .. controls (.10,.37) and (.18,.29) .. (.27,.34) .. controls (.36,.42) and (.44,.45) .. (.52,.48) .. controls (.48,.37) and (.36,.30) .. (.30,.17) -- cycle;
+\draw[thick, fill=gray!80] (.25,.09) rectangle (.83,.17);
+\fill[white] (.41,.67) circle (.025);
+\end{scope}
+\begin{scope}[shift={(2,0)}]
+\draw[thick, fill=gray!80] (.30,.17) -- (.78,.17) .. controls (.84,.45) and (.82,.74) .. (.58,.83) -- (.55,.93) -- (.47,.84) .. controls (.36,.76) and (.30,.62) .. (.14,.45) .. controls (.10,.37) and (.18,.29) .. (.27,.34) .. controls (.36,.42) and (.44,.45) .. (.52,.48) .. controls (.48,.37) and (.36,.30) .. (.30,.17) -- cycle;
+\draw[thick, fill=gray!80] (.25,.09) rectangle (.83,.17);
+\fill[white] (.41,.67) circle (.025);
+\end{scope}
+\end{tikzpicture}

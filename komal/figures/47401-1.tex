@@ -1,0 +1,21 @@
+% 47401, 1966
+\begin{tikzpicture}[x=1.8cm,y=1.8cm]
+\coordinate (A) at (0,0); \coordinate (B) at (2.69811,0); \coordinate (C) at (2.69811,4.20954); \coordinate (D) at (0,1.31157);
+\coordinate (E) at (0.64095,1); \coordinate (F) at (0.64095,0);
+\begin{scope}[even odd rule]
+\clip (-0.4,-0.38) rectangle (3.09811,5) (0,0) rectangle (2.69811,5);
+\foreach \k in {-0.8,-0.55,...,7.6} \draw[thin] (-0.6,\k-2.9) -- ++(4.5,4.5);
+\end{scope}
+\draw (0,5)--(A)--(B)--(2.69811,5);
+\draw[line width=2.2pt,line cap=round] (A)--(C) (B)--(D);
+\draw[dashed] (E)--(F);
+\node[fill=white,inner sep=1pt] at (-0.19,-0.19) {$A$};
+\node[fill=white,inner sep=1pt] at (2.88811,-0.19) {$B$};
+\node[fill=white,inner sep=1pt] at (0.64095,-0.19) {$F$};
+\node[fill=white,inner sep=1pt] at (-0.2,1.31157) {$D$};
+\node[fill=white,inner sep=1pt] at (2.89811,4.20954) {$C$};
+\node at (0.54095,1.27) {$E$};
+\node[right,inner sep=2pt] at (0.64095,0.45) {$1\,$m};
+\node[rotate=57.34,above=1pt,inner sep=1pt] at ($(A)!0.6!(C)$) {$5\,$m};
+\node[rotate=-25.92,above=1pt,inner sep=1pt] at ($(B)!0.42!(D)$) {$3\,$m};
+\end{tikzpicture}

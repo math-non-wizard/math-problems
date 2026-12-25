@@ -1,0 +1,15 @@
+% 53700, 1984
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % AC = 2.5, CB = 3.5, CD = sqrt(AC*CB)
+  \fill[gray!30] (0,0) arc[start angle=180,end angle=0,radius=3]
+    arc[start angle=0,end angle=180,radius=1.75] arc[start angle=0,end angle=180,radius=1.25] -- cycle;
+  \draw[thick] (0,0) arc[start angle=180,end angle=0,radius=3];
+  \draw[thick] (0,0) arc[start angle=180,end angle=0,radius=1.25];
+  \draw[thick] (2.5,0) arc[start angle=180,end angle=0,radius=1.75];
+  \draw[thick] (0,0) -- (6,0);
+  \draw[thick] (2.5,0) -- (2.5,{sqrt(8.75)});
+  \node[left] at (0,0) {$A$};
+  \node[right] at (6,0) {$B$};
+  \node[below] at (2.5,0) {$C$};
+  \node[above] at (2.5,{sqrt(8.75)}) {$D$};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% 74712, 2012
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (2.6,-0.65); \coordinate (D) at (1.75,0.93); \coordinate (C) at ($(B)+(D)$);
+\coordinate (E) at (0,3.35); \coordinate (F) at ($(B)+(E)$); \coordinate (G) at ($(C)+(E)$); \coordinate (H) at ($(D)+(E)$);
+\coordinate (K) at ($(A)!1/3!(E)$); \coordinate (L) at ($(B)!1/4!(F)$); \coordinate (M) at ($(C)!1/5!(G)$);
+\draw[thin, dashed] (A) -- (D) -- (C) (D) -- (H);
+\draw[thick] (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle (E) -- (F) -- (G) (B) -- (F);
+\foreach \p in {A,B,C,D,E,F,G,H,K,L,M} \fill (\p) circle (1.5pt);
+\node[below left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below right] at (C) {$C$};
+\node[above left] at (D) {$D$}; \node[left] at (E) {$E$}; \node[below left] at (F) {$F$};
+\node[right] at (G) {$G$}; \node[above] at (H) {$H$};
+\node[left] at (K) {$K$}; \node[left] at (L) {$L$}; \node[right] at (M) {$M$};
+\end{tikzpicture}

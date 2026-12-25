@@ -1,0 +1,18 @@
+% 76272, 2016
+\begin{tikzpicture}[x=1cm,y=1cm]
+% not to scale, as in the original: the dots mark shortened sides
+\coordinate (A) at (0,0); \coordinate (B) at (4.6,0); \coordinate (C) at (6.6,2);
+\coordinate (D) at (6.6,4); \coordinate (E) at (0,4);
+\draw (A) -- (2.0,0) (2.7,0) -- (B) -- (C) -- (6.6,2.45) (6.6,3.15) -- (D) -- (3.6,4)
+  (2.9,4) -- (E) -- (0,2.35) (0,1.65) -- (A);
+\foreach \x in {2.17,2.35,2.53} \fill (\x,0) circle (0.6pt);
+\foreach \x in {3.07,3.25,3.43} \fill (\x,4) circle (0.6pt);
+\foreach \y in {2.62,2.8,2.98} \fill (6.6,\y) circle (0.6pt);
+\foreach \y in {1.82,2,2.18} \fill (0,\y) circle (0.6pt);
+\draw[thin] (0.45,0) arc (0:90:0.45) (0,3.55) arc (270:360:0.45) (6.15,4) arc (180:270:0.45);
+\foreach \p in {(0.18,0.18),(0.18,3.82),(6.42,3.82)} \fill \p circle (0.9pt);
+\node[below] at (2.35,0) {1956 cm};
+\node[above] at (3.25,4) {2016 cm};
+\node[rotate=90,above] at (0,2) {1968 cm};
+\node[rotate=45,above] at (5.6,1) {65 cm};
+\end{tikzpicture}

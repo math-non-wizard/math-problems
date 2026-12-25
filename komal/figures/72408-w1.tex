@@ -1,0 +1,16 @@
+% 72408, 2007
+\begin{tikzpicture}[scale=0.75]
+  \coordinate (A) at (4.263,-1.734);
+  \coordinate (B) at (4.263,-4.906);
+  \coordinate (C1) at (3.076,-1.282);
+  \coordinate (C2) at (9.663,-3.788);
+  \coordinate (D1) at (1.346,-2.099);
+  \coordinate (D2) at (8.769,-1.169);
+  \draw (2.98,-3.32) circle (2.04) (6.75,-3.32) circle (2.95);
+  \draw (A) -- (B) (C1) -- (C2) (D1) -- (D2);
+  \foreach \p in {A,C1,C2,D1,D2} \fill (\p) circle (1.8pt);
+  \node[above] at (C1) {$C_1$};
+  \node[right] at (C2) {$C_2$};
+  \node[left] at (D1) {$D_1$};
+  \node[right] at (D2) {$D_2$};
+\end{tikzpicture}

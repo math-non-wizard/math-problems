@@ -1,0 +1,6 @@
+% 73124, 2008
+\begin{tikzpicture}[scale=0.5]
+\draw[gray] (0,0) rectangle (11,7);
+\foreach \x/\y in {0/2, 3/1, 4/4, 7/3}
+  \draw (\x,\y) -- ++(3,-1) -- ++(1,3) -- ++(-3,1) -- cycle;
+\end{tikzpicture}

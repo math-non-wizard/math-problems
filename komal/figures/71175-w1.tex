@@ -1,0 +1,8 @@
+% 71175, 2005
+\begin{tikzpicture}[scale=0.038]
+  \coordinate (P) at (54,132); \coordinate (Q) at (120,0);
+  \coordinate (R) at (54,107); \coordinate (S) at (0,30);
+  \fill[gray!45] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \draw[thick,line join=bevel] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \draw[thick,fill=gray!90!black] ($(P)!0.5!(Q)$) -- ($(Q)!0.5!(R)$) -- ($(R)!0.5!(S)$) -- ($(S)!0.5!(P)$) -- cycle;
+\end{tikzpicture}

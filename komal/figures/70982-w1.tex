@@ -1,0 +1,18 @@
+% 70982, 2004
+\begin{tikzpicture}[x=0.0135cm,y=0.019cm,thick]
+  % y: branch 115, upper 77, main 39, lower 0
+  \draw (0,39) -- (750,39);
+  \draw (135,77) -- (930,77);
+  \draw (245,115) -- (465,115);
+  \draw (135,0) -- (460,0);
+  \draw (40,39) .. controls (90,39) and (85,77) .. (135,77);
+  \draw (40,39) .. controls (90,39) and (85,0) .. (135,0);
+  \draw (160,77) .. controls (205,77) and (200,115) .. (245,115);
+  \draw (465,115) .. controls (505,115) and (505,77) .. (545,77);
+  \draw (460,0) .. controls (505,0) and (500,39) .. (545,39);
+  \draw (750,39) .. controls (800,39) and (800,77) .. (850,77);
+  \foreach \a/\l/\h in {215/39/77, 360/0/39, 620/39/77} {
+    \draw (\a,\l) .. controls (\a+35,\l) and (\a+35,\h) .. (\a+70,\h);
+    \draw (\a,\h) .. controls (\a+35,\h) and (\a+35,\l) .. (\a+70,\l);
+  }
+\end{tikzpicture}

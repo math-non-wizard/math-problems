@@ -1,0 +1,14 @@
+% 75595, 2015
+\begin{tikzpicture}[x=2.3cm,y=2.3cm,>=latex]
+% side of the regular triangle = 1; sheet 3 by sqrt(3)
+\coordinate (BL) at (0,0); \coordinate (BR) at (3,0);
+\coordinate (TL) at (0,1.73205); \coordinate (TR) at (3,1.73205);
+\coordinate (P) at (1,0); \coordinate (Q) at (2,0); \coordinate (M) at (1.5,0.86603);
+\draw (BL) rectangle (TR);
+\draw[densely dotted] (TL) -- (P) (TR) -- (Q);
+\draw[dashed,thin] (TL) -- (M) -- (TR) (P) -- (M) -- (Q);
+\draw[thin,->] (BL) arc (150:90:1.73205);
+\draw[thin,->] (BR) arc (30:90:1.73205);
+\draw[thin] (M) ++(240:0.22) arc (240:300:0.22);
+\node at ($(M)+(0,-0.36)$) {$60^\circ$};
+\end{tikzpicture}

@@ -1,0 +1,238 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[margin=2.5cm,headheight=14.5pt]{geometry}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{angles,calc,patterns}
+
+\sisetup{per-mode = symbol, quantity-product = ~}
+\DeclareSIUnit\atmosphere{atm}
+\DeclareSIUnit\calorie{cal}
+
+\graphicspath{{../}}
+% The figures are drawn with TikZ, each in a file of its own in ../figures.
+% "point" is the small open circle that marks a point.
+\tikzset{every picture/.style={line join=round},
+  point/.style={circle,draw,thin,fill=white,inner sep=0pt,minimum size=3pt}}
+\setcounter{secnumdepth}{-1}
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+% Running head as in the standard headings style: "<year> -- <issue>" on the
+% left, the page number on the right, taken from \chapter{<year>} and
+% \section{<issue>}. The mark commands must come after \pagestyle{fancy}.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\slshape\rightmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\gdef\yearmark{#1}\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{\yearmark\ -- #1}}
+
+% \problem[<competition tag>]{<number><series letter>}{<number in the issue>}
+% prints e.g. "134F [5] [Eötvös 1894/1]"; the tag is optional.
+\newcommand{\problem}[3][]{\par\medskip\noindent\textbf{#2 [#3]}%
+  \ifx\relax#1\relax\else\space[#1]\fi\enspace\ignorespaces}
+
+% Number the footnotes from 1 on every page. The page of a footnote is known only
+% when the page is finished, so \footnote writes it to the .aux file (\fn@page),
+% and the next run takes the numbers from there; until then they are all 1.
+\counterwithout{footnote}{chapter}
+\makeatletter
+\let\fn@footnote\footnote
+\renewcommand{\footnote}[1]{%
+  \protected@write\@auxout{}{\string\fn@page
+    {\the\numexpr\value{footnote}+1}{\thepage}}%
+  \fn@footnote{#1}}
+\renewcommand{\thefootnote}{\ifcsname fn@\arabic{footnote}\endcsname
+  \csname fn@\arabic{footnote}\endcsname\else 1\fi}
+\newcount\fn@count
+\let\fn@last\@empty
+\newcommand{\fn@page}[2]{\def\@tempa{#2}%
+  \ifx\@tempa\fn@last\else\global\let\fn@last\@tempa\global\fn@count=0 \fi
+  \global\advance\fn@count by 1
+  \edef\@tempa{\the\fn@count}\fn@set{#1}}
+\newcommand{\fn@set}[1]{\global\expandafter\let\csname fn@#1\endcsname\@tempa}
+% LaTeX reads the .aux file again at the end; if a number has changed, ask for
+% another run with the usual warning.
+\AtBeginDocument{\global\let\fn@last\@empty
+  \renewcommand{\fn@set}[1]{\expandafter\ifx\csname fn@#1\endcsname\@tempa
+    \else\global\@tempswatrue\fi}}
+\makeatother
+
+\begin{document}
+
+\pagenumbering{Alph}
+\title{KöMaL Mathematics Problems}
+\author{}
+\date{}
+\maketitle
+
+\pagenumbering{roman}
+% Contents as tables: a column for each year, a row for each month, and in the
+% cells the page numbers, with a dash if there was no such issue. A table has at
+% most 15 years, and only the months in which one of them has an issue.
+\makeatletter
+\chapter*{\contentsname}
+\markboth{\MakeUppercase{\contentsname}}{\MakeUppercase{\contentsname}}
+\begingroup
+\fontsize{9}{11}\selectfont
+% Read the .toc file: \toc@years lists the years, \cell@<year> is the heading of
+% a column and \cell@<year><month> a page number, all linked to their pages.
+\def\cut@month#1#2#3#4\relax{#1#2#3}
+\newcommand{\toc@years}{}
+\newcommand{\toc@chapter}[3]{\def\toc@year{#1}%
+  \xdef\toc@years{\ifx\toc@years\@empty\else\toc@years,\fi#1}%
+  \global\@namedef{cell@#1}{\hyperlink{#3}{\textbf{#1}}}}
+\newcommand{\toc@section}[3]{%
+  \global\@namedef{cell@\toc@year\cut@month#1\relax}{\hyperlink{#3}{#2}}}
+\renewcommand{\contentsline}[4]{\@nameuse{toc@#1}{#2}{#3}{#4}}
+\@starttoc{toc}
+% One line of a table; with an empty \@month it is the line of the years.
+\newcommand{\toc@line}{\hbox{\makebox[2.2em][l]{\@month}%
+  \@for\@year:=\toc@chunk\do{\makebox[\dimexpr(\linewidth-2.2em)/15][r]{%
+    \@ifundefined{cell@\@year\@month}{--}{\@nameuse{cell@\@year\@month}}}}}}
+\newcommand{\toc@table}{\vbox{%
+  \let\@month\@empty\toc@line\kern 2pt\hrule\kern 3pt
+  \@for\@month:=Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\do{%
+    \@tempswafalse
+    \@for\@year:=\toc@chunk\do{%
+      \@ifundefined{cell@\@year\@month}{}{\@tempswatrue}}%
+    \if@tempswa\toc@line\fi}%
+  }\bigskip}
+% Deal out the years to the tables.
+\let\toc@chunk\@empty
+\@tempcnta=0
+\@for\@next@year:=\toc@years\do{%
+  \edef\toc@chunk{\ifx\toc@chunk\@empty\else\toc@chunk,\fi\@next@year}%
+  \advance\@tempcnta by 1
+  \ifnum\@tempcnta=15 \toc@table\let\toc@chunk\@empty\@tempcnta=0 \fi}
+\ifx\toc@chunk\@empty\else\toc@table\fi
+\endgroup
+\makeatother
+\clearpage
+
+\pagenumbering{arabic}
+\input{years/1893.tex}
+\input{years/1894.tex}
+\input{years/1895.tex}
+\input{years/1896.tex}
+\input{years/1897.tex}
+\input{years/1898.tex}
+\input{years/1899.tex}
+\input{years/1900.tex}
+\input{years/1901.tex}
+\input{years/1902.tex}
+\input{years/1903.tex}
+\input{years/1904.tex}
+\input{years/1905.tex}
+\input{years/1906.tex}
+\input{years/1907.tex}
+\input{years/1908.tex}
+\input{years/1909.tex}
+\input{years/1910.tex}
+\input{years/1911.tex}
+\input{years/1912.tex}
+\input{years/1913.tex}
+\input{years/1914.tex}
+\input{years/1925.tex}
+\input{years/1926.tex}
+\input{years/1927.tex}
+\input{years/1928.tex}
+\input{years/1929.tex}
+\input{years/1930.tex}
+\input{years/1931.tex}
+\input{years/1932.tex}
+\input{years/1933.tex}
+\input{years/1934.tex}
+\input{years/1935.tex}
+\input{years/1936.tex}
+\input{years/1937.tex}
+\input{years/1938.tex}
+\input{years/1939.tex}
+\input{years/1946.tex}
+\input{years/1947.tex}
+\input{years/1948.tex}
+\input{years/1950.tex}
+\input{years/1951.tex}
+\input{years/1952.tex}
+\input{years/1953.tex}
+\input{years/1954.tex}
+\input{years/1955.tex}
+\input{years/1956.tex}
+\input{years/1957.tex}
+\input{years/1958.tex}
+\input{years/1959.tex}
+\input{years/1960.tex}
+\input{years/1961.tex}
+\input{years/1962.tex}
+\input{years/1963.tex}
+\input{years/1964.tex}
+\input{years/1965.tex}
+\input{years/1966.tex}
+\input{years/1967.tex}
+\input{years/1968.tex}
+\input{years/1969.tex}
+\input{years/1970.tex}
+\input{years/1971.tex}
+\input{years/1972.tex}
+\input{years/1973.tex}
+\input{years/1974.tex}
+\input{years/1975.tex}
+\input{years/1976.tex}
+\input{years/1977.tex}
+\input{years/1978.tex}
+\input{years/1979.tex}
+\input{years/1980.tex}
+\input{years/1981.tex}
+\input{years/1982.tex}
+\input{years/1983.tex}
+\input{years/1984.tex}
+\input{years/1985.tex}
+\input{years/1986.tex}
+\input{years/1987.tex}
+\input{years/1988.tex}
+\input{years/1989.tex}
+\input{years/1990.tex}
+\input{years/1991.tex}
+\input{years/1992.tex}
+\input{years/1993.tex}
+\input{years/1994.tex}
+\input{years/1995.tex}
+\input{years/1996.tex}
+\input{years/1997.tex}
+\input{years/1998.tex}
+\input{years/1999.tex}
+\input{years/2000.tex}
+\input{years/2001.tex}
+\input{years/2002.tex}
+\input{years/2003.tex}
+\input{years/2004.tex}
+\input{years/2005.tex}
+\input{years/2006.tex}
+\input{years/2007.tex}
+\input{years/2008.tex}
+\input{years/2009.tex}
+\input{years/2010.tex}
+\input{years/2011.tex}
+\input{years/2012.tex}
+\input{years/2013.tex}
+\input{years/2014.tex}
+\input{years/2015.tex}
+\input{years/2016.tex}
+\input{years/2017.tex}
+\input{years/2018.tex}
+\input{years/2019.tex}
+\input{years/2020.tex}
+\input{years/2021.tex}
+\input{years/2022.tex}
+\input{years/2023.tex}
+\input{years/2024.tex}
+\input{years/2025.tex}
+\input{years/2026.tex}
+
+\end{document}

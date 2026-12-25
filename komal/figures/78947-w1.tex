@@ -1,0 +1,11 @@
+% 78947, 2023
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+  \draw (0,0) grid[step={(1,1)}] (5,5);
+  \foreach \n [count=\i] in {0,1,1,1,1} \node at (\i-0.5,4.5) {$\n$};
+  \foreach \n [count=\i] in {1,2,2,4,1} \node at (\i-0.5,3.5) {$\n$};
+  \foreach \n [count=\i] in {1,2,4,2,1} \node at (\i-0.5,2.5) {$\n$};
+  \foreach \n [count=\i] in {1,3,2,3,1} \node at (\i-0.5,1.5) {$\n$};
+  \foreach \n [count=\i] in {1,1,1,1,2} \node at (\i-0.5,0.5) {$\n$};
+  \foreach \n in {1,...,5} \node at (-0.4,\n-0.5) {$\n$};
+  \foreach \l [count=\i] in {a,b,c,d,e} \node[anchor=base] at (\i-0.5,-0.65) {\l};
+\end{tikzpicture}

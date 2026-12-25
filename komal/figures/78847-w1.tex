@@ -1,0 +1,12 @@
+% 78847, 2023
+\begin{tikzpicture}[scale=2.2]
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0);
+  \coordinate (C) at ({2*cos(20)},0); \coordinate (D) at (2.532,0); \coordinate (E) at (2.879,0);
+  \coordinate (F) at (20:1); \coordinate (G) at (20:1.879);
+  \coordinate (H) at (20:2.532); \coordinate (I) at (20:2.879);
+  \draw[thin] (A) -- (3.2,0) (A) -- (20:3.25);
+  \draw[very thick] (F) -- (A) -- (B) -- (G) -- (D) -- (I) -- (E) -- (H) -- (C) -- (F);
+  \foreach \v in {A,B,C,D,E,F,G,H,I} \fill (\v) circle[radius=0.8pt];
+  \foreach \v in {A,B,C,D,E} \node[below] at (\v) {$\v$};
+  \foreach \v in {F,G,H,I} \node[above,inner sep=4pt] at (\v) {$\v$};
+\end{tikzpicture}

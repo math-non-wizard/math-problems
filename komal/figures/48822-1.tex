@@ -1,0 +1,29 @@
+% 48822, 1969
+\begin{tikzpicture}[x=0.19mm,y=0.19mm]
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c00) at (-70,0) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c01) at (0,0) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c02) at (70,0) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c10) at (-87.5,-67) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c11) at (87.5,-67) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c20) at (-105,-134) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c21) at (-35,-134) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c22) at (35,-134) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c23) at (105,-134) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c30) at (-122.5,-201) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c31) at (122.5,-201) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c40) at (-140,-268) {};
+  \node[circle,draw,thick,minimum size=9.6mm,inner sep=0pt] (c41) at (140,-268) {};
+  \draw[thick] (c00)--(c01);
+  \draw[thick] (c01)--(c02);
+  \draw[thick] (c20)--(c21);
+  \draw[thick] (c21)--(c22);
+  \draw[thick] (c22)--(c23);
+  \draw[thick] (c00)--(c10);
+  \draw[thick] (c10)--(c20);
+  \draw[thick] (c20)--(c30);
+  \draw[thick] (c30)--(c40);
+  \draw[thick] (c02)--(c11);
+  \draw[thick] (c11)--(c23);
+  \draw[thick] (c23)--(c31);
+  \draw[thick] (c31)--(c41);
+\end{tikzpicture}

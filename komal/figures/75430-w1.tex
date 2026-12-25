@@ -1,0 +1,14 @@
+% 75430, 2014
+\begin{tikzpicture}[x=1.15cm, y=0.99593cm]
+  % triangular lattice with A = (0,0); y unit = height of a lattice triangle
+  \begin{scope}
+    \clip (-2.4,-2.75) rectangle (2.4,2.75);
+    \foreach \k in {-3,...,3} \draw[gray!60, dashed] (-3,\k) -- (3,\k);
+    \foreach \k in {-6,-4,...,6} {
+      \draw[gray!60, dashed] ({\k/2-2},-4) -- ({\k/2+2},4);
+      \draw[gray!60, dashed] ({\k/2+2},-4) -- ({\k/2-2},4);
+    }
+  \end{scope}
+  \draw[thick] (0,0) -- (-0.5,-1) -- (1.5,-1) -- (0,2) -- (-2,-2);
+  \node[fill=white, inner sep=1pt, above=1.5pt] at (0,0) {$A$};
+\end{tikzpicture}

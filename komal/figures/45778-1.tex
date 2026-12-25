@@ -1,0 +1,18 @@
+% 45778, 1951
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+\draw[->] (-0.2,0)--(5.7,0) node[below] {$x$};
+\draw[very thick] plot[domain=0.3:5,samples=60] (\x,{0.24*\x*\x-0.8*\x+1.7});
+\draw (0.7000,1.2576)--(3.0000,1.4600) (0.7000,1.2576)--(4.6000,3.0984);
+\draw[thin,dashed] (0.7,0)--(0.7000,1.2576);
+\node[point] at (0.7000,1.2576) {};
+\node[below] at (0.7,0) {$x_1$};
+\draw[thin,dashed] (3.0,0)--(3.0000,1.4600);
+\node[point] at (3.0000,1.4600) {};
+\node[below] at (3.0,0) {$x_2$};
+\draw[thin,dashed] (4.6,0)--(4.6000,3.0984);
+\node[point] at (4.6000,3.0984) {};
+\node[below] at (4.6,0) {$x_3$};
+\node at (0.5200,0.8976) {$P_1$};
+\node at (3.2200,1.1600) {$P_2$};
+\node at (4.3000,3.3184) {$P_3$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% 78545, 2022
+\begin{tikzpicture}[scale=5, line join=round]
+% r = 1/(2+sqrt 2), s from the tangency of a small and a large circle
+\def\r{0.292893}
+\def\s{0.210497}
+\coordinate (P) at (\r,1-\r);
+\coordinate (Q) at (1-\s,1-\s);
+\coordinate (R) at (1-\r,\r);
+\coordinate (S) at (\s,\s);
+\fill[gray!35] (P)--(Q)--(R)--(S)--cycle;
+\draw (0,0) rectangle (1,1);
+\draw (P) circle (\r) (R) circle (\r) (Q) circle (\s) (S) circle (\s);
+\draw[thick, gray] (P)--(Q)--(R)--(S)--cycle;
+\end{tikzpicture}

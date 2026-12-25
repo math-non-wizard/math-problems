@@ -1,0 +1,19 @@
+% 71059, 2004
+\begin{tikzpicture}[x=0.04cm,y=0.05cm]
+  \coordinate (A) at (0,0); \coordinate (K) at (75,0); \coordinate (F) at (150,0);
+  % direct roads
+  \draw (A) to[out=55,in=125] (F);
+  \draw (A) to[out=-55,in=-125] (F);
+  % A--K
+  \draw (A) to[out=45,in=135] (K);
+  \draw (A) to[out=15,in=165] (K);
+  \draw (A) to[out=-20,in=-160] (K);
+  % K--F
+  \draw (K) to[out=20,in=160] (F);
+  \draw (K) to[out=-35,in=-145] (F);
+  \foreach \p in {A,K,F} {
+    \draw[fill=white] (\p) circle[radius=2.6pt];
+    \fill (\p) circle[radius=1.1pt];
+  }
+  \node[below=4pt] at (A) {$A$}; \node[below=4pt] at (K) {$K$}; \node[below=4pt] at (F) {$F$};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% 75044, 2011
+\begin{tikzpicture}[scale=1.05]
+\coordinate (A) at (0,0); \coordinate (B) at (7.6,2.27); \coordinate (C) at (3.2,5.53);
+\coordinate (P) at (barycentric cs:A=4,B=2,C=1);
+\coordinate (Q) at (barycentric cs:B=4,C=2,A=1);
+\coordinate (R) at (barycentric cs:C=4,A=2,B=1);
+\coordinate (K) at (barycentric cs:P=4,R=2,Q=1);
+\coordinate (L) at (barycentric cs:Q=4,P=2,R=1);
+\coordinate (M) at (barycentric cs:R=4,Q=2,P=1);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (Q) (B) -- (R) (C) -- (P) (P) -- (M) (Q) -- (K) (R) -- (L);
+\foreach \p in {A,B,C,P,Q,R,K,L,M} \fill (\p) circle (1.5pt);
+\node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[left] at (C) {$C$};
+\node[below] at (P) {$P$}; \node[above] at ($(Q)+(0.1,0)$) {$Q$}; \node[left] at (R) {$R$};
+\node[below] at ($(K)+(0.12,-0.02)$) {$K$}; \node[above] at ($(L)+(0.1,0)$) {$L$};
+\node[left] at ($(M)+(-0.02,-0.08)$) {$M$};
+\end{tikzpicture}

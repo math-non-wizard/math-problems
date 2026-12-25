@@ -1,0 +1,24 @@
+% 76203, 2016
+\begin{tikzpicture}[x={(-1.554cm,0.424cm)},y={(1.260cm,0.524cm)},z={(0cm,1.882cm)},line join=round]
+% x: towards the left, y: towards the right, z: up
+% top faces
+\foreach \i/\j/\c in {1/1/gray!30, 1/0/gray!70, 0/1/gray!50, 0/0/gray!95} {
+  \filldraw[fill=\c,draw=black,thick] (\i,\j,0) -- (\i+1,\j,0) -- (\i+1,\j+1,0) -- (\i,\j+1,0) -- cycle;
+  \fill[white] (\i+0.5,\j+0.5,0) circle [radius=0.085];
+}
+% front-left faces
+\foreach \i/\c in {1/gray, 0/black!75} {
+  \filldraw[fill=\c,draw=black,thick] (\i,0,0) -- (\i+1,0,0) -- (\i+1,0,-1) -- (\i,0,-1) -- cycle;
+  \begin{scope}[shift={(\i,0,0)},x={(-1.554cm,0.424cm)},y={(0cm,-1.882cm)}]
+    \fill[white] (0.27,0.27) circle [radius=0.085] (0.74,0.74) circle [radius=0.085];
+  \end{scope}
+}
+% right faces
+\foreach \j/\c in {0/gray!90!black, 1/gray!60} {
+  \filldraw[fill=\c,draw=black,thick] (0,\j,0) -- (0,\j+1,0) -- (0,\j+1,-1) -- (0,\j,-1) -- cycle;
+  \begin{scope}[shift={(0,\j,0)},x={(1.260cm,0.524cm)},y={(0cm,-1.882cm)}]
+    \fill[white] (0.25,0.75) circle [radius=0.085] (0.5,0.5) circle [radius=0.085]
+      (0.75,0.25) circle [radius=0.085];
+  \end{scope}
+}
+\end{tikzpicture}

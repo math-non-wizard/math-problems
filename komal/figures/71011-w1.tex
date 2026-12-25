@@ -1,0 +1,14 @@
+% 71011, 2004
+\begin{tikzpicture}[scale=1.1]
+  % base 5, side 2, height 1.2 (horizontal offset 1.6)
+  \coordinate (A) at (1.6,0); \coordinate (B) at (6.6,0);
+  \coordinate (C) at (5,1.2); \coordinate (D) at (0,1.2);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  % dimension lines
+  \draw[thin] (D) -- ++(0,0.45) (C) -- ++(0,0.45);
+  \draw[thin,<->] (0,1.55) -- node[above] {$5.00$} (5,1.55);
+  \draw[thin] (D) -- ++(-0.27,-0.36) (A) -- ++(-0.27,-0.36);
+  \draw[thin,<->] (-0.21,0.92) -- node[below,sloped] {$2.00$} (1.39,-0.28);
+  \draw[thin] (C) -- (7.15,1.2) (B) -- (7.15,0);
+  \draw[thin,<->] (7,0) -- node[right] {$1.20$} (7,1.2);
+\end{tikzpicture}

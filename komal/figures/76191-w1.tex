@@ -1,0 +1,12 @@
+% 76191, 2016
+\begin{tikzpicture}[x=7mm,y=-7mm]
+\foreach \i in {0,...,6} {
+  \draw[thin] (\i,0) -- (\i,7);
+  \draw[thin] (0,\i) -- (7,\i);
+}
+\foreach \r/\row in {0/{1,3,6,10,15,21}, 1/{2,5,9,14,20}, 2/{4,8,13,19},
+  3/{7,12,18}, 4/{11,17}, 5/{16}}
+  \foreach \n [count=\c from 0] in \row \node at (\c+0.5,\r+0.5) {$\n$};
+\node at (6.5,0.5) {$\ldots$};
+\node at (0.5,6.45) {$\vdots$};
+\end{tikzpicture}

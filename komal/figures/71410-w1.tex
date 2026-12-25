@@ -1,0 +1,29 @@
+% 71410, 2005
+\begin{tikzpicture}[x=0.025cm,y=0.025cm]
+  % the quadrilateral
+  \coordinate (A) at (11,44);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (76,0);
+  \coordinate (D) at (66,58);
+  \draw (A) -- node[above] {$a$} (D) -- node[right] {$d$} (C) -- node[below] {$c$} (B) -- node[left] {$b$} cycle;
+  \node[above left=-1pt] at (A) {$A$};
+  \node[below left=-1pt] at (B) {$B$};
+  \node[below right=-1pt] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$};
+  % the sides translated to O: OX = AD, OY = BA, OZ = CB, OV = DC
+  \coordinate (O) at (196,34);
+  \coordinate (X) at ($(O)+(D)-(A)$);
+  \coordinate (Y) at ($(O)+(A)-(B)$);
+  \coordinate (Z) at ($(O)+(B)-(C)$);
+  \coordinate (V) at ($(O)+(C)-(D)$);
+  \draw (X) -- (Y) -- (Z) -- (V) -- cycle;
+  \draw (O) -- node[below, pos=0.5] {$a$} (X);
+  \draw (O) -- node[left] {$b$} (Y);
+  \draw (O) -- node[below] {$c$} (Z);
+  \draw (O) -- node[right] {$d$} (V);
+  \node[below left=-1pt] at (O) {$O$};
+  \node[right] at (X) {$X$};
+  \node[above] at (Y) {$Y$};
+  \node[left] at (Z) {$Z$};
+  \node[below] at (V) {$V$};
+\end{tikzpicture}

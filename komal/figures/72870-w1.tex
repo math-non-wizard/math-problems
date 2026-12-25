@@ -1,0 +1,8 @@
+% 72870, 2006
+\begin{tikzpicture}[scale=0.33]
+  \pgfmathsetmacro{\r}{6/(1+sqrt(3))}
+  \draw[thick] (0,0) -- (12,0) -- (60:12) -- cycle;
+  \draw ({\r*sqrt(3)},\r) circle (\r);
+  \draw ({12-\r*sqrt(3)},\r) circle (\r);
+  \draw (6,{\r*(1+sqrt(3))}) circle (\r);
+\end{tikzpicture}

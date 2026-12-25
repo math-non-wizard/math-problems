@@ -1,0 +1,9 @@
+% 69762, 1999
+\begin{tikzpicture}[scale=1]
+\draw[very thick] (0,0) ellipse (0.9 and 0.26) (0,3.6) ellipse (0.9 and 0.26)
+  (-0.9,0) -- (-0.9,3.6) (0.9,0) -- (0.9,3.6);
+\begin{scope}[shift={(3,0)}]
+  \draw[very thick] (0,0) ellipse (0.9 and 0.26) (0,3.6) ellipse (0.9 and 0.26);
+  \draw[very thick,line join=round] (-0.9,0) -- (-1.25,1.8) -- (-0.9,3.6) (0.9,0) -- (1.25,1.8) -- (0.9,3.6);
+\end{scope}
+\end{tikzpicture}

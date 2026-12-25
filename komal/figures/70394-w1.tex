@@ -1,0 +1,15 @@
+% 70394, 2002
+\begin{tikzpicture}[x={(1.02cm,-0.233cm)},y={(0.667cm,0.383cm)},z={(0cm,1.15cm)}]
+% cubes (i,j) of the layer k, drawn from the back to the front
+\foreach \k/\n in {0/3,1/2,2/1}
+  \foreach \jj in {1,...,\n}
+    \foreach \ii in {1,...,\n} {
+      \pgfmathsetmacro{\x}{\k/2+\ii-1}
+      \pgfmathsetmacro{\y}{\k/2+\n-\jj}
+      \begin{scope}[shift={(\x,\y,\k)}]
+        \filldraw[fill=white,line join=round] (0,0,0) -- (1,0,0) -- (1,0,1) -- (0,0,1) -- cycle;
+        \filldraw[fill=white,line join=round] (1,0,0) -- (1,1,0) -- (1,1,1) -- (1,0,1) -- cycle;
+        \filldraw[fill=white,line join=round] (0,0,1) -- (1,0,1) -- (1,1,1) -- (0,1,1) -- cycle;
+      \end{scope}
+    }
+\end{tikzpicture}

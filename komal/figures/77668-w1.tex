@@ -1,0 +1,6 @@
+% 77668, 2019
+\begin{tikzpicture}[thick]
+  \fill[gray!35, even odd rule] (0,0) circle[radius=2] (0,0) circle[radius=0.8];
+  \foreach \r in {0.8,1.4,2} \draw (0,0) circle[radius=\r];
+  \foreach \k in {0,...,12} \draw (90+\k*360/13:0.8) -- (90+\k*360/13:2);
+\end{tikzpicture}

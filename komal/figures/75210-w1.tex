@@ -1,0 +1,22 @@
+% 75210, 2013
+\begin{tikzpicture}[x=2.1mm, y=1.8187mm]
+  % x unit = tile width, y unit = distance of the rows
+  \foreach \n in {1,...,5} {
+    \begin{scope}[shift={({(\n-1)*11.8},0)}]
+      \begin{scope}
+        \clip (-5.25,-6) rectangle (5.25,6);
+        \fill[gray!20] (-5.25,-6) rectangle (5.25,6);
+        \foreach \r in {-7,...,7} \foreach \c in {-10,...,10} {
+          \pgfmathtruncatemacro{\q}{\c-floor(\r/2)}
+          \pgfmathtruncatemacro{\d}{max(abs(\q),abs(\r),abs(\q+\r))}
+          \pgfmathtruncatemacro{\dark}{(\d<\n) && (mod(\n-1-\d+20,2)==0)}
+          \ifnum\dark=1 \def\tilefill{black!60}\else \def\tilefill{gray!20}\fi
+          \filldraw[fill=\tilefill, draw=black!75, line width=0.3pt, shift={({\q+\r/2},\r)}]
+            (0,0.6667) -- (0.5,0.3333) -- (0.5,-0.3333) -- (0,-0.6667)
+            -- (-0.5,-0.3333) -- (-0.5,0.3333) -- cycle;
+        }
+      \end{scope}
+      \draw[gray] (-5.25,-6) rectangle (5.25,6);
+    \end{scope}
+  }
+\end{tikzpicture}

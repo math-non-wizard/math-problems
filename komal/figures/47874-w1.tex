@@ -1,0 +1,13 @@
+% 47874, 1993
+\begin{tikzpicture}[scale=1]
+\def\s{4}
+\def\r{1.6569}
+\fill[pattern=north west lines] (0,0) arc (270:360:\s) arc (90:180:\s) -- cycle;
+\fill[pattern=north west lines] (0,\s) -- (\r,\s) arc (0:-90:\r) -- cycle;
+\fill[pattern=north west lines] (\s,0) -- ({\s-\r},0) arc (180:90:\r) -- cycle;
+\draw[thick] (0,0) rectangle (\s,\s);
+\draw[thick] (0,0) arc (270:360:\s);
+\draw[thick] (\s,\s) arc (90:180:\s);
+\draw[thick] (\r,\s) arc (0:-90:\r);
+\draw[thick] ({\s-\r},0) arc (180:90:\r);
+\end{tikzpicture}

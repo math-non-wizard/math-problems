@@ -1,0 +1,22 @@
+% 76759, 2017
+\begin{tikzpicture}[x=0.05cm,y=0.05cm]
+  % R = 82; the cone side touches the sphere at 45 degrees: x + y = 82*sqrt(2)
+  \coordinate (O) at (0,0);
+  \coordinate (L) at (135:82);
+  \coordinate (M) at (45:82);
+  \coordinate (TL) at (-13.966,102);
+  \coordinate (TR) at (13.966,102);
+  \draw (-82,0) -- (82,0) arc (0:180:82);
+  \draw (L) -- (TL) -- (TR) -- (M) -- cycle;
+  \draw (L) -- (O) -- (M);
+  \draw[thin] ($(L)+(21,0)$) arc (0:45:21);
+  \draw[thin] ($(M)+(-21,0)$) arc (180:135:21);
+  \node[font=\footnotesize] at ($(L)+(13.5,3.8)$) {$45^\circ$};
+  \node[font=\footnotesize] at ($(M)+(-13.5,3.8)$) {$45^\circ$};
+  % height between the top of the hill and the top of the cone
+  \draw[thin] (0,82) -- (0,102);
+  \draw[thin] (0.3,102) .. controls (4,101.5) and (0,93) .. (4.5,92)
+    .. controls (0,91) and (4,82.5) .. (0.3,82);
+  \node[right,font=\footnotesize,inner sep=1pt] at (4.8,91.5) {20 ft};
+  \node[below right] at (45:45) {82 ft};
+\end{tikzpicture}

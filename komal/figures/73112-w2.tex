@@ -1,0 +1,9 @@
+% 73112, 2008
+\begin{tikzpicture}[scale=0.5]
+\fill (1,1) rectangle (2,2);
+% columns x, rows from a to b (row 0 is the bottom one)
+\foreach \x/\a/\b in {0/0/3, 1/0/3, 2/0/3, 3/0/3, 4/2/2, 5/2/2, 6/2/4, 7/2/4, 8/4/4, 9/4/4,
+  10/0/4, 11/0/4, 12/0/2}
+  \foreach \y in {\a,...,\b} \draw (\x,\y) rectangle ++(1,1);
+\node at (12.5,0.5) {\textsf{X}};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+% Problem 2178F (Hungarian Problem Book I, Figure 39)
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.4,0);
+  \coordinate (C1) at (1.48,0);
+  \coordinate (C) at (1.96,1.65);
+  \coordinate (X) at ($(A)+(C)-(C1)$); % AX and BY are parallel to CC_1
+  \coordinate (Y) at ($(B)+(C)-(C1)$);
+  \coordinate (A1) at (intersection of A--X and B--C);
+  \coordinate (B1) at (intersection of B--Y and A--C);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw[dashed] (C) -- (A1) (C) -- (B1);
+  \draw[very thick] (A) -- (A1) (B) -- (B1) (C) -- (C1);
+  \foreach \p/\pos in {A/below,B/below,C/above}
+    \node[point,label=\pos:$\p$] at (\p) {};
+  \node[point,label=above:$A_1$] at (A1) {};
+  \node[point,label=above:$B_1$] at (B1) {};
+  \node[point,label=below:$C_1$] at (C1) {};
+  \node at (1.7,-1) {Figure 39};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% 74704, 2012
+\begin{tikzpicture}[scale=0.8, line join=round]
+\foreach \a in {0,45,...,315} {
+  \begin{scope}[rotate=\a]
+    \filldraw[fill=gray!80, draw=black, line width=1.6pt] (0,0) -- (-22.5:3) -- (22.5:3) -- cycle;
+    \fill[white] (0.34,0) -- (2.66,-0.96) -- (2.66,0.96) -- cycle;
+  \end{scope}
+  \node[rotate={\a+90}, align=center, inner sep=0pt, font=\sffamily\bfseries\fontsize{7}{8}\selectfont]
+    at (\a:2.02) {BEAR\\CHEESE};
+}
+\fill[white] (0,0) circle (1.5pt);
+\end{tikzpicture}

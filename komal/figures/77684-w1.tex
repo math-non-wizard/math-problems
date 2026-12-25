@@ -1,0 +1,15 @@
+% 77684, 2020
+\begin{tikzpicture}[x=0.34mm, y=-0.34mm, thick]
+  % coordinates in units of the original drawing, y downwards
+  \draw[gray] (42,42) -- (6,42) -- (6,104) -- (73,104) (93,104) -- (159,104) -- (159,42) -- (127,42)
+        (107,42) -- (62,42);
+  \foreach \x in {50,115} {
+    \draw[gray] (\x-13,18) -- (\x-8,42) (\x+13,18) -- (\x+8,42);
+    \draw[->] (\x,18) -- (\x,39);
+  }
+  \draw[gray] (73,104) -- (68,128) (93,104) -- (98,128);
+  \draw[->] (83,105) -- (83,126);
+  \node[above] at (50,18) {$x$};
+  \node[above] at (115,18) {$y$};
+  \node[below] at (83,126) {$z$};
+\end{tikzpicture}

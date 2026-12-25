@@ -1,0 +1,15 @@
+% 73411, 2007
+\begin{tikzpicture}[scale=2.6]
+  \draw[fill=gray!20] (0,0) circle (1);
+  % six 45-degree sectors, each with a radius along a side of the inscribed hexagon
+  \foreach \k in {0,...,5} {
+    \begin{scope}[rotate=-60*\k]
+      \coordinate (P) at (30:1);
+      \draw[fill=gray!60] (P) -- ++(150:1) arc (150:195:1) -- cycle;
+      \draw[fill=white] ($(P)+(172.5:0.19)$) -- ($(P)+(154.7:0.925)$)
+        arc (154.7:190.3:0.925) -- cycle;
+      \node[rotate=-90-60*\k, align=center, inner sep=0pt, font=\sffamily\bfseries]
+        at (0.195,0.62) {\fontsize{7}{7}\selectfont MACI\\[-1pt]\fontsize{10}{10}\selectfont SAJT};
+    \end{scope}
+  }
+\end{tikzpicture}

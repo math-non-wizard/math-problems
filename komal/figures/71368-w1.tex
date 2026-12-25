@@ -1,0 +1,20 @@
+% 71368, 2005
+\begin{tikzpicture}[x=2.6cm,y=2.6cm]
+  % BC = CD = DE = EA = 1, angle at A = 22.5 degrees
+  \coordinate (C) at (0,0);
+  \coordinate (B) at (0,1);
+  \coordinate (A) at ({1+sqrt(2)},0);
+  \coordinate (D) at (45:1);
+  \coordinate (E) at ({sqrt(2)},0);
+  \draw (C) -- (A) -- (B) -- cycle;
+  \draw (C) -- (D) -- (E);
+  \foreach \p/\q in {B/C, C/D, D/E, E/A}
+    \foreach \t in {-1,1}
+      \draw ($($(\p)!0.5!(\q)$)!\t*0.8pt!(\q)$) coordinate (m)
+        ($(m)!3pt!90:(\q)$) -- ($(m)!3pt!-90:(\q)$);
+  \draw (C) ++(0:0.2) arc (0:90:0.2);
+  \fill (45:0.1) circle (1pt);
+  \node[below] at (C) {$C$};
+  \node[below] at (A) {$A$};
+  \node[above] at (B) {$B$};
+\end{tikzpicture}

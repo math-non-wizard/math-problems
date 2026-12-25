@@ -1,0 +1,39 @@
+% 48188, 1968
+\begin{tikzpicture}[x=3.2mm,y=3.2mm,line width=1pt,every node/.style={font=\footnotesize,inner sep=1pt}]
+  % 16 x 10 rectangle
+  \draw (0,0) rectangle (16,10);
+  \draw (0,10)--(3,0)--(3,10) (3,3)--(16,7);
+  \node at (1.1,0.65) {$3$};
+  \node at (0.6,4) {$10$};
+  \node at (0.9,2.3) {$\mathit{I}$};
+  \node at (1.7,9.3) {$3$};
+  \node at (1.95,7.8) {$\mathit{II}$};
+  \node at (2.25,5.9) {$10$};
+  \node at (3.6,6.5) {$7$};
+  \node at (3.6,1.5) {$3$};
+  \node at (9.5,9.3) {$13$};
+  \node at (9.5,7.7) {$\mathit{III}$};
+  \node at (15.4,8.5) {$3$};
+  \node at (9.8,2.6) {$\mathit{IV}$};
+  \node at (9.5,0.7) {$13$};
+  \node at (15.4,3.5) {$7$};
+  % 23 x 7 rectangle
+  \begin{scope}[shift={(18,0)}]
+    \draw (0,0) rectangle (23,7);
+    \draw (0,0)--(23,7) (13,7)--(13,{13*7/23}) (10,0)--(10,{10*7/23});
+    \node at (0.6,3.5) {$7$};
+    \node at (6.5,6.3) {$13$};
+    \node at (5.5,4.2) {$\mathit{III}$};
+    \node at (12.4,5.2) {$3$};
+    \node at (13.6,5.2) {$3$};
+    \node at (15.2,5.8) {$\mathit{II}$};
+    \node at (17.5,6.3) {$10$};
+    \node at (5.8,0.65) {$10$};
+    \node at (8,1.25) {$\mathit{I}$};
+    \node at (9.4,1.3) {$3$};
+    \node at (10.6,1.3) {$3$};
+    \node at (16.5,2.4) {$\mathit{IV}$};
+    \node at (16.5,0.7) {$13$};
+    \node at (22.4,3.5) {$7$};
+  \end{scope}
+\end{tikzpicture}

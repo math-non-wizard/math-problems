@@ -1,0 +1,16 @@
+% Problem 4262F
+\begin{tikzpicture}[scale=10.5]
+  % OP = 1. The semicircles show how each segment is laid off on the other side.
+  \pgfmathsetmacro\pa{(sqrt(5)-1)/2}
+  \pgfmathsetmacro\pb{2*\pa-1}
+  \pgfmathsetmacro\pc{2*\pb}
+  \pgfmathsetmacro\pd{2*\pc-\pa}
+  \pgfmathsetmacro\pe{2*\pd-\pb}
+  \draw[thick] (0,0) -- (1,0);
+  \draw (1,0) arc[start angle=0,end angle=180,radius=1-\pa]
+    (0,0) arc[start angle=180,end angle=0,radius=\pb]
+    (\pa,0) arc[start angle=0,end angle=180,radius=\pa-\pc]
+    (\pb,0) arc[start angle=180,end angle=0,radius=\pd-\pb];
+  \foreach \x/\n in {0/O,1/P,\pa/P_1,\pb/P_2,\pc/P_3,\pd/P_4,\pe/P_5}
+    \node[point,label=below:$\n$] at (\x,0) {};
+\end{tikzpicture}

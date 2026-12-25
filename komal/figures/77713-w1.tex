@@ -1,0 +1,9 @@
+% 77713, 2020
+\begin{tikzpicture}[scale=0.42, line join=round]
+  \coordinate (T) at (4,9); \coordinate (R) at (11,6); \coordinate (Bo) at (7,0); \coordinate (L) at (0,3);
+  \fill[gray!50, even odd rule] (T) -- (R) -- (Bo) -- (L) -- cycle (4,3) rectangle (7,6);
+  \draw[gray] (0,0) rectangle (11,9);
+  \draw[gray] (4,3) rectangle (7,6);
+  \draw (T) -- (R) -- (Bo) -- (L) -- cycle;
+  \draw[dashed] (T) -- (4,6) (R) -- (7,6) (Bo) -- (7,3) (L) -- (4,3);
+\end{tikzpicture}

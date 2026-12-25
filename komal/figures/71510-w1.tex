@@ -1,0 +1,9 @@
+% 71510, 2005
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+  \draw (0,0) rectangle (3.2,3.1);
+  \foreach \x in {0.6,1.6,2.6} {
+    \foreach \y in {0.55,1.55,2.55} \draw (\x,\y) circle (0.16);
+    \draw[line width=1.6pt,->] (\x,0) -- (\x,0.3);
+  }
+  \foreach \y in {0.55,1.55,2.55} \draw[line width=1.6pt,->] (0,\y) -- (0.32,\y);
+\end{tikzpicture}

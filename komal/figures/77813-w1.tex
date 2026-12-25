@@ -1,0 +1,7 @@
+% 77813, 2020: conical hat, apex angle 97.18 degrees
+\begin{tikzpicture}[scale=0.85]
+  % base radius 2.1, height 1.85 (slant height 2.8), base ellipse 2.1 x 0.55
+  \fill[gray!15] (0,1.85) -- (-2.01,0.16) arc[start angle=163,end angle=377,x radius=2.1,y radius=0.55] -- cycle;
+  \foreach \t in {180,192,...,360} \draw[gray!70,very thin] (0,1.85) -- ({2.1*cos(\t)},{0.55*sin(\t)});
+  \draw[thick] (0,1.85) -- (-2.01,0.16) arc[start angle=163,end angle=377,x radius=2.1,y radius=0.55] -- cycle;
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% 79558, 2024
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+  % 4x4: the top left square is black
+  \foreach \i in {0,...,3} \foreach \j in {0,...,3}
+    {\pgfmathparse{isodd(\i+\j)}\ifnum\pgfmathresult=1 \fill (\i,\j) rectangle +(1,1);\fi}
+  \draw (0,0) rectangle (4,4);
+  % 5x5: the corners are black
+  \begin{scope}[shift={(8,0)}]
+    \foreach \i in {0,...,4} \foreach \j in {0,...,4}
+      {\pgfmathparse{iseven(\i+\j)}\ifnum\pgfmathresult=1 \fill (\i,\j) rectangle +(1,1);\fi}
+    \draw (0,0) rectangle (5,5);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+% 76563, 2017
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+  \def\g{0.16}
+  % lower left corners of the dominoes: horizontal, then vertical
+  \foreach \x/\y in {0/4.32, 2.16/4.32, 3.32/0, 1.16/0} {
+    \fill[black!55] (\x,\y) rectangle ++(2,1);
+    \draw[white,thick] (\x+1,\y) -- ++(0,1);
+  }
+  \foreach \x/\y in {4.32/3.32, 4.32/1.16, 0/0, 0/2.16} {
+    \fill[black!55] (\x,\y) rectangle ++(1,2);
+    \draw[white,thick] (\x,\y+1) -- ++(1,0);
+  }
+  % half-dominoes: lower left corner / dot positions
+  \foreach \x/\y/\n in {0/4.32/5, 1/4.32/1, 2.16/4.32/1, 3.16/4.32/4,
+      4.32/4.32/4, 4.32/3.32/4, 4.32/2.16/4, 4.32/1.16/6,
+      4.32/0/6, 3.32/0/2, 2.16/0/2, 1.16/0/3,
+      0/0/3, 0/1/8, 0/2.16/8, 0/3.16/5} {
+    \ifnum\n=1 \def\dots{0/0}\fi
+    \ifnum\n=2 \def\dots{1/1,-1/-1}\fi
+    \ifnum\n=3 \def\dots{1/1,0/0,-1/-1}\fi
+    \ifnum\n=4 \def\dots{1/1,1/-1,-1/1,-1/-1}\fi
+    \ifnum\n=5 \def\dots{1/1,1/-1,-1/1,-1/-1,0/0}\fi
+    \ifnum\n=6 \def\dots{1/1,1/0,1/-1,-1/1,-1/0,-1/-1}\fi
+    \ifnum\n=8 \def\dots{1/1,1/0,1/-1,-1/1,-1/0,-1/-1,0/1,0/-1}\fi
+    \foreach \i/\j in \dots
+      \fill[white] ({\x+0.5+0.32*\i},{\y+0.5+0.32*\j}) circle (0.115);
+  }
+\end{tikzpicture}

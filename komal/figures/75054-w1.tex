@@ -1,0 +1,8 @@
+% 75054, 2011
+\begin{tikzpicture}
+\foreach \k in {0,...,11} {
+  \pgfmathsetmacro{\r}{2.6*0.70710678^\k}
+  \fill[gray!80] (-\r,-\r) rectangle (\r,\r);
+  \fill[white] (0,0) circle (\r);
+}
+\end{tikzpicture}

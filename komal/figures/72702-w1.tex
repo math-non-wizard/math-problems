@@ -1,0 +1,18 @@
+% 72702, 2006
+\begin{tikzpicture}[scale=2.1]
+  \coordinate (A) at (230:1);
+  \coordinate (B) at (146:1);
+  \coordinate (C) at (10:1);
+  \coordinate (F) at (120:1);
+  \coordinate (T) at ($(B)!(F)!(C)$);
+  \draw (0,0) circle (1);
+  \draw[thick] (A) -- (B) -- (C) (F) -- (T);
+  \pic[draw, angle radius=3.6mm] {angle=F--T--B};
+  \fill ($(T)+(123:1mm)$) circle (0.5pt);
+  \foreach \p in {A,B,C,F,T} \fill (\p) circle (0.9pt);
+  \node[below left] at (A) {$A$};
+  \node[left] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[above] at (F) {$F$};
+  \node[below=1pt] at (T) {$T$};
+\end{tikzpicture}

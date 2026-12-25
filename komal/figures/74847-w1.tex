@@ -1,0 +1,9 @@
+% 74847, 2012
+\begin{tikzpicture}
+\coordinate (A) at (124.2:2.3); \coordinate (B) at (244.2:2.3); \coordinate (C) at (4.2:2.3); \coordinate (P) at (304.2:2.3);
+\draw[thin] (0,0) circle (2.3);
+\draw[thin] (A) -- (P);
+\draw[very thick] (A) -- (B) -- (C) -- cycle;
+\foreach \p in {A,B,C,P} \fill (\p) circle (1.8pt);
+\node at (124.2:2.65) {$A$}; \node at (244.2:2.65) {$B$}; \node at (4.2:2.65) {$C$}; \node at (304.2:2.65) {$P$};
+\end{tikzpicture}

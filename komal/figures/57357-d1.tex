@@ -1,0 +1,19 @@
+% Problem 273F
+\begin{tikzpicture}[scale=1.6]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (2.9,0);
+  \coordinate (A) at (29:{2.9*cos(29)}); % right angle at A
+  \coordinate (D) at ($(B)!1!90:(A)$);
+  \coordinate (E) at ($(A)!1!-90:(B)$);
+  \coordinate (F) at ($(C)!1!-90:(A)$);
+  \coordinate (G) at ($(A)!1!90:(C)$);
+  \coordinate (H) at (A |- B);
+  \coordinate (O) at (intersection of C--D and B--F);
+  \draw (B) -- (D) -- (E) -- (A) -- (G) -- (F) -- (C);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[dash dot] (C) -- (D) (B) -- (F) (A) -- (H);
+  \foreach \p/\pos in {A/above,B/below left,C/below right,D/left,E/above,F/right,
+    G/above,H/below} \node[point,label=\pos:$\p$] at (\p) {};
+  \node[point] at (O) {};
+  \node[above right,inner sep=1.5pt,font=\small] at (O) {$O$};
+\end{tikzpicture}

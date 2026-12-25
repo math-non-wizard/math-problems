@@ -1,0 +1,12 @@
+% 78948, 2023
+\begin{tikzpicture}[x=3.5cm,y=3.5cm]
+  % sides a, b with a^2+b^2=1, so the radii to (-b,a) and (a,b) are perpendicular
+  \def\a{0.806} \def\b{0.592}
+  \fill[gray!8] (-\b,0) rectangle ({\a-\b},\a);
+  \fill[gray!25] ({\a-\b},0) rectangle (\a,\b);
+  \draw[thick] (1,0) arc[start angle=0,end angle=180,radius=1] -- cycle;
+  \draw[thick] (-\b,0) rectangle ({\a-\b},\a);
+  \draw[thick] ({\a-\b},0) rectangle (\a,\b);
+  \foreach \p in {(-1,0),(1,0),(-\b,0),({\a-\b},0),(\a,0),(-\b,\a),({\a-\b},\a),({\a-\b},\b),(\a,\b)}
+    \fill \p circle[radius=1.6pt];
+\end{tikzpicture}

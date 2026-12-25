@@ -1,0 +1,15 @@
+% 72611, 2008
+\begin{tikzpicture}[scale=1.2]
+\coordinate (A) at (0,2);
+\coordinate (B) at (0,0);
+\coordinate (C) at (3,0);
+\coordinate (D) at (3,2);
+\coordinate (E) at ($(C)!-1!(A)$);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(E)--(B);
+\node[above left=-1pt] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[above right=-1pt] at (C) {$C$};
+\node[above right=-1pt] at (D) {$D$};
+\node[right] at (E) {$E$};
+\end{tikzpicture}

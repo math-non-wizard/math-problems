@@ -1,0 +1,17 @@
+% 53756, 1986
+\begin{tikzpicture}[x=4.6cm,y=4.6cm]
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0);
+  \coordinate (C) at (1,1); \coordinate (D) at (0,1);
+  \coordinate (A1) at (0.2,0); \coordinate (B1) at (1,0.2);
+  \coordinate (C1) at (0.8,1); \coordinate (D1) at (0,0.8);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (C1) (B) -- (D1) (C) -- (A1) (D) -- (B1);
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above left] at (D) {$D$};
+  \node[below] at (A1) {$A_1$};
+  \node[right] at (B1) {$B_1$};
+  \node[above] at (C1) {$C_1$};
+  \node[left] at (D1) {$D_1$};
+\end{tikzpicture}

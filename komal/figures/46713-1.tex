@@ -1,0 +1,11 @@
+% 46713, 1970
+\begin{tikzpicture}[x=8.2mm,y=8.2mm]
+  \def\h{0.866}
+  % 8 horizontal lines; the slanting lines run on a little below the last one
+  \def\e{8.55}
+  \foreach \k in {1,...,8} \draw (-\k/2,-\k*\h)--(\k/2,-\k*\h);
+  \foreach \j in {0,...,8} {
+    \draw (\j/2,-\j*\h)--({\j-\e/2},-\e*\h);
+    \draw (-\j/2,-\j*\h)--({\e/2-\j},-\e*\h);
+  }
+\end{tikzpicture}

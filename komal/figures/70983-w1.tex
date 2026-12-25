@@ -1,0 +1,13 @@
+% 70983, 2004
+\begin{tikzpicture}[scale=0.3]
+  % side 12, tilted by atan(5/12); BK = 5, CL = 10
+  \coordinate (B) at (0,0); \coordinate (C) at (-22.62:12);
+  \coordinate (A) at (67.38:12); \coordinate (D) at ($(C)+(A)$);
+  \coordinate (K) at (67.38:5);
+  \coordinate (L) at ($(C)+(67.38:10)$);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[very thick] (K) -- (L);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$};
+  \node[below right=-1pt] at (C) {$C$}; \node[right] at (D) {$D$};
+  \node[left] at (K) {$K$}; \node[right] at (L) {$L$};
+\end{tikzpicture}

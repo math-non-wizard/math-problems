@@ -1,0 +1,13 @@
+% 72467, 2007
+\begin{tikzpicture}[scale=0.65, line join=bevel]
+  \foreach \n/\s in {1/0, 2/1.48, 3/3.98, 4/7.48} {
+    \begin{scope}[shift={(\s,0)}]
+      \draw[thick] (0,0) -- (\n,0) -- (60:\n) -- cycle;
+      \foreach \j [evaluate=\j as \m using int(\n-\j-1)] in {0,...,\numexpr\n-1} {
+        \foreach \i in {0,...,\m} {
+          \draw[thick, fill=gray!60] ($(\i,0)+\j*(60:1)$) -- ++(1,0) -- ++(120:1) -- cycle;
+        }
+      }
+    \end{scope}
+  }
+\end{tikzpicture}

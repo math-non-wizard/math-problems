@@ -1,0 +1,7 @@
+% 39361, 1984
+\begin{tikzpicture}[x=0.125cm,y=0.125cm]
+  % span 60 m, height 15 m, supports every 5 m
+  \draw[thick] plot[domain=0:60,samples=61] (\x,{\x*(60-\x)/60});
+  \draw[thick] (0,0) -- (60,0);
+  \foreach \x in {5,10,...,55} \draw[thick] (\x,0) -- (\x,{\x*(60-\x)/60});
+\end{tikzpicture}

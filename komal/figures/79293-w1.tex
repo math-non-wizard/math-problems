@@ -1,0 +1,21 @@
+% 79293, 2024
+\begin{tikzpicture}[scale=5]
+\def\t{0.2} % side of the small squares
+\fill[gray!18] (0,0) rectangle (1,1);
+\fill[gray!50] (\t,0) rectangle (1-\t,\t) (1-\t,\t) rectangle (1,1-\t);
+\draw (0,\t)--(1,\t) (1-\t,0)--(1-\t,1) (\t,0)--(\t,\t) (1-\t,1-\t)--(1,1-\t);
+\draw[thick] (0,0) rectangle (1,1);
+\node[below] at (0,0) {$A$};
+\node[below] at (1,0) {$B$};
+\node[above] at (1,1) {$C$};
+\node[above] at (0,1) {$D$};
+\node[left] at (0,\t) {$E$};
+\node[above left] at (1-\t,\t) {$F$};
+\node[above] at (1-\t,1) {$G$};
+\node[below] at (\t,0) {$H$};
+\node[above] at (\t,\t) {$K$};
+\node[below] at (1-\t,0) {$L$};
+\node[right] at (1,\t) {$M$};
+\node[left] at (1-\t,1-\t) {$N$};
+\node[right] at (1,1-\t) {$P$};
+\end{tikzpicture}

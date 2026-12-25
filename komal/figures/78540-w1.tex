@@ -1,0 +1,19 @@
+% 78540, 2022
+\begin{tikzpicture}[scale=0.7]
+\foreach \off/\part in {0/a,7/b} {
+  \begin{scope}[xshift=\off*0.7cm]
+  \draw (0,0) grid (3,3);
+  \foreach \l/\x in {a/0.5,b/1.5,c/2.5} {\node at (\x,-0.35) {\footnotesize$\l$};}
+  \foreach \y in {1,2,3} {\node at (-0.25,\y-0.5) {\footnotesize$\y$};}
+  \node at (-0.9,-0.35) {\footnotesize$\part$)};
+  \end{scope}
+}
+\foreach \y/\row in {2.5/{0,1,1},1.5/{2,3,1},0.5/{2,1,1}} {
+  \foreach \v [count=\i from 0] in \row {\node at (\i+0.5,\y) {\large$\v$};}
+}
+\begin{scope}[xshift=4.9cm]
+\foreach \y/\row in {2.5/{2,1,0},1.5/{1,2,3},0.5/{2,0,1}} {
+  \foreach \v [count=\i from 0] in \row {\node at (\i+0.5,\y) {\large$\v$};}
+}
+\end{scope}
+\end{tikzpicture}

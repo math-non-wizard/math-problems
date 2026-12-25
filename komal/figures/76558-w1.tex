@@ -1,0 +1,16 @@
+% 76558, 2017
+\begin{tikzpicture}[scale=0.54]
+  \fill (0,0) circle (2.6pt);
+  % hexagon of side s with its right vertex at (s0,0); the nested ones share that vertex
+  \foreach \right/\n in {3/1, 7.5/2, 14.5/3} {
+    \foreach \s in {1,...,\n} {
+      \begin{scope}[shift={(\right-\s,0)}]
+        \draw (0:\s) -- (60:\s) -- (120:\s) -- (180:\s) -- (240:\s) -- (300:\s) -- cycle;
+        \foreach \a in {0,60,...,300}
+          \foreach \k in {1,...,\s}
+            \fill ($(\a:\s)!{(\k-1)/\s}!(\a+60:\s)$) circle (2.6pt);
+      \end{scope}
+    }
+  }
+  \foreach \x/\t in {0/1, 2/6, 5.5/15, 11.5/28} \node at (\x,-3.5) {$\t$};
+\end{tikzpicture}

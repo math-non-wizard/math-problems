@@ -1,0 +1,12 @@
+% 44445, 1993
+\begin{tikzpicture}[]
+\coordinate (A) at (0,0);
+\coordinate (B) at (6.4,0.5);
+\coordinate (C) at (5.3,4.6);
+\coordinate (D) at (1.2,3.6);
+\foreach \t in {0.2,0.4,0.6,0.8} {
+  \draw ($(A)!\t!(B)$) -- ($(D)!\t!(C)$);
+  \draw ($(A)!\t!(D)$) -- ($(B)!\t!(C)$);
+}
+\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+% 54326, 1987
+\begin{tikzpicture}[x=4cm,y=4cm]
+  % BC = 1, AB = AC = golden ratio, AX = BX = AY = CY = 1
+  \coordinate (A) at (0,1.53884);
+  \coordinate (B) at (-0.5,0);
+  \coordinate (C) at (0.5,0);
+  \coordinate (X) at (0.30902,0.58779);
+  \coordinate (Y) at (-0.30902,0.58779);
+  \draw[very thick] (A) -- (B) -- (C) -- cycle;
+  \draw (A) arc[start angle=108,end angle=216,radius=1];
+  \draw (A) arc[start angle=72,end angle=-36,radius=1];
+  \draw (B) arc[start angle=252,end angle=288,radius=1.61803];
+  \draw (X) +(18:0.06) -- +(198:0.06);
+  \draw (Y) +(162:0.06) -- +(-18:0.06);
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node at ($(X)+(0.065,0.09)$) {$X$};
+  \node at ($(Y)+(-0.065,0.09)$) {$Y$};
+  \node at ($(B)+(36:0.2)$) {$72^\circ$};
+  \node at ($(C)+(144:0.2)$) {$72^\circ$};
+\end{tikzpicture}

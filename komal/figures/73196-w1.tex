@@ -1,0 +1,19 @@
+% 73196, 2008
+\begin{tikzpicture}[x=0.021cm,y=0.021cm]
+\draw (7,0) -- (245,0) .. controls (242,55) and (238,110) .. (227,133) -- (25,133) .. controls (14,110) and (10,55) .. cycle;
+\draw (261,0) -- (499,0) .. controls (496,55) and (492,110) .. (481,133) -- (279,133) .. controls (268,110) and (264,55) .. cycle;
+\draw (126,0) -- ++(135:82) coordinate (J);
+\draw[line width=2pt,line cap=round] (J) ++(135:41) -- ++(-45:82);
+\fill (J) circle (2.3pt) (126,0) circle (2.3pt);
+\node[above right=-2pt,font=\footnotesize] at ($(J)+(1,2)$) {31 cm};
+\node[left,font=\footnotesize] at ($(126,0)!0.4!(J)+(-3,-2)$) {31 cm};
+\draw (380,0) -- ++(135:82) coordinate (K);
+\draw[line width=2pt,line cap=round] (K) ++(0,41) -- ++(0,-82);
+\fill (K) circle (2.3pt) (380,0) circle (2.3pt);
+\node[left,font=\footnotesize] at (K) {31 cm};
+\node[above right=-2pt,font=\footnotesize] at ($(380,0)!0.68!(K)+(2,0)$) {31 cm};
+\draw[->] (126,0) ++(135:32) arc (135:45:32);
+\node[font=\footnotesize,inner sep=1pt] at (129,15) {$90^\circ$};
+\draw[->] (380,0) ++(135:32) arc (135:45:32);
+\node[font=\footnotesize,inner sep=1pt] at (383,15) {$90^\circ$};
+\end{tikzpicture}

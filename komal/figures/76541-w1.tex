@@ -1,0 +1,22 @@
+% 76541, 2017
+\begin{tikzpicture}[x=0.0058cm,y=-0.0058cm]
+  \coordinate (A) at (422,605);
+  \coordinate (B) at (805,618);
+  \coordinate (C) at (565,238);
+  \coordinate (A1) at ($(B)!0.404!(C)$);
+  \coordinate (B1) at ($(A)!0.245!(C)$);
+  \coordinate (C1) at ($(A)!0.437!(B)$);
+  % sides of the outer triangle: through A, B, C, parallel to those of A1B1C1
+  \coordinate (Cp) at ($(C)+(B1)-(A1)$);
+  \coordinate (Ap) at ($(A)+(C1)-(B1)$);
+  \coordinate (Bp) at ($(B)+(A1)-(C1)$);
+  \coordinate (A2) at (intersection of C--Cp and B--Bp);
+  \coordinate (B2) at (intersection of C--Cp and A--Ap);
+  \coordinate (C2) at (intersection of A--Ap and B--Bp);
+  \draw[thin] (A2) -- (B2) -- (C2) -- cycle;
+  \draw[thin] (A1) -- (B1) -- (C1) -- cycle;
+  \draw[very thick] (A) -- (B) -- (C) -- cycle;
+  \foreach \p/\pos/\t in {A/below left/A, B/below right/B, C/above/C,
+      A1/right/A_1, B1/left/B_1, C1/below/C_1, A2/above/A_2, B2/above/B_2, C2/right/C_2}
+    {\fill (\p) circle (1.6pt); \node[\pos] at (\p) {$\t$};}
+\end{tikzpicture}

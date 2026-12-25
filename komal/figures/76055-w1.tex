@@ -1,0 +1,18 @@
+% 76055, 2015
+\begin{tikzpicture}[x=9mm,y=9mm,line join=round]
+\coordinate (L) at (-2.208,0.209); \coordinate (F) at (0.520,-0.695);
+\coordinate (G) at (1.689,0.487); \coordinate (T) at (0,3.106);
+\draw[dashed] (L) -- (G);
+% balls, back to front
+\foreach \p in {(0.490,0.693),(-0.640,0.612),(0,1.452),(0.151,0.350)}
+  \shade[ball color=gray!60] \p circle (0.580);
+\draw (T) -- (L) -- (F) -- (G) -- cycle (T) -- (F);
+\begin{scope}[shift={(3.1,-0.45)}]
+  \draw[dashed] (0.58,0) arc (0:180:0.58 and 0.11);
+  \foreach \i in {0,...,3} \shade[ball color=gray!60] (0,0.58+1.16*\i) circle (0.578);
+  \draw (-0.58,4.64) -- (-0.58,0) arc (180:360:0.58 and 0.11) -- (0.58,4.64);
+  \draw (0,4.64) ellipse (0.58 and 0.11);
+\end{scope}
+\node at (0,-1.25) {\textit{Figure 1}};
+\node at (3.1,-1.25) {\textit{Figure 2}};
+\end{tikzpicture}

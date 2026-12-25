@@ -1,0 +1,10 @@
+% 76492, 2017
+\begin{tikzpicture}[scale=2.3]
+  % centres of the three small circles: equilateral triangle of side 1
+  \def\r{0.7166}
+  \draw (150:0.57735) circle (\r);
+  \draw (30:0.57735) circle (\r);
+  \draw (270:0.57735) circle (\r);
+  % circle through the three triple points
+  \draw (0,0) circle ({0.288675+sqrt(\r*\r-0.25)});
+\end{tikzpicture}

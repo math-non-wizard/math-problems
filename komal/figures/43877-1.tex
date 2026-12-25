@@ -1,0 +1,10 @@
+% 43877, 1990
+\begin{tikzpicture}
+\coordinate (A) at (203.5:2.6); \coordinate (B) at (-23.5:2.6); \coordinate (C) at (187:2.6); \coordinate (D) at (36.7:2.6); \coordinate (M) at (118:2.6);
+\draw (B) arc (-23.5:203.5:2.6);
+\draw[thick] (A) -- (B) (C) -- (D) (A) -- (M) -- (B);
+\coordinate (S) at (intersection of M--A and C--D);
+\coordinate (T) at (intersection of M--B and C--D);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[left] at (C) {$C$}; \node[right] at (D) {$D$}; \node[above] at (M) {$M$};
+\node[above left=-1pt] at (S) {$S$}; \node[above=3pt] at (T) {$T$};
+\end{tikzpicture}

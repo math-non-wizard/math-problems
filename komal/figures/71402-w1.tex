@@ -1,0 +1,14 @@
+% 71402, 2005
+\begin{tikzpicture}[scale=0.04]
+  % AB = 40, BC = 78, CD = 74, DE = 53, EF = 65, FA = 87
+  \coordinate (A) at (0,0);
+  \coordinate (B) at ($(A)+(-120:40)$);
+  \coordinate (C) at ($(B)+(-60:78)$);
+  \coordinate (D) at ($(C)+(0:74)$);
+  \coordinate (E) at ($(D)+(60:53)$);
+  \coordinate (F) at (87,0);
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+  \node[above left=-2pt] at (A) {$A$}; \node[left] at (B) {$B$};
+  \node[below left=-2pt] at (C) {$C$}; \node[below right=-2pt] at (D) {$D$};
+  \node[right] at (E) {$E$}; \node[above right=-2pt] at (F) {$F$};
+\end{tikzpicture}

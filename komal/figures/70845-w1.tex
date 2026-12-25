@@ -1,0 +1,16 @@
+% 70845, 2004
+\begin{tikzpicture}[x={(3cm,0cm)},y={(1.55cm,0.95cm)},z={(0cm,3cm)}]
+  \coordinate (A) at (0,0,0); \coordinate (B) at (1,0,0);
+  \coordinate (C) at (1,1,0); \coordinate (D) at (0,1,0);
+  \coordinate (E) at (0,0,1); \coordinate (F) at (1,0,1);
+  \coordinate (G) at (1,1,1); \coordinate (H) at (0,1,1);
+  \coordinate (K) at (0,0,0.3333); \coordinate (L) at (0,0,0.6667);
+  \draw[dashed] (A) -- (D) -- (C) (D) -- (H);
+  \draw[thick] (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle (E) -- (F) -- (G) (B) -- (F);
+  \foreach \p in {K,L} \draw[thick] ($(\p)+(-2pt,0)$) -- ($(\p)+(2pt,0)$);
+  \node[left] at (A) {$A$}; \node[below right=-1pt] at (B) {$B$};
+  \node[right] at (C) {$C$}; \node[above left=-2pt] at (D) {$D$};
+  \node[left] at (E) {$E$}; \node[below right=-1pt] at (F) {$F$};
+  \node[right] at (G) {$G$}; \node[above] at (H) {$H$};
+  \node[left] at (K) {$K$}; \node[left] at (L) {$L$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% 71240, 2005
+\begin{tikzpicture}[x=0.025cm,y=0.025cm]
+  % AB = 97, AD = 125; the large top is AD wide and 2 AB high, concentric with ABCD
+  \coordinate (A) at (-48.5,-62.5);
+  \coordinate (B) at (48.5,-62.5);
+  \coordinate (C) at (48.5,62.5);
+  \coordinate (D) at (-48.5,62.5);
+  \coordinate (Bp) at (-62.5,-97);
+  \coordinate (Cp) at (62.5,-97);
+  \coordinate (C1) at (62.5,97);
+  \coordinate (B1) at (-62.5,97);
+  \coordinate (Ap) at (-62.5,0);
+  \coordinate (Dp) at (62.5,0);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (Bp) -- (Cp) -- (C1) -- (B1) -- cycle;
+  \draw[thin, dashed] ($(Ap)+(-9,0)$) -- ($(Dp)+(9,0)$);
+  \node[below] at ($(A)+(6,0)$) {$A$};
+  \node[below] at ($(B)+(-6,0)$) {$B$};
+  \node[above] at ($(C)+(-6,0)$) {$C$};
+  \node[above] at ($(D)+(6,0)$) {$D$};
+  \node[above] at (B1) {$B_1$};
+  \node[above] at (C1) {$C_1$};
+  \node[below] at (Bp) {$B'$};
+  \node[below] at (Cp) {$C'$};
+  \node[below left=-1pt] at (Ap) {$A'$};
+  \node[below right=-1pt] at (Dp) {$D'$};
+\end{tikzpicture}

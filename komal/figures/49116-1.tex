@@ -1,0 +1,14 @@
+% 49116, 1969
+\begin{tikzpicture}[x=6.5mm,y=6.5mm]
+  \def\h{0.866}
+  \fill (0,0) circle (2.6pt);
+  \foreach \p in {(1.7,0),(2.7,0),(2.2,\h),(4.35,0),(5.35,0),(6.35,0),(4.85,\h),(5.85,\h),(5.35,2*\h)}
+    \fill \p circle (2.6pt);
+  % mirror image of the third triangle
+  \foreach \p in {(7.35,0),(6.85,\h),(7.85,\h),(6.35,2*\h),(7.35,2*\h),(8.35,2*\h)}
+    \draw[thick] \p circle (2.4pt);
+  \draw[dashed] (0.95,-0.3)--(0.95,0.8) (3.6,-0.3)--(3.6,1.5);
+  % slanted line midway between the triangle and its mirror image
+  \draw[dashed] ({6.85+0.36/1.732},-0.36)--({6.85-2.08/1.732},2.08);
+  \foreach \x in {8.45,8.7,8.95,9.2} \fill (\x,0) circle (0.9pt);
+\end{tikzpicture}

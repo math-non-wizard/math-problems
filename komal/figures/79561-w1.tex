@@ -1,0 +1,24 @@
+% 79561, 2024
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\foreach \n [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T} \coordinate (\n) at ({261+18*\i}:1.6);
+\fill[blue!65] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--(O)--(P)--(Q)--(R)--(S)--(T)--cycle;
+\fill[red!40] (R)--(S)--(T)--(C)--(D)--(E)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--(O)--(P)--(Q)--(R)--(S)--(T)--cycle;
+\foreach \n [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T} {\fill (\n) circle[radius=1.2pt]; \node[inner sep=0pt] at ({261+18*\i}:1.87) {\scriptsize$\n$};}
+\end{scope}
+\begin{scope}[shift={(4.45,0)}]
+\foreach \n [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T} \coordinate (\n) at ({261+18*\i}:1.6);
+\fill[blue!65] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--(O)--(P)--(Q)--(R)--(S)--(T)--cycle;
+\fill[white] (A)--(B)--(K)--(L)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--(O)--(P)--(Q)--(R)--(S)--(T)--cycle;
+\foreach \n [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T} {\fill (\n) circle[radius=1.2pt]; \node[inner sep=0pt] at ({261+18*\i}:1.87) {\scriptsize$\n$};}
+\end{scope}
+\begin{scope}[shift={(8.9,0)}]
+\foreach \n [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T} \coordinate (\n) at ({261+18*\i}:1.6);
+\fill[blue!65] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--(O)--(P)--(Q)--(R)--(S)--(T)--cycle;
+\fill[green!45] (M)--(Q)--(R)--(L)--cycle (K)--(J)--(F)--(E)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--(O)--(P)--(Q)--(R)--(S)--(T)--cycle;
+\foreach \n [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T} {\fill (\n) circle[radius=1.2pt]; \node[inner sep=0pt] at ({261+18*\i}:1.87) {\scriptsize$\n$};}
+\end{scope}
+\end{tikzpicture}

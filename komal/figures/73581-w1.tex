@@ -1,0 +1,22 @@
+% 73581, 2009
+\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+  \foreach \s/\px/\py in {0/0/0, 11/5/5} {
+    \begin{scope}[xshift=\s*0.42cm]
+      \foreach \i in {0,...,7} \foreach \j in {0,...,7} {
+        \pgfmathparse{int(mod(\i+\j,2))}
+        \ifnum\pgfmathresult=0
+          \fill[pattern=north east lines] (\i,\j) rectangle +(1,1);
+        \fi
+      }
+      \draw[very thin,step=0.42cm] (0,0) grid (8,8);
+      \foreach \a in {0,1,2} \foreach \b in {0,1,2} {
+        \begin{scope}[shift={(\px+\a+0.5,\py+\b)}]
+          \filldraw[fill=black,draw=white,line width=0.5pt]
+            (-0.36,0.08) -- (-0.36,0.22) -- (-0.22,0.28) -- (-0.1,0.55) -- (-0.22,0.58) -- (-0.22,0.64)
+            -- (-0.09,0.66) arc[start angle=240,end angle=-60,radius=0.18] -- (0.22,0.64) -- (0.22,0.58)
+            -- (0.1,0.55) -- (0.22,0.28) -- (0.36,0.22) -- (0.36,0.08) -- cycle;
+        \end{scope}
+      }
+    \end{scope}
+  }
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% Problem 614F
+% The figure is wrong on purpose, as in the original: the line joining the ends of the
+% diameters really passes through the second point common to the circles.
+\begin{tikzpicture}[scale=1.5]
+  \def\r{1.53} \def\d{1.2} \def\h{.78} % radius, half the distance of the centers,
+  \pgfmathsetmacro\s{sqrt(\r^2-\h^2)}  % depth of the secant and half its chords
+  \coordinate (A) at (0,{sqrt(\r^2-\d^2)});
+  \coordinate (B1) at (-\d-\s,-\h);
+  \coordinate (B2) at (\d+\s,-\h);
+  \coordinate (C1) at (\s-\d,-\h);
+  \coordinate (C2) at (\d-\s,-\h);
+  \draw[pattern=horizontal lines] (A) -- (C1) -- (C2) -- cycle;
+  \draw[thick] (-\d,0) circle[radius=\r] (\d,0) circle[radius=\r];
+  \draw (A) -- (B1) -- (B2) -- cycle;
+  \node[point] at (0,{-sqrt(\r^2-\d^2)}) {};
+  \node[point,label=above:$A$] at (A) {};
+  \node[point,label=above left:$O_1$] at ($(A)!.5!(B1)$) {};
+  \node[point,label=above right:$O_2$] at ($(A)!.5!(B2)$) {};
+  \node[point,label=below left:$B_1$] at (B1) {};
+  \node[point,label=below right:$B_2$] at (B2) {};
+  \node[point,label={[label distance=2pt]below right:$C_1$}] at (C1) {};
+  \node[point,label={[label distance=2pt]below left:$C_2$}] at (C2) {};
+\end{tikzpicture}

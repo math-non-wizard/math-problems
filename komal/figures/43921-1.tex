@@ -1,0 +1,18 @@
+% 43921, 1991
+\begin{tikzpicture}
+\coordinate (A) at (0.000,4.800);
+\coordinate (B) at (4.800,4.800);
+\coordinate (C) at (4.800,0.000);
+\coordinate (D) at (0.000,0.000);
+\coordinate (D') at (4.800,2.208);
+\coordinate (A') at (1.155,5.331);
+\coordinate (E) at (1.775,4.800);
+\coordinate (P) at (0.700,4.800);
+\coordinate (Q) at (2.908,0.000);
+\draw[dashed] (P) -- (A) -- (D) -- (Q);
+\draw[very thick, line join=round] (P) -- (A') -- (D') -- (Q) -- cycle;
+\draw[very thick, line join=round] (E) -- (B) -- (C) -- (Q);
+\fill (E) circle (2pt);
+\node[above left] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[below left] at (D) {$D$};
+\node[above] at (A') {$A'$}; \node[right] at (D') {$D'$}; \node[above right=-1pt] at (E) {$E$};
+\end{tikzpicture}

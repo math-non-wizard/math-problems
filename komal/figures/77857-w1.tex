@@ -1,0 +1,18 @@
+% 77857, 2020
+\begin{tikzpicture}[x=1.4cm, y=1.4cm]
+  \draw (0,0) -- (6,0);
+  \foreach \i in {1,2,3} {
+    \draw (2*\i,0) arc[start angle=0, end angle=180, radius=\i];
+    \draw[thin] (0.555*\i,0) -- (0.555*\i,2.85) node[above] {$b_\i$};
+  }
+  \draw[] (0.8325,1.2665) circle[radius=0.2775];
+  \draw[] (1.3875,2.1936) circle[radius=0.2775];
+  \draw[thick,dashed] (1.1100,1.5511) circle[radius=0.5550];
+  \node at ($(1,0)+(30:1)+(30:0.25)$) {$c_1$};
+  \node at ($(2,0)+(45:2)+(45:-0.3)$) {$c_2$};
+  \node at ($(3,0)+(55:3)+(55:-0.3)$) {$c_3$};
+  \foreach \x/\n in {0/A, 0.555/B_1, 1.11/B_2, 1.665/B_3, 2/C_1, 4/C_2, 6/C_3} {
+    \fill (\x,0) circle[radius=1.6pt];
+    \node[below, font=\small, inner sep=2pt, xshift={ifthenelse(\x==2,2,0)*1pt}] at (\x,-0.03) {$\n$};
+  }
+\end{tikzpicture}

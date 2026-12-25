@@ -1,0 +1,138 @@
+% Problem 795F
+% Line drawing after the engraving from Kepler's works that KöMaL printed. The outlines
+% are traced from it; the shading and the stand are simplified. The letters are those
+% of the text of the problem.
+\begin{tikzpicture}[x=.8cm,y=-.8cm,line join=round,line cap=round,
+    bar/.style={line width=.4pt,double=white,double distance=#1},
+    rim/.style={rotate around={#1}}]
+  % The stand: base, foot, scrolls and spikes.
+  \draw[fill=white] (3.5,11.88) -- (8.95,11.88) -- (10.27,13.8) -- (4.22,13.8) -- cycle;
+  \draw[fill=gray!40] (4.22,13.8) rectangle (10.27,14.27);
+  \draw[fill=gray!60] (3.5,11.88) -- (3.52,12.3) -- (4.22,14.27) -- (4.22,13.8) -- cycle;
+  \draw[fill=white] (4.35,12.7) -- (5.4,12.7) .. controls (5.6,12) and (8,12) ..
+    (8.2,12.7) -- (9.3,12.7) -- (9.45,13.15) -- (7.85,13.15) .. controls (7.7,13.65)
+    and (6.6,13.65) .. (6.4,13.15) -- (4.7,13.15) -- cycle;
+  \draw[fill=gray!40] (4.7,13.15) -- (6.4,13.15) .. controls (6.6,13.65) and (7.7,13.65)
+    .. (7.85,13.15) -- (9.45,13.15) -- (9.45,13.45) -- (7.85,13.45) .. controls
+    (7.7,13.9) and (6.6,13.9) .. (6.4,13.45) -- (4.7,13.45) -- cycle;
+  \foreach \s in {1,-1} { % the left and the right half
+    \begin{scope}[shift={(6.7,0)},xscale=\s]
+      \draw[fill=gray!15] (-1.72,11.3) .. controls (-1.75,12.1) and (-1.9,12.2) ..
+        (-2.2,12.2) -- (-2.2,12.65) .. controls (-1.5,12.65) and (-1.3,12.2) ..
+        (-1.3,11.3) -- cycle;
+      \draw[fill=white] (-1.4,11.3) .. controls (-1.3,11.75) and (-.9,11.85) ..
+        (-.45,11.85) -- (-.2,11.3) .. controls (-.6,11.3) and (-1,11.2) .. (-1.4,10.85)
+        -- cycle;
+      \draw[fill=white] (-2.35,12.05) rectangle (-1.95,12.7);
+      \draw[fill=gray!60] (-2.35,12.05) -- (-3.2,12.38) -- (-2.35,12.7) -- cycle;
+      \draw[fill=white] (-1.95,10.8) rectangle (-1.4,11.35);
+      \draw[fill=gray!60] (-1.95,10.8) -- (-2.75,11.08) -- (-1.95,11.35) -- cycle;
+    \end{scope}
+  }
+  \draw[fill=gray!30] (6.35,10.9) -- (7.05,10.9) -- (7.05,13) -- (6.35,13) -- cycle;
+  \draw[fill=white] (6.75,13) rectangle (7.45,13.3);
+  \draw[fill=gray!60] (6.8,13.3) -- (7.4,13.3) -- (7.1,13.75) -- cycle;
+  \draw[fill=gray!60] (5.05,10.95) .. controls (5,10.4) and (5.4,10.2) .. (5.8,10.1)
+    -- (8,10.1) .. controls (8,10.6) and (7.9,10.95) .. (7.3,10.95) .. controls
+    (6.9,10.95) and (6.7,11.2) .. (6.2,11.2) .. controls (5.6,11.2) and (5.4,10.95)
+    .. (5.05,10.95) -- cycle;
+  % The sphere of Saturn: the outside of the bowl, the rim and the inside.
+  \draw[left color=gray!75,right color=gray!10] (.5,5.1) .. controls (1.1,8.1) and
+    (4,10.25) .. (7,10.28) .. controls (9.4,10.25) and (11,8.8) .. (11.65,7.3) -- cycle;
+  \draw[fill=white] (8.1,8.05) .. controls (8.1,9.4) and (7.9,10.5) .. (7.2,10.95)
+    .. controls (8.1,10.95) and (8.55,9.9) .. (8.5,8) -- cycle;
+  \draw[rim={-9.3:(6.38,4.9)},fill=gray!50] (6.38,4.9) ellipse[x radius=6.43,y radius=3.1];
+  \draw[rim={-9.3:(6.38,4.6)},fill=white] (6.38,4.6) ellipse[x radius=6.43,y radius=3.1];
+  \draw[rim={-9.3:(6.38,4.53)},left color=white,right color=gray!45]
+    (6.38,4.53) ellipse[x radius=5.72,y radius=2.72];
+  % The cube: the edges behind and below.
+  \draw[bar=2.6mm] (2.9,.5) -- (2.9,5.7) -- (3.75,6.8) (7.88,.4) -- (7.88,3.6)
+    (8.2,5.7) -- (9.22,7.37);
+  % The sphere of Jupiter.
+  \draw[left color=gray!50,right color=gray!5] (3.17,3.8) .. controls (3.3,5.6) and
+    (4.9,7.3) .. (6.9,7.32) .. controls (8.3,7.3) and (9.2,6.3) .. (9.43,5.03) -- cycle;
+  \draw[rim={-13.9:(6.3,4.4)},fill=white] (6.3,4.4) ellipse[x radius=3.21,y radius=1.35];
+  \draw[rim={-13.9:(6.3,4.37)},left color=white,right color=gray!45]
+    (6.3,4.37) ellipse[x radius=2.96,y radius=1.2];
+  % The tetrahedron: the edges behind.
+  \begin{scope}
+    \clip (4.3,1) -- (4.3,5) -- (5.1,5.32) -- (6,5.6) -- (10,6) -- (10,1) -- cycle;
+    \draw[bar=1.2mm] (8.75,4.95) -- (5.2,3.45) -- (5.1,5.6) (5.2,3.45) -- (6.2,1.75);
+  \end{scope}
+  % The sphere of Mars.
+  \draw[left color=gray!60,right color=gray!5] (5.4,4.6) .. controls (5.5,5.5) and
+    (7,5.5) .. (7.16,4.6) -- cycle;
+  \draw[fill=white] (6.28,4.6) ellipse[x radius=.88,y radius=.28];
+  \draw[fill=gray!40] (6.28,4.6) ellipse[x radius=.76,y radius=.2];
+  % The dodecahedron; in it the sphere of the Earth, the icosahedron, the sphere of
+  % Venus, the octahedron and the sphere of Mercury.
+  \draw[very thin,gray]
+    (5.820,3.775) -- (5.541,3.746) (5.820,3.775) -- (5.992,4.300)
+    (5.820,3.775) -- (6.270,3.450) (5.820,4.596) -- (5.992,4.300)
+    (6.720,3.775) -- (6.999,3.746) (6.720,3.775) -- (6.270,3.450)
+    (6.720,3.775) -- (6.548,4.300) (6.720,4.596) -- (6.548,4.300)
+    (6.270,3.221) -- (6.270,3.450) (5.992,4.300) -- (6.548,4.300);
+  \draw[very thin,gray!80] (6.27,4) circle[radius=.62] circle[radius=.49]
+    (6.270,3.486) -- (5.743,3.866) (6.270,3.486) -- (5.944,3.519)
+    (6.270,3.486) -- (6.797,3.866) (6.270,3.486) -- (6.270,4.080)
+    (6.270,3.486) -- (6.596,3.519) (5.743,3.866) -- (5.944,3.519)
+    (5.743,3.866) -- (5.944,4.481) (5.743,3.866) -- (6.270,4.080)
+    (5.743,3.866) -- (5.743,4.134) (6.797,3.866) -- (6.270,4.080)
+    (6.797,3.866) -- (6.596,3.519) (6.797,3.866) -- (6.797,4.134)
+    (6.797,3.866) -- (6.596,4.481) (5.944,4.481) -- (6.270,4.080)
+    (5.944,4.481) -- (5.743,4.134) (5.944,4.481) -- (6.270,4.514)
+    (5.944,4.481) -- (6.596,4.481) (6.270,4.080) -- (6.596,4.481)
+    (6.270,4.514) -- (6.596,4.481) (6.797,4.134) -- (6.596,4.481);
+  \draw[very thin]
+    (6.700,3.869) -- (6.505,4.240) (6.700,3.869) -- (6.270,3.594)
+    (5.840,4.131) -- (6.035,3.760) (5.840,4.131) -- (6.505,4.240)
+    (5.840,4.131) -- (6.270,3.594) (5.840,4.131) -- (6.270,4.406)
+    (6.035,3.760) -- (6.270,3.594) (6.505,4.240) -- (6.270,3.594)
+    (6.505,4.240) -- (6.270,4.406);
+  \shade[ball color=gray!60] (6.27,4) circle[radius=.25];
+  \draw[line width=.3pt,double=white,double distance=.35mm]
+    (5.820,3.404) -- (6.270,3.221) (5.820,3.404) -- (5.992,3.700)
+    (5.820,3.404) -- (5.541,3.746) (5.820,4.225) -- (5.992,3.700)
+    (5.820,4.225) -- (6.270,4.550) (5.820,4.225) -- (5.541,4.254)
+    (5.820,4.596) -- (5.541,4.254) (5.820,4.596) -- (6.270,4.779)
+    (6.720,3.404) -- (6.270,3.221) (6.720,3.404) -- (6.999,3.746)
+    (6.720,3.404) -- (6.548,3.700) (6.720,4.225) -- (6.270,4.550)
+    (6.720,4.225) -- (6.548,3.700) (6.720,4.225) -- (6.999,4.254)
+    (6.720,4.596) -- (6.270,4.779) (6.720,4.596) -- (6.999,4.254)
+    (5.992,3.700) -- (6.548,3.700) (5.541,3.746) -- (5.541,4.254)
+    (6.270,4.550) -- (6.270,4.779) (6.999,3.746) -- (6.999,4.254);
+  \fill[white] (5.4,4.6) arc[start angle=180,end angle=360,x radius=.88,y radius=-.28]
+    -- (7.04,4.6) arc[start angle=360,end angle=180,x radius=.76,y radius=-.2];
+  \draw (5.4,4.6) arc[start angle=180,end angle=360,x radius=.88,y radius=-.28]
+    (7.04,4.6) arc[start angle=360,end angle=180,x radius=.76,y radius=-.2];
+  % The tetrahedron: the edges in front.
+  \begin{scope}
+    \clip (4.3,1) -- (4.3,5) -- (5.1,5.32) -- (6,5.6) -- (10,6) -- (10,1) -- cycle;
+    \draw[bar=1.2mm] (5.1,5.6) -- (8.75,4.95) -- (6.2,1.75) -- cycle;
+  \end{scope}
+  % The front of the two rims.
+  \begin{scope}[rim={-13.9:(6.3,4.4)}]
+    \clip (3,4.75) rectangle (9.6,6.2);
+    \draw[fill=white,even odd rule] (6.3,4.4) ellipse[x radius=3.21,y radius=1.35]
+      (6.3,4.37) ellipse[x radius=2.96,y radius=1.2];
+  \end{scope}
+  % The cube: the edges in front.
+  \draw[bar=2.6mm] (4.16,2.84) -- (4.16,6.95) (9.97,2.84) -- (9.97,7.3);
+  \draw[bar=2.5mm] (2.9,.3) -- (7.88,.3) -- (9.97,2.84) -- (4.16,2.84) -- cycle;
+  \begin{scope}[rim={-9.3:(6.38,4.6)}]
+    \clip (0,5) rectangle (13,8);
+    \draw[fill=white,even odd rule] (6.38,4.6) ellipse[x radius=6.43,y radius=3.1]
+      (6.38,4.53) ellipse[x radius=5.72,y radius=2.72];
+  \end{scope}
+  % The letters.
+  \node at (6.2,7.52) {$\alpha$};
+  \begin{scope}[every node/.style={font=\scriptsize,inner sep=1pt}]
+    \node at (6.1,2.84) {$\beta$};
+    \node at (6.9,6.6) {$\gamma$};
+    \node at (7.4,3.8) {$\delta$};
+    \node at (6.28,5.05) {$\varepsilon$};
+    \foreach \y/\n/\end in {3.22/\zeta/{(5.83,3.47)},3.52/\eta/{(5.68,3.8)},
+      3.82/\vartheta/{(5.735,3.93)},4.12/\iota/{(5.79,4.1)},4.42/\chi/{(5.9,4.2)},
+      4.72/\lambda/{(6.1,4.12)}} \draw[very thin] (4.8,\y) node[left] {$\n$} -- \end;
+  \end{scope}
+\end{tikzpicture}

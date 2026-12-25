@@ -1,0 +1,21 @@
+% 78597, 2022
+\begin{tikzpicture}[x=0.028cm,y=-0.028cm]
+\def\ck{(90,109) circle[radius=84]}
+\def\cka{(78,80) circle[radius=39.5]}
+\def\ckb{(162,82) circle[radius=74.06]}
+\fill[pattern=crosshatch] \ck;
+\fill[white] \cka;
+\begin{scope}
+  \clip \ckb;
+  \fill[gray!90!black] \ckb;
+  \fill[white] \ck;
+  \clip \cka;
+  \fill[gray!90!black] \cka;
+\end{scope}
+\draw[thick] \ck;
+\draw[thick] \cka;
+\draw[thick] \ckb;
+\node at (22,35) {$k$};
+\node[fill=white, inner sep=1pt] at (52,80) {$k_1$};
+\node at (190,164) {$k_2$};
+\end{tikzpicture}

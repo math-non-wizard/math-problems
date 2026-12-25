@@ -1,0 +1,11 @@
+% 80195, 2026
+\begin{tikzpicture}[scale=0.65]
+\coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (5,0); \coordinate (D) at (10,0);
+\coordinate (G) at (2,1); \coordinate (F) at (5,2.5);
+\fill[gray!40] (B)--(C)--(F)--(G)--cycle;
+\draw[thick] (A) rectangle (2,2) (B) rectangle (5,3) (C) rectangle (10,5);
+\draw[thick] (A)--(10,5);
+\node[above] at (1,2) {$2$}; \node[above] at (3.5,3) {$3$}; \node[above] at (7.5,5) {$5$};
+\node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below] at (C) {$C$}; \node[below] at (D) {$D$};
+\node[above left=-1pt] at (G) {$G$}; \node[below right=-1pt] at (F) {$F$};
+\end{tikzpicture}

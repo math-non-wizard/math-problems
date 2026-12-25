@@ -1,0 +1,18 @@
+% 72806, 2006
+\begin{tikzpicture}[x=2.2cm,y=2.2cm]
+  \coordinate (O) at (121.5:1);
+  \coordinate (X) at (236:1);
+  \coordinate (M) at (1.9396,-0.0934);
+  \coordinate (S) at (0.9590,0.2834); % X+Y: second meeting of OM with k
+  \coordinate (Y) at (0.9192,-0.3938);
+  \draw (0,0) circle (1);
+  \draw (O) -- (M) -- (X);
+  \draw ($(M)+(60:1.12)$) -- ($(M)+(240:1.06)$) node[pos=0.93,right] {$\ell$};
+  \foreach \p in {O,X,M,S,Y} \fill (\p) circle (1.4pt);
+  \node[left] at (O) {$O\,$};
+  \node[anchor=north east] at (X) {$X$};
+  \node[right] at (M) {$M_{XY}$};
+  \node[anchor=south west] at (S) {$X+Y$};
+  \node[anchor=north west] at (Y) {$Y$};
+  \node[right] at (-1,0) {$k$};
+\end{tikzpicture}

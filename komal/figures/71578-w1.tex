@@ -1,0 +1,19 @@
+% 71578, 2006
+\begin{tikzpicture}[x=1.35cm,y=1.35cm]
+  \foreach \a/\b/\c in {0/90/white, 90/180/black, 180/270/gray, 270/360/gray!40}
+    \draw[fill=\c] (0,0) -- (\a:1) arc (\a:\b:1) -- cycle;
+  \node at (0,1.6) {\textbf{1.}};
+  \node[anchor=south west] at (40:0.98) {yellow};
+  \node[anchor=south east] at (140:0.98) {red};
+  \node[anchor=north east] at (220:0.98) {green};
+  \node[anchor=north west] at (320:0.98) {blue};
+  \begin{scope}[xshift=4.1cm]
+    \foreach \a/\b/\c in {0/60/gray, 60/120/white, 120/180/black, 180/360/gray!40}
+      \draw[fill=\c] (0,0) -- (\a:1) arc (\a:\b:1) -- cycle;
+    \node at (0,1.6) {\textbf{2.}};
+    \node[above] at (90:1) {yellow};
+    \node[anchor=east] at (148:1.05) {red};
+    \node[anchor=west] at (30:1.05) {green};
+    \node[below] at (270:1) {blue};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% 72824, 2006
+\begin{tikzpicture}[x=4cm,y=4cm]
+  % height 1, width 1.25; the folded corner has |TP| = 1 and lies on y = 1/2
+  \coordinate (T) at (1.25,1);
+  \coordinate (P) at ({1.25-sqrt(3)/2},0.5);
+  \coordinate (F) at ({1.25-1/sqrt(3)},0);
+  \draw[thin,dotted] (-0.11,0.5) -- (1.36,0.5);
+  \draw[thin,dashed] (F) -- (1.25,0) -- (T);
+  \draw[thin] (T) -- (P) -- (F);
+  \draw[very thick] (0,0) -- (F) -- (T) -- (0,1) -- cycle;
+\end{tikzpicture}

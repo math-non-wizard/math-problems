@@ -1,0 +1,17 @@
+% 78950, 2023
+\begin{tikzpicture}[scale=0.55]
+\coordinate (C) at (0,0);
+\coordinate (B) at (-3,0);
+\coordinate (A) at (0,4);
+\coordinate (D) at (6,0);
+\coordinate (E) at (0,8);
+\draw (B)--(D)--(E)--(C) (A)--(B);
+\draw (0.6,0) arc (0:180:0.6);
+\fill (45:0.33) circle[radius=1.6pt] (135:0.33) circle[radius=1.6pt];
+\foreach \P in {A,B,C,D,E} {\fill (\P) circle[radius=2.2pt];}
+\node[below] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[left] at (A) {$A$};
+\node[left] at (E) {$E$};
+\end{tikzpicture}

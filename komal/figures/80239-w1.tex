@@ -1,0 +1,40 @@
+% 80239, 2026
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\begin{scope}
+\clip (-4.3,-4.5) rectangle (11.5,8.5);
+\draw[gray!35,very thin] (-5,-5) grid (12,9);
+\foreach \j in {0,...,3} \draw ({8+\j},{-4+2*\j}) -- ++(-20,10);
+\foreach \k in {0,...,10} \draw ({8-2*\k},{-4+\k}) -- ++(3,6);
+\end{scope}
+\node at (7.5,-2.5) {\small 1};
+\node at (5.5,-1.5) {\small 2};
+\node at (3.5,-0.5) {\small 3};
+\node at (1.5,0.5) {\small 4};
+\node at (-0.65,1.7) {\small 5};
+\node at (-2.5,2.5) {\small 6};
+\node at (8.5,-0.5) {\small 1};
+\node at (6.5,0.5) {\small 2};
+\node at (4.5,1.5) {\small 3};
+\node at (0.5,3.5) {\small 5};
+\node at (-1.5,4.5) {\small 6};
+\node at (-3.5,5.5) {\small 7};
+\node at (9.5,1.5) {\small 1};
+\node at (7.5,2.5) {\small 2};
+\node at (5.5,3.5) {\small 3};
+\node at (3.5,4.5) {\small 4};
+\node at (1.5,5.5) {\small 5};
+\node at (-0.5,6.5) {\small 6};
+\node at (-2.5,7.5) {\small 7};
+\draw[->,>=stealth,thick] (-4.3,0)--(11.6,0);
+\draw[->,>=stealth,thick] (0,-4.5)--(0,8.6);
+\draw[thick] (1,-0.15)--(1,0.15) (-1,-0.15)--(-1,0.15) (-0.15,1)--(0.15,1) (-0.15,-1)--(0.15,-1);
+\node[below right,inner sep=1pt] at (1.02,-0.05) {\small $1$}; \node[below,inner sep=2pt] at (-1,-0.15) {\small $-1$};
+\node[left,inner sep=1pt] at (-0.15,1) {\small $1$}; \node[left,inner sep=1pt] at (-0.15,-1) {\small $-1$};
+\node at (11,0.8) {$A$}; \node at (10,-1.2) {$B$}; \node at (9,-3.2) {$C$};
+\begin{scope}[shift={(2.7,2.4)},scale=0.9,rotate=153.43,line join=round]
+\draw[fill=gray!80] (0.3,0.2)--(-0.55,1.45)--(-0.95,1.4)--(-0.45,0.2)--cycle (0.3,-0.2)--(-0.55,-1.45)--(-0.95,-1.4)--(-0.45,-0.2)--cycle;
+\draw[fill=gray!80] (-1.05,0.15)--(-1.5,0.7)--(-1.75,0.65)--(-1.55,0.1)--cycle (-1.05,-0.15)--(-1.5,-0.7)--(-1.75,-0.65)--(-1.55,-0.1)--cycle;
+\draw[fill=gray!55] (1.25,0.27) arc[start angle=90,end angle=-90,radius=0.27] -- (-0.3,-0.27) -- (-1.7,-0.1) -- (-1.7,0.1) -- (-0.3,0.27) -- cycle;
+\fill (1.22,0.18) arc[start angle=90,end angle=-90,radius=0.18] -- cycle;
+\end{scope}
+\end{tikzpicture}

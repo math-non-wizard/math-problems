@@ -1,0 +1,13 @@
+% 48699, 1968
+\begin{tikzpicture}[x=5.6mm,y=5.6mm]
+  % circles of radius 1 in squares of side 6
+  \draw (0,0) rectangle (6,6);
+  \foreach \x in {1,3,5} \foreach \y in {1,3,5} \draw[very thick] (\x,\y) circle (1);
+  \node at (6.4,0.7) {\small $\mathit{a)}$};
+  \begin{scope}[shift={(8,0)}]
+    \draw (0,0) rectangle (6,6);
+    \foreach \x in {1,3,5} \draw[very thick] (\x,1) circle (1) (\x,{1+2*sqrt(3)}) circle (1);
+    \foreach \x in {2,4} \draw[very thick] (\x,{1+sqrt(3)}) circle (1);
+    \node at (-0.45,0.7) {\small $\mathit{b)}$};
+  \end{scope}
+\end{tikzpicture}

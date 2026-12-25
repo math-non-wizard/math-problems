@@ -1,0 +1,20 @@
+% 79290, 2024
+\begin{tikzpicture}[scale=4]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (1,1);
+\coordinate (D) at (0,1);
+\coordinate (Q) at (0.45,1);
+\coordinate (P) at ($(A)!(B)!(Q)$);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw ($(A)!-0.13!(Q)$)--($(A)!1.13!(Q)$);
+\draw ($(B)!-0.13!(P)$)--($(B)!1.16!(P)$);
+\pic[draw, angle radius=3.5mm, pic text={$\cdot$}, angle eccentricity=0.55] {angle=A--P--B};
+\foreach \X in {Q,P} {\fill (\X) circle[radius=0.3pt];}
+\node[below right] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[above left=1pt] at (Q) {$Q$};
+\node[above=3pt] at (P) {$P$};
+\end{tikzpicture}

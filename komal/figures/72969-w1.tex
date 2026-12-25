@@ -1,0 +1,14 @@
+% 72969, 2006
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (-0.65,-3.65) rectangle (3.65,0.65);
+  % row by row: d = diamond, t = triangle, h = hexagon
+  \foreach \row [count=\i from 0] in {{d,d,h,h}, {t,t,h,d}, {t,h,d,t}, {d,h,t,h}} {
+    \foreach \s [count=\j from 0] in \row {
+      \begin{scope}[shift={(\j,-\i)}]
+        \if d\s \draw (0:0.34) -- (90:0.36) -- (180:0.34) -- (270:0.36) -- cycle; \fi
+        \if t\s \draw (90:0.34) -- (210:0.37) -- (330:0.37) -- cycle; \fi
+        \if h\s \draw (0:0.34) -- (60:0.32) -- (120:0.32) -- (180:0.34) -- (240:0.32) -- (300:0.32) -- cycle; \fi
+      \end{scope}
+    }
+  }
+\end{tikzpicture}

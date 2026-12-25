@@ -1,0 +1,12 @@
+% 71067, 2004
+\begin{tikzpicture}[scale=2.2]
+  \coordinate (O) at (-1,0); \coordinate (A) at (0,0);
+  \coordinate (B) at (30:1);
+  % OB = 2 cos 15
+  \coordinate (C) at (0.93185,0);
+  \fill[gray!35] (A) -- (C) arc[start angle=0, end angle=15, radius=1.93185] -- cycle;
+  \draw[thick] (O) -- (C) arc[start angle=0, end angle=15, radius=1.93185] -- (A);
+  \foreach \p in {O,A,B,C} \fill (\p) circle[radius=0.7pt];
+  \node[below] at (O) {$O$}; \node[below] at (A) {$A$};
+  \node[above] at (B) {$B$}; \node[below] at (C) {$C$};
+\end{tikzpicture}

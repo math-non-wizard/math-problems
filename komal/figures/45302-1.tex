@@ -1,0 +1,10 @@
+% 45302, 1964
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=1pt,font=\large}]
+\foreach \x/\a/\b/\c in {0/A/E/F,0.9/B/D/F,2.15/C/C/F,3.05/D/B/F,4.35/E/A/F}{
+  \node at (\x,1.6) {$\a$};
+  \node at (\x,0.8) {$\b$};
+  \node at (\x,-0.1) {$\c$};
+}
+\node at (5.3,1.6) {$+$};
+\draw[thick] (-0.5,0.35)--(5.1,0.35);
+\end{tikzpicture}

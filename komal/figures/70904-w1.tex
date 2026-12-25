@@ -1,0 +1,26 @@
+% 70904, 2004
+\begin{tikzpicture}[scale=0.65]
+  \foreach \i in {0,...,7} \foreach \j in {0,...,7} {
+    \pgfmathtruncatemacro{\odd}{mod(\i+\j,2)}
+    \ifnum\odd=1 \fill[pattern=north east lines] (\i,\j) rectangle +(1,1);\fi}
+  \draw[thin] (0,0) grid (8,8);
+  \draw[thick] (0,0) rectangle (8,8);
+  \foreach \c [count=\i from 0] in {A,B,C,D,E,F,G,H} \node at (\i+0.5,-0.55) {\c};
+  \foreach \j in {1,...,8} \node at (-0.45,\j-0.5) {\j};
+  \foreach \x in {1,6} {
+    \begin{scope}[shift={(\x+0.5,7.5)}]
+      \fill[white] (-0.4,-0.42) rectangle (0.4,0.42);
+      \draw[fill=white, thick] (-0.3,-0.36) -- (-0.3,-0.26) .. controls (-0.05,-0.14) and (-0.1,0) .. (-0.08,0.05)
+        -- (-0.18,0.05) -- (-0.18,0.1) -- (-0.07,0.12) arc[start angle=235, end angle=-55, radius=0.13]
+        -- (0.18,0.1) -- (0.18,0.05) -- (0.08,0.05) .. controls (0.1,0) and (0.05,-0.14) .. (0.3,-0.26) -- (0.3,-0.36) -- cycle;
+    \end{scope}}
+  \begin{scope}[shift={(1.5,0.5)}]
+    \fill[white] (-0.4,-0.42) rectangle (0.4,0.42);
+    \fill (-0.27,-0.36) -- (0.29,-0.36) -- (0.29,-0.27) -- (0.22,-0.24)
+      .. controls (0.32,0.05) and (0.24,0.28) .. (0.03,0.3) -- (0,0.4) -- (-0.09,0.29)
+      .. controls (-0.18,0.2) and (-0.24,0.08) .. (-0.34,-0.02) -- (-0.28,-0.13) -- (-0.19,-0.12)
+      .. controls (-0.11,-0.05) and (-0.05,-0.06) .. (0.02,-0.03)
+      .. controls (-0.04,-0.13) and (-0.17,-0.17) .. (-0.19,-0.25) -- (-0.27,-0.27) -- cycle;
+    \fill[white] (-0.1,0.15) circle[radius=0.035];
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% 71399, 2005
+\begin{tikzpicture}[x=0.3333mm,y=0.3333mm]
+  % radius 75, half height 60, marked piece 75 - 45 = 30
+  \draw (0,0) circle (75);
+  \draw (-75,-60) rectangle (75,60);
+  \draw (-75,0) -- (75,0);
+  \draw (-45,-60) -- (45,60) (-45,60) -- (45,-60);
+  \draw (0,0) -- (0,-60);
+  \draw[line width=2pt] (0,0) -- (0,60) node[midway,left,rotate=90,anchor=south] {60};
+  \draw[line width=2pt] (45,60) -- (75,60) node[midway,above] {30};
+\end{tikzpicture}

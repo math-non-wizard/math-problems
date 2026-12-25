@@ -1,0 +1,18 @@
+% 49067, 1968
+\begin{tikzpicture}[scale=3.4,line join=round]
+  % R=1; s = side of the small octagon (1/sqrt 8 of the large side), p = s cot 22.5
+  \pgfmathsetmacro{\s}{2*sin(22.5)/sqrt(8)}
+  \pgfmathsetmacro{\p}{\s*(1+sqrt(2))}
+  \draw[thick] (22.5:1) \foreach \a in {67.5,112.5,...,337.5} { -- (\a:1)} -- cycle;
+  \foreach \a in {0,45,...,315}
+    \draw[thick,rotate=\a] (0,0)--(\p,0)--(\p,\s)--(22.5:1);
+  \coordinate (V1) at (-67.5:1);
+  \coordinate (V2) at (-22.5:1);
+  \coordinate (P1) at (0,-\p);
+  \coordinate (Q1) at (\s,-\p);
+  \coordinate (P2) at (-45:\p);
+  \coordinate (Q2) at ($(P2)+(45:\s)$);
+  \coordinate (D) at ($(P2)+(-\s,0)$);
+  \coordinate (X) at ({\p/sqrt(2)-\s},{-(\p/sqrt(2)-\s)});
+  \draw[dashed] (X)--(D)--(P2) (D)--(P1) (P2)--(Q1) (Q2)--($(V1)!(Q2)!(V2)$);
+\end{tikzpicture}

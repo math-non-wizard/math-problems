@@ -1,0 +1,11 @@
+% 73198, 2008
+\begin{tikzpicture}[scale=0.45]
+% black: both indices even; white: both odd; grey: otherwise
+\foreach \o/\n in {0/1, 1.8/3, 5.6/5} {
+  \foreach \i in {1,...,\n} \foreach \j in {1,...,\n} {
+    \pgfmathtruncatemacro{\s}{mod(\i+1,2)+mod(\j+1,2)}
+    \ifcase\s \def\col{black}\or \def\col{gray!70}\or \def\col{white}\fi
+    \filldraw[fill=\col,draw=black] (\o+\i-1,-\j) rectangle ++(1,1);
+  }
+}
+\end{tikzpicture}

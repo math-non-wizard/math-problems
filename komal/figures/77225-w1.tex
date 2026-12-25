@@ -1,0 +1,7 @@
+% 77225, 2018
+\begin{tikzpicture}[scale=1.15,every node/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5.5mm}]
+  \foreach \k in {0,...,5} {\coordinate (P\k) at (90+60*\k:1.732); \coordinate (Q\k) at (60+60*\k:1);}
+  \draw (P0) -- (P2) -- (P4) -- cycle (P1) -- (P3) -- (P5) -- cycle;
+  \node at (P0) {}; \node at (P1) {7}; \node at (P2) {}; \node at (P3) {}; \node at (P4) {}; \node at (P5) {};
+  \node at (Q0) {4}; \node at (Q1) {}; \node at (Q2) {}; \node at (Q3) {12}; \node at (Q4) {9}; \node at (Q5) {};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% 78400, 2021
+\begin{tikzpicture}[scale=4.3, line join=round]
+\coordinate (A0) at (180:1);
+\coordinate (A1) at (0:1);
+\coordinate (A2) at (157:1);
+\coordinate (A3) at (25:1);
+\coordinate (A4) at (133:1);
+\coordinate (A5) at (56:1);
+\draw (A1) arc (0:180:1);
+\draw (A0)--(A1)--(A2)--(A3)--(A4)--(A5);
+\pic[draw, angle radius=2.4cm] {angle=A2--A1--A0};
+\pic[draw, angle radius=2.0cm] {angle=A1--A2--A3};
+\pic[draw, angle radius=2.0cm] {angle=A4--A3--A2};
+\pic[draw, angle radius=1.9cm] {angle=A3--A4--A5};
+% labels on the bisectors of the angles
+\path (A1) -- ++(174.3:0.45) node {\footnotesize$\alpha_1$};
+\path (A2) -- ++(-5.3:0.385) node {\footnotesize$\alpha_2$};
+\path (A3) -- ++(174.9:0.385) node {\footnotesize$\alpha_3$};
+\path (A4) -- ++(-3.3:0.35) node {\footnotesize$\alpha_4$};
+\foreach \i in {0,...,5} {\fill (A\i) circle (0.35pt);}
+\node[below] at (A0) {$A_0$};
+\node[below] at (A1) {$A_1$};
+\node[left] at (A2) {$A_2$};
+\node[right] at (A3) {$A_3$};
+\node[left] at (A4) {$A_4$};
+\node[above right=-2pt] at (A5) {$A_5$};
+\end{tikzpicture}

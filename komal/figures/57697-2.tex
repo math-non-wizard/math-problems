@@ -1,0 +1,16 @@
+% Problem 613F, second figure
+% The oblique line is drawn straight, as in the original: that is the trick.
+\begin{tikzpicture}[scale=.4,part/.style={fill=white,inner sep=1pt}]
+  \draw[very thin] (0,0) grid (31,7);
+  \draw[thick] (0,0) rectangle (31,7) (0,7) -- (31,0)
+    (9,7) -- (9,{7-9*7/31}) (22,0) -- (22,{7-22*7/31});
+  \path (0,7) -- node[above] {9} (9,7) -- node[above] {22} (31,7)
+    -- node[right] {7} (31,0) -- node[below] {9} (22,0) -- node[below] {22} (0,0)
+    -- node[left] {7} (0,7);
+  \node[part] at (22.5,4.5) {I};
+  \node[part] at (23.6,.7) {\footnotesize II};
+  \node[part] at (8,2.5) {III};
+  \node[part] at (7.4,6.3) {\footnotesize IV};
+  \node[part] at (9.5,6) {\footnotesize 2};
+  \node[part] at (21.5,1) {\footnotesize 2};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% 75564, 2014
+\begin{tikzpicture}[x=2.8cm, y=2.8cm]
+  % R = 1, r = sqrt(2)-1
+  \draw (1,0) arc[start angle=0, end angle=180, radius=1] -- cycle;
+  \draw (0,0) -- (0,1);
+  \foreach \x in {-0.41421,0.41421} {
+    \draw (\x,0.41421) circle (0.41421);
+    \draw (\x,0) -- (\x,0.41421);
+  }
+  \node[left] at (0,0.85) {$R$};
+  \node[right] at (-0.414,0.21) {$r$};
+  \node[left] at (0.414,0.21) {$r$};
+\end{tikzpicture}

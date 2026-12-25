@@ -1,0 +1,19 @@
+% Problem 417F, second figure
+% The figure is wrong on purpose, as in the original: AB is a little shorter than
+% AC, but O really lies outside the triangle.
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (A) at (1.45,4.35);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (3.1,0);
+  \coordinate (O) at (1.52,1.69);
+  \coordinate (A1) at (1.53,0);
+  \coordinate (B1) at ($(A)!(O)!(C)$);
+  \coordinate (C1) at ($(A)!(O)!(B)$);
+  \foreach \p in {A,B,C,A1,B1,C1} \draw[thin] (O) -- (\p);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \foreach \p/\pos in {A/above,B/left,C/right,O/above right}
+    \node[point,label=\pos:$\p$] at (\p) {};
+  \node[point,label=below:$A_1$] at (A1) {};
+  \node[point,label=right:$B_1$] at (B1) {};
+  \node[point,label=left:$C_1$] at (C1) {};
+\end{tikzpicture}

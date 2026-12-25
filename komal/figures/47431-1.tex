@@ -1,0 +1,30 @@
+% 47431, 1967
+\begin{tikzpicture}[x=1.05mm,y=1.05mm,body/.style={very thick},hid/.style={thick,dashed}]
+  % sphere R=30, cylinders r=10, annuli at heights 0 and -sqrt(30^2-28^2);
+  % parallel projection, elevation arcsin 0.32
+  \draw[very thin] (0,0) circle (30);
+  \draw[thin,dash pattern=on 7pt off 2pt on 1pt off 2pt] (0,34)--(0,-34);
+  % upper cylinder
+  \draw[body] (0,26.797) ellipse [x radius=10,y radius=3.2];
+  \draw[body] (-10,26.797)--(-10,0) (10,26.797)--(10,0);
+  \draw[body] (-10,0) arc [start angle=180,end angle=360,x radius=10,y radius=3.2];
+  \draw[hid] (10,0) arc [start angle=0,end angle=180,x radius=10,y radius=3.2];
+  % outer circle of the upper annulus
+  \draw[body] (30,0) arc [start angle=0,end angle=70.53,x radius=30,y radius=9.6];
+  \draw[hid] (70.53:30 and 9.6) arc [start angle=70.53,end angle=109.47,x radius=30,y radius=9.6];
+  \draw[body] (109.47:30 and 9.6) arc [start angle=109.47,end angle=360,x radius=30,y radius=9.6];
+  % spherical zone
+  \draw[body] (0:30) arc [start angle=0,end angle=-22.27,radius=30];
+  \draw[body] (180:30) arc [start angle=180,end angle=202.27,radius=30];
+  % outer circle of the lower annulus
+  \begin{scope}[shift={(0,-10.204)}]
+    \draw[hid] (-7.47:28 and 8.96) arc [start angle=-7.47,end angle=187.47,x radius=28,y radius=8.96];
+    \draw[body] (187.47:28 and 8.96) arc [start angle=187.47,end angle=352.53,x radius=28,y radius=8.96];
+    \draw[hid] (0,0) ellipse [x radius=10,y radius=3.2];
+  \end{scope}
+  % lower cylinder
+  \draw[hid] (-10,-10.204)--(-10,-18.573) (10,-10.204)--(10,-18.573);
+  \draw[body] (-10,-18.573)--(-10,-26.797) (10,-18.573)--(10,-26.797);
+  \draw[body] (-10,-26.797) arc [start angle=180,end angle=360,x radius=10,y radius=3.2];
+  \draw[hid] (10,-26.797) arc [start angle=0,end angle=180,x radius=10,y radius=3.2];
+\end{tikzpicture}

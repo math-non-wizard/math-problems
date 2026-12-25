@@ -1,0 +1,3008 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[margin=2.5cm,headheight=14.5pt]{geometry}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{angles,calc,patterns}
+
+\sisetup{per-mode = symbol, quantity-product = ~}
+\DeclareSIUnit\atmosphere{atm}
+\DeclareSIUnit\calorie{cal}
+
+\graphicspath{{../}}
+% The figures are drawn with TikZ, each in a file of its own in ../figures.
+% "point" is the small open circle that marks a point.
+\tikzset{every picture/.style={line join=round},
+  point/.style={circle,draw,thin,fill=white,inner sep=0pt,minimum size=3pt}}
+\setcounter{secnumdepth}{-1}
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+% Running head as in the standard headings style: "<competition> -- <year>" on
+% the left, the page number on the right, taken from \chapter{<competition>} and
+% \section{<year>}. The mark commands must come after \pagestyle{fancy}.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\slshape\rightmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\gdef\competitionmark{#1}\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{\competitionmark\ -- #1}}
+
+% \competition{<year>} starts a year; \problem{<number>.} starts a problem.
+\newcommand{\competition}[1]{\section{#1}\label{#1}}
+\newcommand{\problem}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+
+% Number the footnotes from 1 on every page. The page of a footnote is known only
+% when the page is finished, so \footnote writes it to the .aux file (\fn@page),
+% and the next run takes the numbers from there; until then they are all 1.
+\counterwithout{footnote}{chapter}
+\makeatletter
+\let\fn@footnote\footnote
+\renewcommand{\footnote}[1]{%
+  \protected@write\@auxout{}{\string\fn@page
+    {\the\numexpr\value{footnote}+1}{\thepage}}%
+  \fn@footnote{#1}}
+\renewcommand{\thefootnote}{\ifcsname fn@\arabic{footnote}\endcsname
+  \csname fn@\arabic{footnote}\endcsname\else 1\fi}
+\newcount\fn@count
+\let\fn@last\@empty
+\newcommand{\fn@page}[2]{\def\@tempa{#2}%
+  \ifx\@tempa\fn@last\else\global\let\fn@last\@tempa\global\fn@count=0 \fi
+  \global\advance\fn@count by 1
+  \edef\@tempa{\the\fn@count}\fn@set{#1}}
+\newcommand{\fn@set}[1]{\global\expandafter\let\csname fn@#1\endcsname\@tempa}
+% LaTeX reads the .aux file again at the end; if a number has changed, ask for
+% another run with the usual warning.
+\AtBeginDocument{\global\let\fn@last\@empty
+  \renewcommand{\fn@set}[1]{\expandafter\ifx\csname fn@#1\endcsname\@tempa
+    \else\global\@tempswatrue\fi}}
+\makeatother
+
+\begin{document}
+
+\pagenumbering{Alph}
+\title{Eötvös--Kürschák Competition Problems}
+\author{}
+\date{}
+\maketitle
+
+\pagenumbering{roman}
+% Contents: the page of each year; a dash if there was no competition.
+\chapter*{\contentsname}
+\markboth{\contentsname}{\contentsname}
+\subsection*{Eötvös Competition}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}*{10}{r}@{}}
+ & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\hline
+1890s & -- & -- & -- & -- & \pageref{1894} & \pageref{1895} & \pageref{1896} & \pageref{1897} & \pageref{1898} & \pageref{1899} \\
+1900s & \pageref{1900} & \pageref{1901} & \pageref{1902} & \pageref{1903} & \pageref{1904} & \pageref{1905} & \pageref{1906} & \pageref{1907} & \pageref{1908} & \pageref{1909} \\
+1910s & \pageref{1910} & \pageref{1911} & \pageref{1912} & \pageref{1913} & \pageref{1914} & \pageref{1915} & \pageref{1916} & \pageref{1917} & \pageref{1918} & -- \\
+1920s & -- & -- & \pageref{1922} & \pageref{1923} & \pageref{1924} & \pageref{1925} & \pageref{1926} & \pageref{1927} & \pageref{1928} & \pageref{1929} \\
+1930s & \pageref{1930} & \pageref{1931} & \pageref{1932} & \pageref{1933} & \pageref{1934} & \pageref{1935} & \pageref{1936} & \pageref{1937} & \pageref{1938} & \pageref{1939} \\
+1940s & \pageref{1940} & \pageref{1941} & \pageref{1942} & \pageref{1943} & -- & -- & -- & -- & -- & -- \\
+\end{tabular*}
+
+\subsection*{Kürschák Competition}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}*{10}{r}@{}}
+ & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\hline
+1940s & -- & -- & -- & -- & -- & -- & -- & \pageref{1947} & \pageref{1948} & \pageref{1949} \\
+1950s & \pageref{1950} & \pageref{1951} & \pageref{1952} & \pageref{1953} & \pageref{1954} & \pageref{1955} & -- & \pageref{1957} & \pageref{1958} & \pageref{1959} \\
+1960s & \pageref{1960} & \pageref{1961} & \pageref{1962} & \pageref{1963} & \pageref{1964} & \pageref{1965} & \pageref{1966} & \pageref{1967} & \pageref{1968} & \pageref{1969} \\
+1970s & \pageref{1970} & \pageref{1971} & \pageref{1972} & \pageref{1973} & \pageref{1974} & \pageref{1975} & \pageref{1976} & \pageref{1977} & \pageref{1978} & \pageref{1979} \\
+1980s & \pageref{1980} & \pageref{1981} & \pageref{1982} & \pageref{1983} & \pageref{1984} & \pageref{1985} & \pageref{1986} & \pageref{1987} & \pageref{1988} & \pageref{1989} \\
+1990s & \pageref{1990} & \pageref{1991} & \pageref{1992} & \pageref{1993} & \pageref{1994} & \pageref{1995} & \pageref{1996} & \pageref{1997} & \pageref{1998} & \pageref{1999} \\
+2000s & \pageref{2000} & \pageref{2001} & \pageref{2002} & \pageref{2003} & \pageref{2004} & \pageref{2005} & \pageref{2006} & \pageref{2007} & \pageref{2008} & \pageref{2009} \\
+2010s & \pageref{2010} & \pageref{2011} & \pageref{2012} & \pageref{2013} & \pageref{2014} & \pageref{2015} & \pageref{2016} & \pageref{2017} & \pageref{2018} & \pageref{2019} \\
+2020s & \pageref{2020} & \pageref{2021} & \pageref{2022} & \pageref{2023} & \pageref{2024} & \pageref{2025} & -- & -- & -- & -- \\
+\end{tabular*}
+
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Eötvös Competition}
+
+\competition{1894}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64922
+\problem{1.}
+Prove that the expressions
+\[2x + 3y\ \text{and}\ 9x + 5y\]
+are divisible by 17 for the same set of integral values of $x$ and $y$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64923
+\problem{2.}
+Given a circle and two points, $P$ and $Q$: construct an inscribed right
+triangle such that one of its legs goes through the given point $P$ and the
+other through the given point $Q$. For what position of the points $P$ and $Q$
+is this construction impossible?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64924
+\problem{3.}
+The lengths of the sides of a triangle form an arithmetic progression with
+difference $d$. The area of the triangle is $t$. Find the sides and angles of
+this triangle. Solve this problem for the case $d = 1$ and $t = 6$.
+
+\competition{1895}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64925
+\problem{1.}
+Prove that there are $2(2^{n-1} - 1)$ ways of dealing $n$ cards to two persons.
+(The players may receive unequal numbers of cards.)
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64926
+\problem{2.}
+Given a right triangle $ABC$, construct a point $N$ inside the triangle such
+that the angles $NBC$, $NCA$ and $NAB$ are equal.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64927
+\problem{3.}
+Given the following information about a triangle: the radius $R$ of its
+circumscribed circle, the length $c$ of one of its sides, and the ratio $a/b$ of
+the lengths of the other two sides; determine all three sides and angles of this
+triangle.
+
+\competition{1896}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64928
+\problem{1.}
+Prove that
+\[\log n \geq k \cdot \log 2,\]
+where $n$ is a natural number and $k$ the number of distinct primes that divide
+$n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64929
+\problem{2.}
+Prove that the equations
+\[x^2 - 3xy + 2y^2 + x - y = 0\]
+and
+\[x^2 - 2xy + y^2 - 5x + 7y = 0\]
+imply the equation
+\[xy - 12x + 15y = 0.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64930
+\problem{3.}
+Construct a triangle, given the feet of its altitudes. Express the lengths of
+the sides of the solution triangle $Y$ in terms of the lengths of the sides of
+the triangle $X$ whose vertices are the feet of the altitudes of triangle $Y$.
+
+\competition{1897}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64931
+\problem{1.}
+Prove, for the angles $\alpha$, $\beta$ and $\gamma$ of a right triangle, the
+following relation:
+\begin{multline*}
+\sin\alpha\sin\beta\sin(\alpha-\beta) + \sin\beta\sin\gamma\sin(\beta-\gamma) + 
+\sin\gamma\sin\alpha\sin(\gamma-\alpha)\\
++ \sin(\alpha-\beta)\sin(\beta-\gamma)\sin(\gamma-\alpha) = 0.
+\end{multline*}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64932
+\problem{2.}
+Show that, if $\alpha$, $\beta$ and $\gamma$ are angles of an arbitrary
+triangle, then
+\[\sin\frac{\alpha}{2}\sin\frac{\beta}{2}\sin\frac{\gamma}{2} < \frac{1}{4}.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64933
+\problem{3.}
+Let $ABCD$ be a rectangle and let $M$, $N$ and $P$, $Q$ be the points of
+intersection of some line $e$ with the sides $AB$, $CD$ and $AD$, $BC$,
+respectively (or their extensions). Given the points $M$, $N$, $P$, $Q$ and the
+length $p$ of the side $AB$, construct the rectangle. Under what conditions can
+this problem be solved, and how many solutions does it have?
+
+\competition{1898}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64934
+\problem{1.}
+Determine all positive integers $n$ for which $2^n + 1$ is divisible by 3.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64935
+\problem{2.}
+Prove the following theorem: If two triangles have a common angle, then the sum
+of the sines of the angles will be larger in that triangle where the difference
+of the remaining two angles is smaller.
+
+On the basis of this theorem, determine the shape of that triangle for which the
+sum of the sines of its angles is a maximum.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64936
+\problem{3.}
+Let $A$, $B$, $C$, $D$ be four given points on a straight line $e$. Construct a
+square such that two of its parallel sides (or their extensions) go through $A$
+and $B$ respectively, and the other two sides (or their extensions) go through
+$C$ and $D$, respectively.
+
+\competition{1899}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64937
+\problem{1.}
+The points $A_0$, $A_1$, $A_2$, $A_3$, $A_4$ divide a unit circle (circle of
+radius 1) into five equal parts. Prove that the chords $A_0A_1$, $A_0A_2$
+satisfy $(A_0A_1\cdot A_0A_2)^2 = 5$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64938
+\problem{2.}
+Let $x_1$ and $x_2$ be the roots of the equation
+\[x^2 - (a + d)x + ad - bc = 0.\]
+Show that $x_1^3$ and $x_2^3$ are the roots of
+\[y^2 - (a^3 + d^3 + 3abc + 3bcd)y + (ad - bc)^3 = 0.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64939
+\problem{3.}
+Prove that, for any natural number $n$, the expression
+\[A = 2903^n - 803^n - 464^n + 261^n\]
+is divisible by 1897.
+
+\competition{1900}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64940
+\problem{1.}
+Let $a$, $b$, $c$, $d$ be fixed integers with $d$ not divisible by 5. Assume
+that $m$ is an integer for which
+\[am^3 + bm^2 + cm + d\]
+is divisible by 5. Prove that there exists an integer $n$ for which
+\[dn^3 + cn^2 + bn + a\]
+is also divisible by 5.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64941
+\problem{2.}
+Construct a triangle $ABC$, given the length $c$ of its side $AB$, the radius
+$r$ of its inscribed circle, and the radius $r_c$ of its ex-circle tangent to
+the side $AB$ and to the extensions of $BC$ and $CA$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64942
+\problem{3.}
+A cliff is 300 meters high. Consider two free-falling raindrops such that the
+second one leaves the top of the cliff when the first one has already fallen
+0.001 millimeters. What is the distance between the drops at the moment the
+first hits the ground? (Compute the answer to within \qty{0.1}{\mm}. Neglect air
+resistance, etc.)
+
+\competition{1901}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64943
+\problem{1.}
+Prove that, for any positive integer $n$,
+\[1^n + 2^n + 3^n + 4^n\]
+is divisible by 5 if and only if $n$ is not divisible by 4.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64944
+\problem{2.}
+If
+\[u = \cot \ang{22;30},\ v = \frac{1}{\sin \ang{22;30}},\]
+prove that $u$ satisfies a quadratic and $v$ a quartic (4th degree) equation
+with integral coefficients and with leading coefficients 1.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64945
+\problem{3.}
+Let $a$ and $b$ be two natural numbers whose greatest common divisor (g.c.d.) is
+$d$. Prove that exactly $d$ of the numbers
+\[a, 2a, 3a, \cdots, (b - 1)a, ba\]
+are divisible by $b$.
+
+\competition{1902}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64946
+\problem{1.}
+Prove that any quadratic expression
+\[Q(x) = Ax^2 + Bx + C\]
+\begin{enumerate}
+\item[a)] can be put uniquely into the form
+\[Q(x) = k\frac{x(x - 1)}{1\cdot 2} + lx + m,\]
+where $k$, $l$, $m$ depend on the coefficients $A$, $B$, $C$, and
+\item[b)] $Q(x)$ takes on integral values for every integer $x$ if and only if
+$k$, $l$, $m$ are integers.
+\end{enumerate}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64947
+\problem{2.}
+Let $S$ be a given sphere with center $O$ and radius $r$. Let $P$ be any point
+outside the sphere $S$, and let $S'$ be the sphere with center $P$ and radius
+$PO$. Denote by $F$ the area of the surface of the part of $S'$ that lies inside
+$S$. Prove that $F$ is independent of the particular point $P$ chosen.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64948
+\problem{3.}
+The area $T$ and an angle $\gamma$ of a triangle are given. Determine the
+lengths of the sides $a$ and $b$ so that the side $c$, opposite the angle
+$\gamma$, is as short as possible.
+
+\competition{1903}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64949
+\problem{1.}
+Let $n = 2^{p-1}(2^p - 1)$, and let $2^p - 1$ be a prime number. Prove that the
+sum of all (positive) divisors of $n$ (not including $n$ itself) is exactly $n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64950
+\problem{2.}
+For a given pair of values $x$ and $y$ satisfying $x = \sin\alpha$, $y = 
+\sin\beta$, there can be four different values of $z = \sin(\alpha + \beta)$.
+\begin{enumerate}
+\item[a)] Set up a relation between $x$, $y$ and $z$ not involving trigonometric
+functions or radicals.
+\item[b)] Find those pairs of values $(x, y)$ for which $z = \sin(\alpha +
+\beta)$ takes on fewer than four distinct values.
+\end{enumerate}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64951
+\problem{3.}
+Let $A$, $B$, $C$, $D$ be the vertices of a rhombus; let $k_1$ be the circle
+through $B$, $C$, and $D$; let $k_2$ be the circle through $A$, $C$, and $D$;
+let $k_3$ be the circle through $A$, $B$, and $D$; and let $k_4$ be the circle
+through $A$, $B$, and $C$. Prove that the tangents to $k_1$ and $k_3$ at $B$
+form the same angle as the tangents to $k_2$ and $k_4$ at $A$.
+
+\competition{1904}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64952
+\problem{1.}
+Prove that, if a pentagon (five-sided polygon) inscribed in a circle has equal
+angles, then its sides are equal.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64953
+\problem{2.}
+If $a$ is a natural number, show that the number of positive integral solutions
+of the indeterminate equation
+\[\text{(1)}\ x_1 + 2x_2 + 3x_3 + \cdots + nx_n = a\]
+is equal to the number of non-negative integral solutions of
+\[\text{(2)}\ y_1 + 2y_2 + 3y_3 + \cdots + ny_n = a - \frac{n(n + 1)}{2}.\]
+[By a \emph{solution} of equation (1), we mean a set of numbers $\{x_1, x_2,
+\cdots, x_n\}$ which satisfies equation (1).]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64954
+\problem{3.}
+Let $A_1A_2$ and $B_1B_2$ be the diagonals of a rectangle, and let $O$ be its
+center. Find and construct the set of all points $P$ that satisfy simultaneously
+the four inequalities
+\[A_1P > OP,\ A_2P > OP,\ B_1P > OP,\ B_2P > OP.\]
+
+\competition{1905}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64955
+\problem{1.}
+For given positive integers $n$ and $p$, find necessary and sufficient
+conditions for the system of equations
+\[x + py = n,\ x + y = p^z\]
+to have a solution $(x, y, z)$ of positive integers. Prove also that there is at
+most one such solution.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64956
+\problem{2.}
+Divide the unit square into 9 equal squares by means of two pairs of lines
+parallel to the sides (see Figure 38). Now remove the central square. Treat the
+remaining 8 squares the same way, and repeat the process $n$ times.
+\begin{enumerate}
+\item[a)] How many squares of side length $1/3^n$ remain?
+\item[b)] What is the sum of the areas of the removed squares as $n$ becomes
+infinite?
+\end{enumerate}
+\begin{center}
+\input{figures/fig38}
+\end{center}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64957
+\problem{3.}
+Let $C_1$ be any point on side $AB$ of a triangle $ABC$ (see Figure 39), and
+draw $C_1C$. Let $A_1$ be the intersection of $BC$ extended and the line through
+$A$ parallel to $CC_1$; similarly let $B_1$ be the intersection of $AC$ extended
+and the line through $B$ parallel to $CC_1$. Prove that
+\[\frac{1}{AA_1} + \frac{1}{BB_1} = \frac{1}{CC_1}.\]
+\begin{center}
+\input{figures/fig39}
+\end{center}
+
+\competition{1906}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64958
+\problem{1.}
+Prove that, if $\tan(\alpha/2)$ is rational (or else, if $\alpha$ is an odd
+multiple of $\pi$ so that $\tan(\alpha/2)$ is not defined), then $\cos\alpha$
+and $\sin\alpha$ are rational; and, conversely, if $\cos\alpha$ and $\sin\alpha$
+are rational, then $\tan(\alpha/2)$ is rational unless $\alpha$ is an odd
+multiple of $\pi$ so that $\tan(\alpha/2)$ is not defined.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64959
+\problem{2.}
+Let $K$, $L$, $M$, $N$ designate the centers of the squares erected on the four
+sides (outside) of a rhombus. Prove that the polygon $KLMN$ is a square.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64960
+\problem{3.}
+Let $a_1, a_2, a_3, \cdots, a_n$ represent an arbitrary arrangement of the
+numbers $1, 2, 3, \cdots, n$. Prove that, if $n$ is odd, the product
+\[(a_1 - 1)(a_2 - 2)(a_3 - 3)\cdots(a_n - n)\]
+is an even number.
+
+\competition{1907}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64961
+\problem{1.}
+If $p$ and $q$ are odd integers, prove that the equation
+\[\text{(1)}\ x^2 + 2px + 2q = 0\]
+has no rational roots.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64962
+\problem{2.}
+Let $P$ be any point inside the parallelogram $ABCD$ and let $R$ be the radius
+of the circle through $A$, $B$, and $C$. Show that the distance from $P$ to the
+nearest vertex is not greater than $R$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64963
+\problem{3.}
+Let
+\[\frac{r}{s} = 0.k_1k_2k_3\cdots\]
+be the decimal expansion of a rational number.\footnote{If this is a terminating
+decimal, all $k_i$ from a certain one on are 0.} Prove that at least two of the
+numbers
+\[\sigma_1 = 10\frac{r}{s} - k_1,\ \sigma_2 = 10^2\frac{r}{s} - (10k_1 + k_2),\]
+\[\sigma_3 = 10^3\frac{r}{s} - (10^2k_1 + 10k_2 + k_3), \cdots\]
+are equal.
+
+\competition{1908}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64964
+\problem{1.}
+Given two odd integers $a$ and $b$; prove that $a^3 - b^3$ is divisible by $2^n$
+if and only if $a - b$ is divisible by $2^n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64965
+\problem{2.}
+Let $n$ be an integer greater than 2. Prove that the $n$th power of the length
+of the hypotenuse of a right triangle is greater than the sum of the $n$th
+powers of the lengths of the legs.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64966
+\problem{3.}
+A regular polygon of 10 sides (a regular decagon) may be inscribed in a circle
+in the following two distinct ways: Divide the circumference into 10 equal arcs
+and (1) join each division point to the next by straight line segments, (2) join
+each division point to the next but two by straight line segments. (See Figures
+48 and 49.) Prove that the difference in the side lengths of these two decagons
+is equal to the radius of their circumscribed circle.
+\begin{center}
+\input{figures/fig48-49}
+\end{center}
+
+\competition{1909}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64967
+\problem{1.}
+Consider any three consecutive natural numbers. Prove that the cube of the
+largest cannot be the sum of the cubes of the other two.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64968
+\problem{2.}
+Show that the radian measure of an acute angle is less than the arithmetic mean
+of its sine and its tangent.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64969
+\problem{3.}
+Let $A_1$, $B_1$, $C_1$ be the feet of the altitudes of $\triangle ABC$ drawn
+from the vertices $A$, $B$, $C$ respectively, and let $M$ be the orthocenter
+(point of intersection of altitudes) of $\triangle ABC$. Assume that the orthic
+triangle\footnote{The triangle whose vertices are the feet of the altitudes of
+the original triangle.} $A_1B_1C_1$ exists. Prove that each of the points $M$,
+$A$, $B$, and $C$ is the center of a circle tangent to all three sides (extended
+if necessary) of $\triangle A_1B_1C_1$. What is the difference in the behavior
+of acute and obtuse triangles $ABC$?
+
+\competition{1910}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64970
+\problem{1.}
+If $a$, $b$, $c$ are real numbers such that
+\[a^2 + b^2 + c^2 = 1\]
+prove the inequalities
+\[-\tfrac{1}{2} \leq ab + bc + ca \leq 1.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64971
+\problem{2.}
+Let $a$, $b$, $c$, $d$ and $u$ be integers such that each of the numbers
+\[ac, bc + ad, bd\]
+is a multiple of $u$. Show that $bc$ and $ad$ are multiples of $u$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64972
+\problem{3.}
+The lengths of sides $CB$ and $CA$ of $\triangle ABC$ are $a$ and $b$, and the
+angle between them is $\gamma = \ang{120}$. Express the length of the bisector
+of $\gamma$ in terms of $a$ and $b$.
+
+\competition{1911}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64973
+\problem{1.}
+Show that, if the real numbers $a$, $b$, $c$, $A$, $B$, $C$ satisfy
+\[aC - 2bB + cA = 0\ \text{and}\ ac - b^2 > 0,\]
+then
+\[AC - B^2 \leq 0.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64974
+\problem{2.}
+Let $Q$ be any point on a circle and let $P_1P_2P_3\cdots P_8$ be a regular
+inscribed octagon. Prove that the sum of the fourth powers of the distances from
+$Q$ to the diameters $P_1P_5$, $P_2P_6$, $P_3P_7$, $P_4P_8$ is independent of
+the position of $Q$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64975
+\problem{3.}
+Prove that $3^n + 1$ is not divisible by $2^n$ for any integer $n > 1$.
+
+\competition{1912}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64976
+\problem{1.}
+How many positive integers of $n$ digits exist such that each digit is 1, 2, or
+3? How many of these contain all three of the digits 1, 2, and 3 at least once?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64977
+\problem{2.}
+Prove that for every positive integer $n$, the number
+\[A_n = 5^n + 2\cdot 3^{n-1} + 1\]
+is a multiple of 8.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64978
+\problem{3.}
+Prove that the diagonals of a quadrilateral are perpendicular if and only if the
+sum of the squares of one pair of opposite sides equals that of the other.
+
+\competition{1913}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64979
+\problem{1.}
+Prove that for every integer $n > 2$
+\[(1\cdot 2\cdot 3\cdots n)^2 > n^n.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64980
+\problem{2.}
+Let $O$ and $O'$ designate two diagonally opposite vertices of a cube. Bisect
+those edges of the cube that contain neither of the points $O$ and $O'$. Prove
+that these midpoints of edges lie in a plane and form the vertices of a regular
+hexagon.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64981
+\problem{3.}
+Let $d$ denote the greatest common divisor of the natural numbers $a$ and $b$,
+and let $d'$ denote the greatest common divisor of the natural numbers $a'$ and
+$b'$. Prove that $dd'$ is the greatest common divisor of the four numbers
+\[aa', ab', ba', bb'.\]
+
+\competition{1914}
+
+% Not in the KöMaL archive
+\problem{1.}
+Let $A$ and $B$ be points on a circle $k$. Suppose that an arc $k'$ of another
+circle, $l$, connects $A$ with $B$ and divides the area inside the circle $k$
+into two equal parts. Prove that arc $k'$ is longer than the diameter of $k$.
+
+% Not in the KöMaL archive
+\problem{2.}
+Suppose that
+\[-1 \leq ax^2 + bx + c \leq 1 \text{ for }-1 \leq x \leq 1,\]
+where $a$, $b$, $c$ are real numbers. Prove that
+\[-4 \leq 2ax + b \leq 4 \text{ for }-1 \leq x \leq 1.\]
+
+% Not in the KöMaL archive
+\problem{3.}
+The circle $k$ intersects the sides $BC$, $CA$, $AB$ of triangle $ABC$ in points
+$A_1$, $A_2$; $B_1$, $B_2$; $C_1$, $C_2$. The perpendiculars to $BC$, $CA$, $AB$
+through $A_1$, $B_1$, $C_1$, respectively, meet at a point $M$. Prove that the
+three perpendiculars to $BC$, $CA$, $AB$ through $A_2$, $B_2$, and $C_2$,
+respectively, also meet in one point.
+
+\competition{1915}
+
+% Not in the KöMaL archive
+\problem{1.}
+Let $A$, $B$, $C$ be any three real numbers. Prove that there exists a number
+$\nu$ such that
+\[An^2 + Bn + C < n!\]
+for every natural number $n > \nu$.
+
+% Not in the KöMaL archive
+\problem{2.}
+Triangle $ABC$ lies entirely inside a polygon. Prove that the perimeter of
+triangle $ABC$ is not greater than that of the polygon.
+
+% Not in the KöMaL archive
+\problem{3.}
+Prove that a triangle inscribed in a parallelogram has at most half the area of
+the parallelogram.
+
+\competition{1916}
+
+% Not in the KöMaL archive
+\problem{1.}
+If $a$ and $b$ are positive numbers, prove that the equation
+\[\frac{1}{x} + \frac{1}{x - a} + \frac{1}{x + b} = 0\]
+has two real roots, one between $a/3$ and $2a/3$, and one between $-2b/3$ and $
+-b/3$.
+
+% Not in the KöMaL archive
+\problem{2.}
+Let the bisector of the angle at $C$ of triangle $ABC$ intersect side $AB$ in
+point $D$. Show that the segment $CD$ is shorter than the geometric
+mean\footnote{The \emph{geometric mean} of two positive numbers is the square
+root of their product; the geometric mean of $n$ numbers is the $n$th root of
+their product.} of the sides $CA$ and $CB$.
+
+% Not in the KöMaL archive
+\problem{3.}
+Divide the numbers
+\[1, 2, 3, 4, 5\]
+into two arbitrarily chosen sets. Prove that one of the sets contains two
+numbers and their difference.
+
+\competition{1917}
+
+% Not in the KöMaL archive
+\problem{1.}
+If $a$ and $b$ are integers and if the solutions of the system of equations
+\[\begin{array}{ll}y - 2x - a = 0 & (1)\\ y^2 - xy + x^2 - b = 0 &
+(2)\end{array}\]
+are rational, prove that the solutions are integers.
+
+% Not in the KöMaL archive
+\problem{2.}
+In the square of an integer $a$, the tens' digit is 7. What is the units' digit
+of $a^2$?
+
+% Not in the KöMaL archive
+\problem{3.}
+Let $A$ and $B$ be two points inside a given circle $k$. Prove that there exist
+(infinitely many) circles through $A$ and $B$ which lie entirely in $k$.
+
+\competition{1918}
+
+% Not in the KöMaL archive
+\problem{1.}
+Let $AC$ be the longer of the two diagonals of the parallelogram $ABCD$. Drop
+perpendiculars from $C$ to $AB$ and $AD$ extended. If $E$ and $F$ are the feet
+of these perpendiculars, prove that
+\[AB \cdot AE + AD \cdot AF = (AC)^2.\]
+
+% Not in the KöMaL archive
+\problem{2.}
+Find three distinct natural numbers such that the sum of their reciprocals is an
+integer.
+
+% Not in the KöMaL archive
+\problem{3.}
+If $a$, $b$, $c$; $p$, $q$, $r$ are real numbers such that, for every real
+number $x$,
+\[ax^2 + 2bx + c \geq 0\ \text{and}\ px^2 + 2qx + r \geq 0,\]
+prove that then
+\[apx^2 + bqx + cr \geq 0\]
+for all real $x$.
+
+\competition{1922}
+
+% Not in the KöMaL archive
+\problem{1.}
+Given four points $A$, $B$, $C$, $D$ in space, find a plane, $S$, equidistant
+from all four points and having $A$ and $C$ on one side, $B$ and $D$ on the
+other.
+
+% Not in the KöMaL archive
+\problem{2.}
+Prove that
+\[x^4 + 2x^2 + 2x + 2\]
+is not the product of two polynomials
+\[x^2 + ax + b\ \text{and}\ x^2 + cx + d\]
+in which $a$, $b$, $c$, $d$ are integers.
+
+% Not in the KöMaL archive
+\problem{3.}
+Show that, if $a$, $b$, $\cdots$, $n$ are distinct natural numbers, none
+divisible by any primes greater than 3, then
+\[\frac{1}{a} + \frac{1}{b} + \cdots + \frac{1}{n} < 3.\]
+
+\competition{1923}
+
+% Not in the KöMaL archive
+\problem{1.}
+Three circles through the point $O$ and of radius $r$ intersect pairwise in the
+additional points $A$, $B$, $C$. Prove that the circle through the points $A$,
+$B$, and $C$ also has radius $r$.
+
+% Not in the KöMaL archive
+\problem{2.}
+If
+\[s_n = 1 + q + q^2 + \cdots + q^n,\]
+and
+\[S_n = 1 + \frac{1 + q}{2} + \left(\frac{1 + q}{2}\right)^2 + \cdots + \left(
+\frac{1 + q}{2}\right)^n,\]
+prove that
+\[\binom{n + 1}{1} + \binom{n + 1}{2}s_1 + \binom{n + 1}{3}s_2 + \cdots +
+\binom{n + 1}{n + 1}s_n = 2^nS_n.\]
+
+% Not in the KöMaL archive
+\problem{3.}
+Prove that, if the terms of an infinite arithmetic progression of natural
+numbers are not all equal, they cannot all be primes.
+
+\competition{1924}
+
+% Not in the KöMaL archive
+\problem{1.}
+Let $a$, $b$, $c$ be fixed natural numbers. Suppose that, for every positive
+integer $n$, there is a triangle whose sides have lengths $a^n$, $b^n$, and
+$c^n$ respectively. Prove that these triangles are isosceles.
+
+% Not in the KöMaL archive
+\problem{2.}
+If $O$ is a given point, $l$ a given line, and $a$ a given positive number, find
+the locus of points $P$ for which the sum of the distances from $P$ to $O$ and
+from $P$ to $l$ is $a$.
+
+% Not in the KöMaL archive
+\problem{3.}
+Let $A$, $B$, and $C$ be three given points in the plane; construct three
+circles, $k_1$, $k_2$, and $k_3$, such that $k_2$ and $k_3$ have a common
+tangent at $A$, $k_3$ and $k_1$ at $B$, and $k_1$ and $k_2$ at $C$.
+
+\competition{1925}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64307
+\problem{1.}
+Let $a$, $b$, $c$, $d$ be four integers. Prove that the product of the six
+differences
+\[b - a, c - a, d - a, d - c, d - b, c - b\]
+is divisible by 12.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64308
+\problem{2.}
+How many zeros are there at the end of the number
+\[1000! = 1\cdot 2\cdot 3\cdot \cdots \cdot 999\cdot 1000?\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64309
+\problem{3.}
+Let $r$ be the radius of the inscribed circle of a right triangle $ABC$. Show
+that $r$ is less than half of either leg and less than one fourth of the
+hypotenuse.
+
+\competition{1926}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64310
+\problem{1.}
+Prove that, if $a$ and $b$ are given integers, the system of equations
+\[x + y + 2z + 2t = a\]
+\[2x - 2y + z - t = b\]
+has a solution in integers $x$, $y$, $z$, $t$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64311
+\problem{2.}
+Prove that the product of four consecutive natural numbers cannot be the square
+of an integer.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64312
+\problem{3.}
+The circle $k'$ rolls along the inside of circle $k$; the radius of $k$ is twice
+the radius of $k'$. Describe the path of a point on $k'$.
+
+\competition{1927}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64313
+\problem{1.}
+Let the integers $a$, $b$, $c$, $d$ be relatively prime\footnote{Two integers
+are called \emph{relatively prime} if they have no common divisor greater than
+1.} to
+\[m = ad - bc.\]
+Prove that the pairs of integers $(x, y)$ for which $ax + by$ is a multiple of
+$m$ are identical with those for which $cx + dy$ is a multiple of $m$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64314
+\problem{2.}
+Find the sum of all distinct four-digit numbers that contain only the digits 1,
+2, 3, 4, 5, each at most once.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64315
+\problem{3.}
+Consider the four circles tangent to all three lines containing the sides of a
+triangle $ABC$; let $k$ and $k_c$ be those tangent to side $AB$ between $A$ and
+$B$. Prove that the geometric mean of the radii of $k$ and $k_c$ does not exceed
+half the length of $AB$.
+
+\competition{1928}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64316
+\problem{1.}
+Prove that, among the positive numbers
+\[a, 2a, \cdots, (n - 1)a,\]
+there is one that differs from an integer by at most $1/n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64317
+\problem{2.}
+Put the numbers $1, 2, 3, \cdots, n$ on the circumference of a circle in such a
+way that the difference between neighboring numbers is at most 2. Prove that
+there is just one solution (if regard is paid only to the order in which the
+numbers are arranged).
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64318
+\problem{3.}
+Let $l$ be a given line, $A$ and $B$ given points of the plane. Choose a point
+$P$ on $l$ so that the longer of the segments $AP$, $BP$ is as short as
+possible. (If $AP = BP$, either segment may be taken as the ``longer'' one.)
+
+\competition{1929}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64319
+\problem{1.}
+In how many ways can the sum of 100 fillér be made up with coins of
+denominations 1, 2, 10, 20 and 50 fillér?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64320
+\problem{2.}
+Let $k \leq n$ be positive integers and $x$ be a real number with $0 \leq x <
+1/n$. Prove that
+\[\binom{n}{0} - \binom{n}{1}x + \binom{n}{2}x^2 - \cdots + (
+-1)^k\binom{n}{k}x^k > 0.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64321
+\problem{3.}
+Let $p$, $q$ and $r$ be three concurrent lines in the plane such that the angle
+between any two of them is \ang{60}. Let $a$, $b$ and $c$ be real numbers such
+that $0 < a \leq b \leq c$.
+\begin{enumerate}
+\item[(a)] Prove that the set of points whose distances from $p$, $q$ and $r$
+are respectively less than $a$, $b$ and $c$ consists of the interior of a
+hexagon if and only if $a + b > c$.
+\item[(b)] Determine the length of the perimeter of this hexagon when $a + b >
+c$.
+\end{enumerate}
+
+\competition{1930}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64322
+\problem{1.}
+How many five-digit multiples of 3 end with the digit 6?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64323
+\problem{2.}
+A straight line is drawn across an $8\times 8$ chessboard. It is said to pierce
+a square if it passes through an interior point of the square. At most how many
+of the 64 squares can this line pierce?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64324
+\problem{3.}
+Inside an acute triangle $ABC$ is a point $P$ that is not the circumcenter.
+Prove that among the segments $AP$, $BP$ and $CP$, at least one is longer and at
+least one is shorter than the circumradius of $ABC$.
+
+\competition{1931}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64325
+\problem{1.}
+Let $p$ be a prime greater than 2. Prove that $2/p$ can be expressed in exactly
+one way in the form $1/x + 1/y$ where $x$ and $y$ are positive integers with $x 
+> y$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64326
+\problem{2.}
+Let $a_1^2 + a_2^2 + a_3^2 + a_4^2 + a_5^2 = b^2$, where $a_1$, $a_2$, $a_3$,
+$a_4$, $a_5$ and $b$ are integers. Prove that not all of these numbers can be
+odd.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64327
+\problem{3.}
+Let $A$ and $B$ be two given points, distance 1 apart. Determine a point $P$ on
+the line $AB$ such that $1/(1 + AP) + 1/(1 + BP)$ is a maximum.
+
+\competition{1932}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64328
+\problem{1.}
+Let $a$, $b$ and $n$ be positive integers such that $b$ is divisible by $a^n$.
+Prove that $(a + 1)^b - 1$ is divisible by $a^{n+1}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64329
+\problem{2.}
+In triangle $ABC$, $AB \neq AC$. Let $AF$, $AP$ and $AT$ be the median, angle
+bisector and altitude from vertex $A$, with $F$, $P$ and $T$ on $BC$ or its
+extension.
+\begin{enumerate}
+\item[(a)] Prove that $P$ always lies between $F$ and $T$.
+\item[(b)] Prove that $\angle FAP < \angle PAT$ if $ABC$ is an acute triangle.
+\end{enumerate}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64330
+\problem{3.}
+Let $\alpha$, $\beta$ and $\gamma$ be the interior angles of an acute triangle.
+Prove that if $\alpha < \beta < \gamma$, then $\sin 2\alpha > \sin 2\beta > \sin
+2\gamma$.
+
+\competition{1933}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64331
+\problem{1.}
+Let $a$, $b$, $c$ and $d$ be real numbers such that $a^2 + b^2 = c^2 + d^2 = 1$
+and $ac + bd = 0$. Determine the value of $ab + cd$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64332
+\problem{2.}
+Sixteen squares of an $8\times 8$ chessboard are chosen so that there are
+exactly two in each row and two in each column. Prove that eight white pawns and
+eight black pawns can be placed on these sixteen squares so that there is one
+white pawn and one black pawn in each row and in each column.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64333
+\problem{3.}
+The circles $k_1$ and $k_2$ are tangent at the point $P$. A line is drawn
+through $P$, cutting $k_1$ at $A_1$ and $k_2$ at $A_2$. A second line is drawn
+through $P$, cutting $k_1$ at $B_1$ and $k_2$ at $B_2$. Prove that the triangles
+$PA_1B_1$ and $PA_2B_2$ are similar.
+
+\competition{1934}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64334
+\problem{1.}
+Let $n$ be a given positive integer and
+\[A = \frac{1\cdot 3\cdot 5\cdots(2n - 1)}{2\cdot 4\cdot 6\cdots 2n}.\]
+Prove that at least one term of the sequence $A, 2A, 4A, 8A, \ldots, 2^kA,
+\ldots$ is an integer.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64335
+\problem{2.}
+Which polygon inscribed in a given circle has the property that the sum of the
+squares of the lengths of its sides is maximum?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64336
+\problem{3.}
+We are given an infinite set of rectangles in the plane, each with vertices of
+the form $(0, 0)$, $(0, m)$, $(n, 0)$ and $(n, m)$, where $m$ and $n$ are
+positive integers. Prove that there exist two rectangles in the set such that
+one contains the other.
+
+\competition{1935}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64337
+\problem{1.}
+Let $n$ be a positive integer. Prove that
+\[\frac{a_1}{b_1} + \frac{a_2}{b_2} + \cdots + \frac{a_n}{b_n} \geq n,\]
+where $\langle b_1, b_2, \ldots, b_n\rangle$ is any permutation of the positive
+real numbers $a_1, a_2, \ldots, a_n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64338
+\problem{2.}
+Prove that a finite point set cannot have more than one center of symmetry.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64339
+\problem{3.}
+A real number is assigned to each vertex of a triangular prism so that the
+number on any vertex is the arithmetic mean of the numbers on the three adjacent
+vertices. Prove that all six numbers are equal.
+
+\competition{1936}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64340
+\problem{1.}
+Prove that for all positive integers $n$,
+\[\frac{1}{1\cdot 2} + \frac{1}{3\cdot 4} + \cdots + \frac{1}{(2n - 1)2n} = 
+\frac{1}{n + 1} + \frac{1}{n + 2} + \cdots + \frac{1}{2n}.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64341
+\problem{2.}
+$S$ is a point inside triangle $ABC$ such that the areas of the triangles $ABS$,
+$BCS$ and $CAS$ are all equal. Prove that $S$ is the centroid of $ABC$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64342
+\problem{3.}
+Let $a$ be any positive integer. Prove that there exists a unique pair of
+positive integers $x$ and $y$ such that $x + (1/2)(x + y - 1)(x + y - 2) = a$.
+
+\competition{1937}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64343
+\problem{1.}
+Let $n$ be a positive integer. Prove that $a_1!a_2!\cdots a_n! < k!$, where $k$
+is an integer which is greater than the sum of the positive integers $a_1, a_2,
+\ldots, a_n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64344
+\problem{2.}
+Two circles in space are said to be tangent to each other if they have a common
+tangent at the same point of tangency. Assume that there are three circles in
+space which are mutually tangent at three distinct points. Prove that they
+either all lie in a plane or all lie on a sphere.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64345
+\problem{3.}
+Let $n$ be a positive integer. Let $P$, $Q$, $A_1, A_2, \ldots, A_n$ be distinct
+points such that $A_1, A_2, \ldots, A_n$ are not collinear. Suppose that $PA_1 +
+PA_2 + \cdots + PA_n$ and $QA_1 + QA_2 + \cdots + QA_n$ have a common value $s$
+for some real number $s$. Prove that there exists a point $R$ such that
+\[RA_1 + RA_2 + \cdots + RA_n < s.\]
+
+\competition{1938}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64346
+\problem{1.}
+Prove that an integer $n$ can be expressed as the sum of two squares if and only
+if $2n$ can be expressed as the sum of two squares.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64347
+\problem{2.}
+Prove that for all integers $n > 1$, $1/n + 1/(n + 1) + \cdots + 1/(n^2 - 1) +
+1/n^2 > 1$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64348
+\problem{3.}
+Prove that for any acute triangle, there is a point in space such that every
+line segment from a vertex of the triangle to a point on the line joining the
+other two vertices subtends a right angle at this point.
+
+\competition{1939}
+
+% Not in the KöMaL archive
+\problem{1.}
+Let $a_1$, $a_2$, $b_1$, $b_2$, $c_1$ and $c_2$ be real numbers for which
+$a_1a_2 > 0$, $a_1c_1 \geq b_1^2$ and $a_2c_2 \geq b_2^2$. Prove that $(a_1 +
+a_2)(c_1 + c_2) \geq (b_1 + b_2)^2$.
+
+% Not in the KöMaL archive
+\problem{2.}
+Determine the highest power of 2 that divides $2^n!$.
+
+% Not in the KöMaL archive
+\problem{3.}
+$ABC$ is an acute triangle. Three semicircles are constructed outwardly on the
+sides $BC$, $CA$ and $AB$ respectively. Construct points $A'$, $B'$ and $C'$ on
+these semicircles respectively so that $AB' = AC'$, $BC' = BA'$ and $CA' = CB'$.
+
+\competition{1940}
+
+% Not in the KöMaL archive
+\problem{1.}
+In a set of objects, each has one of two colors and one of two shapes. There is
+at least one object of each color and at least one object of each shape. Prove
+that there exist two objects in the set that are different both in color and in
+shape.
+
+% Not in the KöMaL archive
+\problem{2.}
+Let $m$ and $n$ be distinct positive integers. Prove that $2^{2^m} + 1$ and
+$2^{2^n} + 1$ have no common divisor greater than 1.
+
+% Not in the KöMaL archive
+\problem{3.}
+\begin{enumerate}
+\item[(a)] Prove that for any triangle $H_1$, there exists a triangle $H_2$
+whose side lengths are equal to the lengths of the medians of $H_1$.
+\item[(b)] If $H_3$ is the triangle whose side lengths are equal to the lengths
+of the medians of $H_2$, prove that $H_1$ and $H_3$ are similar.
+\end{enumerate}
+
+\competition{1941}
+
+% Not in the KöMaL archive
+\problem{1.}
+Prove that
+\[(1 + x)(1 + x^2)(1 + x^4)(1 + x^8) \cdots (1 + x^{2^{k-1}}) = 1 + x + x^2 +
+x^3 + \cdots + x^{2^k-1}.\]
+
+% Not in the KöMaL archive
+\problem{2.}
+Prove that if all four vertices of a parallelogram are lattice points and there
+are some other lattice points in or on the parallelogram, then its area exceeds
+1.
+
+% Not in the KöMaL archive
+\problem{3.}
+The hexagon $ABCDEF$ is inscribed in a circle. The sides $AB$, $CD$ and $EF$ are
+all equal in length to the radius. Prove that the midpoints of the other three
+sides determine an equilateral triangle.
+
+\competition{1942}
+
+% Not in the KöMaL archive
+\problem{1.}
+Prove that in any triangle, at most one side can be shorter than the altitude
+from the opposite vertex.
+
+% Not in the KöMaL archive
+\problem{2.}
+Let $a$, $b$, $c$ and $d$ be integers such that for all integers $m$ and $n$,
+there exist integers $x$ and $y$ such that $ax + by = m$ and $cx + dy = n$.
+Prove that $ad - bc = \pm 1$.
+
+% Not in the KöMaL archive
+\problem{3.}
+Let $A'$, $B'$ and $C'$ be points on the sides $BC$, $CA$ and $AB$,
+respectively, of an equilateral triangle $ABC$. If $AC' = 2C'B$, $BA' = 2A'C$
+and $CB' = 2B'A$, prove that the lines $AA'$, $BB'$ and $CC'$ enclose a triangle
+whose area is $1/7$ that of $ABC$.
+
+\competition{1943}
+
+% Not in the KöMaL archive
+\problem{1.}
+Prove that in any group of people, the number of those who know an odd number of
+the others in the group is even. Assume that ``knowing'' is a symmetric
+relation.
+
+% Not in the KöMaL archive
+\problem{2.}
+Let $P$ be any point inside an acute triangle. Let $D$ and $d$ be respectively
+the maximum and minimum distances from $P$ to any point on the perimeter of the
+triangle.
+\begin{enumerate}
+\item[(a)] Prove that $D \geq 2d$.
+\item[(b)] Determine when equality holds.
+\end{enumerate}
+
+% Not in the KöMaL archive
+\problem{3.}
+Let $a < b < c < d$ be real numbers and $\left\langle x, y, z, t\right\rangle$
+be any permutation of $a$, $b$, $c$ and $d$. What are the maximum and minimum
+values of the expression $(x - y)^2 + (y - z)^2 + (z - t)^2 + (t - x)^2$?
+
+\chapter{Kürschák Competition}
+
+\competition{1947}
+
+% Not in the KöMaL archive
+\problem{1.}
+Prove that if $n$ is a positive odd integer, then $46^n + 296 \cdot 13^n$ is
+divisible by 1947.
+
+% Not in the KöMaL archive
+\problem{2.}
+Prove that in any group of six people, either there are three people who know
+one another or three people who do not know one another. Assume that ``knowing''
+is a symmetric relation.
+
+% Not in the KöMaL archive
+\problem{3.}
+The radius of each small disc is half that of the large disc. How many small
+discs are needed to cover the large disc completely?
+
+\competition{1948}
+
+% Not in the KöMaL archive
+\problem{1.}
+It was Saturday on the 23rd October, 1948. Can one conclude that New Year falls
+more often on Sundays than on Mondays?
+
+% Not in the KöMaL archive
+\problem{2.}
+Prove that except for any tetrahedron, no convex polyhedron has the property
+that every two vertices are connected by an edge. Degenerate polyhedra are not
+considered.
+
+% Not in the KöMaL archive
+\problem{3.}
+Prove that from any set of $n$ positive integers, a non-empty subset can be
+chosen such that the sum of the numbers in the subset is divisible by $n$. The
+subset may be equal to the whole set.
+
+\competition{1949}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56697
+\problem{1.}
+Prove that $\sin A + (1/2)\sin 2A + (1/3)\sin 3A > 0$ if $\ang{0} < A <
+\ang{180}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56698
+\problem{2.}
+Let $P$ be any point on the base of a given isosceles triangle. Let $Q$ and $R$
+be the intersections of the equal sides with lines drawn through $P$ parallel to
+these sides. Prove that the reflection of $P$ about the line $QR$ lies on the
+circumcircle of the given triangle.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56699
+\problem{3.}
+Which positive integers cannot be expressed as sums of two or more consecutive
+positive integers?
+
+\competition{1950}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56700
+\problem{1.}
+On a certain day, a number of readers visited a library. Each went only once.
+Among any three readers, two of them met at the library on that day. Prove that
+there were two particular instants such that each reader was in the library at
+one of the two instants.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56701
+\problem{2.}
+Three circles $k_1$, $k_2$ and $k_3$ on a plane are mutually tangent at three
+distinct points. The point of tangency of $k_1$ and $k_2$ is joined to the other
+two points of tangency. Prove that these two segments or their extensions
+intersect $k_3$ at the endpoints of one of its diameters.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56702
+\problem{3.}
+Let $a_1$, $b_1$, $c_1$, $a_2$, $b_2$ and $c_2$ be real numbers such that for
+any integers $x$ and $y$, at least one of $a_1x + b_1y + c_1$ and $a_2x + b_2y +
+c_2$ is an even integer. Prove that either all of $a_1$, $b_1$ and $c_1$ are
+integers or all of $a_2$, $b_2$ and $c_2$ are integers.
+
+\competition{1951}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56703
+\problem{1.}
+$ABCD$ is a square of side $a$. $E$ is a point on $BC$ with $BE = a/3$. $F$ is a
+point on $DC$ extended with $CF = a/2$. Prove that the point of intersection of
+$AE$ and $BF$ lies on the circumcircle of $ABCD$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56704
+\problem{2.}
+For which positive integers $m$ is $(m - 1)!$ divisible by $m$?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56705
+\problem{3.}
+A plane can be covered completely by four half-planes. Prove that three of these
+four half-planes are sufficient for covering the plane completely.
+
+\competition{1952}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56706
+\problem{1.}
+The centers of three mutually disjoint circles lie on a line. Prove that if a
+fourth circle is tangent to each of them, then its radius is at least the sum of
+the radii of the other three circles.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56707
+\problem{2.}
+Let $n$ be an integer greater than 1. From the integers from 1 to $3n$, $n + 2$
+of them are chosen arbitrarily. Prove that among the chosen numbers, there exist
+two of them whose difference is strictly between $n$ and $2n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56708
+\problem{3.}
+Let $1/2 < k < 1$. Let $A'$, $B'$ and $C'$ be points on the sides $BC$, $CA$ and
+$AB$, respectively, of the triangle $ABC$ such that $BA' = kBC$, $CB' = kCA$ and
+$AC' = kAB$. Prove that the length of the perimeter of the triangle $A'B'C'$
+does not exceed $k$ times the length of the perimeter of $ABC$.
+
+\competition{1953}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56709
+\problem{1.}
+Let $n$ be an integer greater than 2. Two subsets of $\{1, 2, \ldots, n - 1\}$
+are chosen arbitrarily. Prove that if the total number of elements in the two
+sets is at least $n$, then there is one element from each subset such that their
+sum is $n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56710
+\problem{2.}
+Let $n$ be a positive integer and let $d$ be a positive divisor of $2n^2$. Prove
+that $n^2 + d$ is not a perfect square.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56711
+\problem{3.}
+In the convex hexagon $ABCDEF$, the sum of the interior angles at $A$, $C$ and
+$E$ is equal to the sum of the interior angles at $B$, $D$ and $F$. Prove that
+opposite angles of the hexagon are equal.
+
+\competition{1954}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56712
+\problem{1.}
+In a convex quadrilateral $ABCD$, $AB + BD \leq AC + CD$. Prove that $AB \leq
+AC$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56713
+\problem{2.}
+Prove that if every planar section of a three-dimensional solid is a circle,
+then the solid is a sphere.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56714
+\problem{3.}
+Prove that in a round-robin tournament without ties, there must be a contestant
+who will list all of his opponents when he lists the ones whom he beats as well
+as the ones beaten by those whom he beats.
+
+\competition{1955}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64982
+\problem{1.}
+In the quadrilateral $ABCD$, $AB$ is parallel to $DC$. Prove that if $\angle BAD
+< \angle ABC$, then $AC > BD$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64983
+\problem{2.}
+How many five-digit multiples of 3 contain the digit 6?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64984
+\problem{3.}
+The three vertices of a certain triangle are lattice points. There are no other
+lattice points on its perimeter but there is exactly one lattice point in its
+interior. Prove that this lattice point is the centroid of the triangle.
+
+\competition{1957}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56715
+\problem{1.}
+Let $ABC$ be an acute triangle. Consider the set of all tetrahedra with $ABC$ as
+base such that all lateral faces are acute triangles. Find the locus of the
+projection onto the plane of $ABC$ of the vertex of the tetrahedron which ranges
+over the above set.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56716
+\problem{2.}
+A factory manufactures several kinds of cloth, using for each of them exactly
+two of six different colors of silk. Each color appears on at least three kinds
+of cloth, each with a distinct second color. Prove that there exist three kinds
+of cloth such that between them, all six colors are represented.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64985
+\problem{3.}
+Let $n$ be a positive integer and $\langle a_1, a_2, \ldots, a_n\rangle$ be any
+permutation of $1, 2, \ldots, n$. Determine the maximum value of the expression
+$|a_1 - 1| + |a_2 - 2| + \cdots + |a_n - n|$.
+
+\competition{1958}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56717
+\problem{1.}
+Six points are given on the plane, no three collinear. Prove that three of these
+points determine a triangle with an interior angle not less than \ang{120}.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56718
+\problem{2.}
+Let $u$ and $v$ be integers such that $u^2 + uv + v^2$ is divisible by 9. Prove
+that each of $u$ and $v$ is divisible by 3.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56719
+\problem{3.}
+$ABCDEF$ is a convex hexagon in which opposite edges are parallel. Prove that
+triangles $ACE$ and $BDF$ have equal area.
+
+\competition{1959}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56720
+\problem{1.}
+Prove that
+\[\frac{x^n}{(x - y)(x - z)} + \frac{y^n}{(y - z)(y - x)} + \frac{z^n}{(z - x)(z
+- y)}\]
+is an integer, where $x$, $y$ and $z$ are distinct integers and $n$ is a
+nonnegative integer.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56721
+\problem{2.}
+A vertical pole stands on a horizontal plane. The distances from the base of the
+pole to three other points on the plane are 100, 200 and 300 meters
+respectively. The sum of the angles of elevation from these three points to the
+top of the pole is \ang{90}. What is the height of the pole?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56722
+\problem{3.}
+On a certain day, three men visited a friend who is hospitalized. On the same
+day, their wives did likewise. None of the six visitors went to the sickroom
+more than once. Each man met the wives of the other two in the sickroom. Prove
+that at least one of them met his own wife in the sickroom.
+
+\competition{1960}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56723
+\problem{1.}
+Among any four members of a group of travelers, there is one who knows all the
+other three. Prove that among each foursome, there is one who knows all of the
+other travelers. Assume that ``knowing'' is a symmetric relation.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56724
+\problem{2.}
+In the infinite sequence $a_1, a_2, a_3, \ldots$ of positive integers, $a_1 = 1$
+and $a_k \leq 1 + a_1 + a_2 + \cdots + a_{k-1}$ for $k > 1$. Prove that every
+positive integer either appears in this sequence or can be expressed as the sum
+of distinct members of the sequence.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56725
+\problem{3.}
+In the square $ABCD$, $E$ is the midpoint of $AB$, $F$ is on the side $BC$ and
+$G$ on $CD$ such that $AG$ and $EF$ are parallel. Prove that $FG$ is tangent to
+the circle inscribed in the square.
+
+\competition{1961}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56726
+\problem{1.}
+Consider the six distances determined by four points in a plane. Prove that the
+ratio of the largest of these distances to the smallest cannot be less than $
+\sqrt{2}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56727
+\problem{2.}
+Prove that if $a$, $b$ and $c$ are positive real numbers, each less than 1, then
+the products $(1 - a)b$, $(1 - b)c$ and $(1 - c)a$ cannot all be greater than
+$1/4$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56728
+\problem{3.}
+Given two circles, exterior to each other, a common inner and a common outer
+tangents are drawn. The resulting points of tangency define a chord in each
+circle. Prove that the point of intersection of these two chords or their
+extensions is collinear with the centers of the circles.
+
+\competition{1962}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56729
+\problem{1.}
+Let $n$ be a positive integer. Consider all ordered pairs $(u, v)$ of positive
+integers such that the least common multiple of $u$ and $v$ is $n$. Prove that
+the number of such pairs is equal to the number of positive divisors of $n^2$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56730
+\problem{2.}
+Prove that it is impossible to choose more than $n$ diagonals of a convex
+polygon with $n$ sides such that every pair of them has a common point.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56731
+\problem{3.}
+Let $P$ be a point in or on a tetrahedron $ABCD$ which does not coincide with
+$D$. Prove that at least one of the distances $PA$, $PB$ and $PC$ is shorter
+than at least one of the distances $DA$, $DB$ and $DC$.
+
+\competition{1963}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56732
+\problem{1.}
+Let $p$ and $q$ be integers greater than 1. There are $pq$ chairs, arranged in
+$p$ rows and $q$ columns. Each chair is occupied by a student of different
+height. A teacher chooses the shortest student in each row; among these the
+tallest one is of height $a$. The teacher then chooses the tallest student in
+each column; among these the shortest one is of height $b$. Determine which of
+$a < b$, $a = b$ and $a > b$ are possible by an appropriate rearrangement of the
+seating of the students.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56733
+\problem{2.}
+Prove that $(1 + \sec A)(1 + \csc A) > 5$ if $A$ is an acute angle.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56734
+\problem{3.\footnote{The \emph{Hungarian Problem Book} has ``not less than or
+equal to''; the Hungarian original says ``greater than''.}}
+Prove that if a triangle is not obtuse, then the sum of the lengths of its
+medians is greater than four times the radius of the triangle's circumcircle.
+
+\competition{1964}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56735
+\problem{1.}
+Two congruent regular triangular pyramids are glued together along their bases.
+All dihedral angles of the resulting solid with six faces are equal. Find the
+ratio of the distance between the two vertices at which three edges meet to the
+distance between two vertices at which four edges meet.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56736
+\problem{2.}
+At a party every girl danced with at least one boy, but not with all of them.
+Similarly, every boy danced with at least one girl, but not with all of them.
+Show that there were two girls $G$ and $G'$ and two boys $B$ and $B'$ such that
+$B$ danced with $G$ and $B'$ danced with $G'$, but $B$ did not dance with $G'$
+and $B'$ did not dance with $G$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56737
+\problem{3.}
+Show that for any positive real numbers $a$, $b$, $c$, $d$
+\[\sqrt{\frac{a^{2}+b^{2}+c^{2}+d^{2}}{4}}\ge\sqrt[3]{\frac{abc+abd+acd
++bcd}{4}}.\]
+
+\competition{1965}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56738
+\problem{1.}
+What integers $a$, $b$, $c$ satisfy
+\[a^{2}+b^{2}+c^{2}+3<ab+3b+2c?\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56739
+\problem{2.}
+Show that among any $8$ points of a closed circular disk of radius $R$ there are
+always two whose distance from each other is less than $R$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56740
+\problem{3.}
+A regular pyramid with a square base is cut into two parts by a plane parallel
+to the base. The lower part (which has a square top and a square base) is such
+that the circumcircle of its base is smaller than the circumcircles of its
+lateral faces. Show that the shortest path on the surface joining the two
+endpoints of a space diagonal of this part lies entirely on the lateral faces.
+
+\competition{1966}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56741
+\problem{1.}
+Can we arrange $5$ points in space to form a pentagon with equal sides such that
+the angle between each pair of adjacent sides is \ang{90}?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56742
+\problem{2.}
+Show that, for every positive integer $n$, the first $n$ digits after the
+decimal point in
+\[{\left(5+\sqrt{26}\right)}^{n}\]
+are all equal.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56743
+\problem{3.}
+Do there exist two infinite sets $A$ and $B$ of non-negative integers such that
+every non-negative integer can be uniquely represented in the form $a+b$ with
+$a$ in $A$ and $b$ in $B$?
+
+\competition{1967}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56744
+\problem{1.}
+$A$ is a set of integers which is closed under addition (it contains the double
+of each of its elements and the sum of any two of its elements) and which
+contains both positive and negative numbers. Show that the difference of any two
+elements of $A$ also belongs to $A$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56745
+\problem{2.}
+A convex $n$-gon is divided into triangles by diagonals which do not intersect
+except at vertices of the $n$-gon. Each vertex belongs to an odd number of
+triangles. Show that $n$ must be a multiple of $3$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56746
+\problem{3.}
+For a vertex $X$ of a quadrilateral, let $h(X)$ be the sum of the distances from
+$X$ to the lines of the two sides not containing $X$. Show that if a convex
+quadrilateral $ABCD$ satisfies $h(A)=h(B)=h(C)=h(D)$, then it must be a
+parallelogram.
+
+\competition{1968}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56747
+\problem{1.}
+In an infinite sequence of positive integers every element (starting with the
+second) is the harmonic mean of its two neighbors. Show that all the numbers
+must be equal. (The harmonic mean of $a$ and $b$ is $2ab/(a+b)$.)
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56748
+\problem{2.}
+There are $4n$ segments of unit length inside a circle of radius $n$, where $n$
+is an integer. Show that, given any line $L$, there is a chord of the circle
+parallel or perpendicular to $L$ which has common points with at least two of
+the $4n$ segments.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56749
+\problem{3.}
+For each arrangement $X$ of $n$ white and $n$ black balls in a row, let $f(X)$
+be the number of times the color changes as one moves from one end of the row to
+the other. For each $k$ such that $0<k<n$, show that the number of arrangements
+$X$ with $f(X)=n-k$ is the same as the number with $f(X)=n+k$.
+
+\competition{1969}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56750
+\problem{1.}
+Show that if $n$ is an integer and
+\[2+2\sqrt{28n^{2}+1}\]
+is an integer, then it is a perfect square.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56751
+\problem{2.}
+A triangle has sides $a$, $b$, $c$, and the angles opposite them are $\alpha$,
+$\beta$, $\gamma$. Show that if
+\[a(1-2\cos\alpha)+b(1-2\cos\beta)+c(1-2\cos\gamma)=0,\]
+then the triangle is equilateral.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56752
+\problem{3.}
+A cube is placed on each square of a chessboard; the faces of the cubes are
+congruent to the squares. Each cube has a black face. We are allowed to rotate a
+complete row of cubes about the axis running through the centers of its cubes,
+or a complete column of cubes about the axis running through the centers of its
+cubes. Show that by a sequence of such rotations we can always arrange that each
+cube has a black face uppermost.
+
+\competition{1970}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56753
+\problem{1.}
+What is the largest possible number of acute angles in a plane $n$-gon which is
+not self-intersecting?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56754
+\problem{2.}
+In a lottery, $5$ distinct numbers are drawn from $1, 2, 3, \ldots, 90$. What is
+the probability that there are at least two consecutive numbers among the
+numbers drawn?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56755
+\problem{3.}
+$n$ points are taken in the plane, no three collinear. Some of the line segments
+between the points are painted red and some are painted blue, so that between
+any two points there is a unique path along colored segments. Show that the
+uncolored segments can be painted (each of them either red or blue) so that
+every triangle with vertices at the given points has an odd number of red sides.
+
+\competition{1971}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56756
+\problem{1.}
+A straight line cuts the side $AB$ of the triangle $ABC$ at $C_{1}$, the side
+$AC$ at $B_{1}$, and the extension of the side $BC$ at $A_{1}$. $C_{2}$ is the
+reflection of $C_{1}$ in the midpoint of $AB$, and $B_{2}$ is the reflection of
+$B_{1}$ in the midpoint of $AC$. The lines $B_{2}C_{2}$ and $BC$ intersect at
+$A_{2}$. Prove that
+\[\frac{\sin\sphericalangle B_{1}A_{1}C}{\sin\sphericalangle C_{2}A_{2}B}=
+\frac{B_{2}C_{2}}{B_{1}C_{1}}.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56757
+\problem{2.}
+Given are $22$ points in the plane, no three collinear. Show that the points can
+be divided into $11$ pairs so that the $11$ line segments defined by the pairs
+have at least five different points of intersection.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56758
+\problem{3.}
+There are $30$ money boxes, each with its own key, which does not open any of
+the others. The keys are dropped at random into the locked boxes, one into each
+box. Two boxes are broken open. What is the probability that the remaining boxes
+can be opened without breaking open any more of them?
+
+\competition{1972}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56759
+\problem{1.}
+A triangle has side lengths $a$, $b$, $c$. Prove that
+\[a{(b-c)}^{2}+b{(c-a)}^{2}+c{(a-b)}^{2}+4abc>a^{3}+b^{3}+c^{3}.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56760
+\problem{2.}
+A class has $n>1$ boys and $n$ girls. The class is arranged in a line, and we
+look at the ways of dividing the line into two non-empty parts so that in each
+part the number of boys and the number of girls are equal. Let $a$ be the number
+of arrangements for which there is no such division, and let $b$ be the number
+of arrangements for which there is exactly one. Show that $b=2a$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56761
+\problem{3.}
+$ABCD$ is a square of side $10$. There are four points $P_{1}$, $P_{2}$,
+$P_{3}$, $P_{4}$ inside the square. Show that we can always construct line
+segments parallel to the sides of the square, of total length $25$ or less, so
+that each $P_{i}$ is linked by the segments to both of the sides $AB$ and $CD$.
+Show that for some positions of the points $P_{i}$ this is not possible with a
+total length less than $25$.
+
+\competition{1973}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56762
+\problem{1.}
+For what positive integers $n$ and $k$ are the binomial coefficients
+\[\binom{n}{k-1},\binom{n}{k},\binom{n}{k+1}\]
+three successive terms of an arithmetic progression?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56763
+\problem{2.}
+For any positive real number $r$, let $d(r)$ be the distance of the nearest
+lattice point from the circle of radius $r$ whose center is the origin. Show
+that $d(r)$ tends to zero as $r$ tends to infinity. (The distance of a point
+from a circle is the smaller of its distances from the two points where the line
+through the point and the center meets the circle.)
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56764
+\problem{3.}
+$n>4$ planes in space are in general position (every $3$ planes have exactly one
+common point, and no point belongs to more than $3$ planes). Show that there are
+at least $(2n-3)/4$ tetrahedra among the regions into which the planes divide
+space.
+
+\competition{1974}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56765
+\problem{1.}
+A library has one entrance and one exit, with a blackboard at each. Everyone
+entering writes on the blackboard at the entrance the number of people found in
+the library, and everyone leaving writes on the blackboard at the exit the
+number of people remaining there. Prove that at the end of the day exactly the
+same numbers will be found on the two blackboards, possibly in a different
+order. (Only one person enters or leaves at a time.)
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56766
+\problem{2.}
+$S_{n}$ is a square of side $1/n$. Show that all the squares $S_{1}, S_{2},
+S_{3}, \ldots$ can be put into one square without overlapping, and find the
+smallest such square.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56767
+\problem{3.}
+Show that
+\[1-x+\frac{x^{2}}{2!}-\frac{x^{3}}{3!}+\ldots+{(-1)}^{j}\frac{x^{j}}{j!}+\ldots
++\frac{x^{2k}}{(2k)!}\ge 0\]
+for all real $x$ and all positive integers $k$.
+
+\competition{1975}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56768
+\problem{1.}
+Transform the equation
+\[ab^{2}\left(\frac{1}{{(a+c)}^{2}}+\frac{1}{{(a-c)}^{2}}\right)=a-b\]
+into a simpler form, given that $a>c\ge 0$ and $b>0$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56769
+\problem{2.}
+A quadrilateral is said to be inscribed in a polygon if all its vertices lie on
+the boundary of the polygon. Is it true that, given any quadrilateral inscribed
+in a convex polygon, we can find a rhombus inscribed in the polygon whose side
+is not less than the shortest side of the quadrilateral?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56770
+\problem{3.}
+Let $a_{0}=5$ and $a_{n+1}=a_{n}+1/a_{n}$ for $n=0, 1, 2, \ldots$. Prove that
+\[45<a_{1000}<45.1.\]
+
+\competition{1976}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56771
+\problem{1.}
+$ABCD$ is a parallelogram. $P$ is a point outside the parallelogram such that
+the angles $PAB$ and $PCB$ are equal but have opposite orientations. Show that
+$\sphericalangle APB=\sphericalangle DPC$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56772
+\problem{2.}
+A lottery ticket is a choice of $5$ distinct numbers from $1, 2, 3, \ldots, 90$.
+Someone has $5^{5}$ lottery tickets such that any two of them have a number in
+common. Prove that one can find four numbers such that every one of these
+tickets contains at least one of the four.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56773
+\problem{3.}
+Prove that if a quadratic polynomial with real coefficients is positive for all
+real values of the variable, then it can be written as the quotient of two
+polynomials whose coefficients are all positive.
+
+\competition{1977}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56774
+\problem{1.}
+Show that if $p$ is a prime greater than $5$, then the equation $x^{4}+4^{x}=p$
+has no integer solution.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56775
+\problem{2.}
+$ABC$ is a triangle with orthocenter $H$. The median from $A$ meets the
+circumcircle again at $A_{1}$, and $A_{2}$ is the reflection of $A_{1}$ in the
+midpoint of $BC$. The points $B_{2}$ and $C_{2}$ are defined similarly. Show
+that $H$, $A_{2}$, $B_{2}$ and $C_{2}$ lie on a circle.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56776
+\problem{3.}
+Three schools each have $n$ students. Each student knows a total of $n+1$
+students at the other two schools. Show that three students can be chosen, one
+from each school, who all know one another. (Acquaintance is mutual.)
+
+\competition{1978}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56777
+\problem{1.}
+$a$ and $b$ are rational numbers. Show that if $ax^{2}+by^{2}=1$ has a solution
+in rational numbers $x$ and $y$, then it has infinitely many.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56778
+\problem{2.}
+The vertices of a convex $n$-gon are colored so that adjacent vertices have
+different colors. Prove that if $n$ is odd, then the polygon can be divided into
+triangles by non-intersecting diagonals such that no diagonal has its endpoints
+the same color.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56779
+\problem{3.}
+A triangle has inradius $r$ and circumradius $R$. Its longest altitude has
+length $H$. Show that if the triangle does not have an obtuse angle, then $H\ge
+r+R$. When does equality hold?
+
+\competition{1979}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56780
+\problem{1.}
+The base of a convex pyramid has an odd number of edges. The lateral edges of
+the pyramid are all equal, and the angles between neighboring lateral faces are
+all equal. Show that the base must be a regular polygon.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56781
+\problem{2.}
+$f$ is a real-valued function defined on the real numbers such that
+\[f(x)\le x\ \text{and}\ f(x+y)\le f(x)+f(y)\]
+for all $x$ and $y$. Prove that $f(x)=x$ for all $x$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56782
+\problem{3.}
+An $n\times n$ array of letters is such that no two rows are the same. Show that
+it must be possible to omit a column so that the remaining table has no two rows
+the same.
+
+\competition{1980}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56783
+\problem{1.}
+Every point in space is colored with one of $5$ colors, and each of the $5$
+colors is used. Prove that there is a plane that contains points of at least
+four different colors.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56784
+\problem{2.}
+$n>1$ is an odd integer. Show that there are positive integers $x$ and $y$ such
+that
+\[\frac{4}{n}=\frac{1}{x}+\frac{1}{y}\]
+if and only if $n$ has a prime divisor of the form $4k-1$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56785
+\problem{3.}
+There are two groups of tennis players, one of $1000$ players and the other of
+$1001$ players. The players are all of different strength, and the stronger
+player always beats the weaker one. Within each group we know the ranking of the
+players by strength. Show how it is possible to find, in $11$ matches, the
+player who is in the middle (that is, the $1001$st) among the $2001$ players.
+
+\competition{1981}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56786
+\problem{1.}
+Show that for any $5$ points $A$, $B$, $P$, $Q$, $R$ in the plane
+\[AB+PQ+QR+RP\le AP+AQ+AR+BP+BQ+BR,\]
+where $XY$ denotes the distance of the points $X$ and $Y$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56787
+\problem{2.}
+$n>2$ is even. The squares of an $n\times n$ chessboard are painted with
+$n^{2}/2$ colors so that there are exactly two squares of each color. Prove that
+one can always place $n$ rooks on squares of different colors so that no two of
+them attack each other.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56788
+\problem{3.}
+Divide the positive integer $n$ by each of the numbers $1, 2, 3, \ldots, n$, and
+denote the sum of the remainders by $r(n)$. Prove that $r(k)=r(k-1)$ for
+infinitely many positive integers $k$.
+
+\competition{1982}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56789
+\problem{1.}
+A cube in space has integral side length, and all the coordinates of the $4$
+vertices of one of its faces are integers. Prove that the coordinates of the
+other vertices are also integers.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56790
+\problem{2.}
+Show that for any integer $k>2$ there are infinitely many positive integers $n$
+such that the least common multiple of $n, n+1, \ldots, n+k-1$ is greater than
+the least common multiple of $n+1, n+2, \ldots, n+k$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56791
+\problem{3.}
+The integers are colored with $100$ colors so that all the colors are used and
+the following holds: whenever two intervals $[a,b]$ and $[c,d]$ of the same
+length with integer endpoints are such that $a$ and $c$ have the same color and
+$b$ and $d$ have the same color, then the whole intervals are identically
+colored (that is, $a+x$ and $c+x$ have the same color for every integer $x$ with
+$0\le x\le b-a$). Prove that $-1982$ and $1982$ have different colors.
+
+\competition{1983}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56792
+\problem{1.}
+Show that the only solution of
+\[x^{3}+3y^{3}+9z^{3}-9xyz=0\]
+in rational numbers is $x=y=z=0$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56793
+\problem{2.}
+The polynomial
+\[f(x)=x^{n}+a_{1}x^{n-1}+\ldots+a_{n-1}x+1\]
+has non-negative coefficients and $n$ real roots. Show that $f(2)\ge 3^{n}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56794
+\problem{3.}
+The $n+1$ points $P_{1}, P_{2}, \ldots, P_{n}$ and $Q$ lie in the plane, and no
+three of them are collinear. Given any two distinct points $P_{i}$ and $P_{j}$,
+there is a point $P_{k}$ such that $Q$ lies inside the triangle
+$P_{i}P_{j}P_{k}$. Prove that $n$ must be odd.
+
+\competition{1984}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56795
+\problem{1.}
+If we write out the first four rows of Pascal's triangle in the usual way and
+add up the numbers standing under one another, we get the seven numbers $1$,
+$1$, $4$, $3$, $4$, $1$, $1$:
+\[\begin{array}{ccccccc}
+&&&1&&&\\
+&&1&&1&&\\
+&1&&2&&1&\\
+1&&3&&3&&1\\
+\hline
+1&1&4&3&4&1&1
+\end{array}\]
+If we write out the first $1024$ rows of the triangle and add up the columns,
+how many of the resulting $2047$ sums will be odd?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56796
+\problem{2.}
+$A_{1}B_{1}A_{2}$, $B_{1}A_{2}B_{2}$, $A_{2}B_{2}A_{3}$, $\ldots$,
+$B_{13}A_{14}B_{14}$, $A_{14}B_{14}A_{1}$, $B_{14}A_{1}B_{1}$ are rigid plates
+in the form of equilateral triangles, joined to one another so that they can be
+folded along the edges $A_{1}B_{1}$, $B_{1}A_{2}$, $\ldots$, $A_{14}B_{14}$,
+$B_{14}A_{1}$. Can the network of plates be folded so that all $28$ plates lie
+in the same plane?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56797
+\problem{3.}
+Given are $n$ integers, not necessarily all different, and two positive integers
+$p$ and $q$. We take any two of the $n$ integers that are equal, increase one of
+them by $p$, and decrease the other by $q$. If there are still equal numbers
+among the $n$ integers, we repeat the procedure. Show that after a finite number
+of steps we obtain $n$ distinct integers.
+
+\competition{1985}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56798
+\problem{1.}
+The convex polygon $P_{0}P_{1}\ldots P_{n}$ is divided into $n-1$ triangles by
+drawing $n-2$ non-intersecting diagonals. Show that the triangles can be labeled
+with the numbers $1, 2, \ldots, n-1$ so that $P_{i}$ is a vertex of the triangle
+labeled $i$ for each $i=1, 2, \ldots, n-1$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56799
+\problem{2.}
+For each prime dividing a positive integer $n$, take the largest power of the
+prime not exceeding $n$, and form the sum of these prime powers. For example, if
+$n=100$, the sum is $2^{6}+5^{2}=89$. Show that there are infinitely many $n$
+for which the sum exceeds $n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56800
+\problem{3.}
+Each vertex of a triangle is reflected in the line of the opposite side. Show
+that the area of the triangle formed by the three points obtained is less than
+$5$ times the area of the original triangle.
+
+\competition{1986}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56801
+\problem{1.}
+Prove that three half-lines from a given point can contain three face diagonals
+of a rectangular box if and only if the half-lines make with each other three
+acute angles whose sum is \ang{180}.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56802
+\problem{2.}
+Given an integer $n>2$, find the largest $h$ and the smallest $H$ such that
+\[h<\frac{a_{1}}{a_{1}+a_{2}}+\frac{a_{2}}{a_{2}+a_{3}}+\ldots+
+\frac{a_{n}}{a_{n}+a_{1}}<H\]
+for all positive real numbers $a_{1}, a_{2}, \ldots, a_{n}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56803
+\problem{3.}
+$A$ and $B$ play the following game: $k$ numbers are chosen at random from the
+first $100$ positive integers. If the sum of the chosen numbers is even, $A$
+wins; otherwise $B$ wins. For what values of $k$ do $A$ and $B$ have equal
+chances of winning?
+
+\competition{1987}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56804
+\problem{1.}
+Find all quadruples $(a,b,c,d)$ of distinct positive integers satisfying
+\[a+b=cd\ \text{and}\ ab=c+d.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56805
+\problem{2.}
+Does there exist a set of points in space such that at least one, but only
+finitely many, points of the set belong to each plane?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56806
+\problem{3.}
+A club has $3n+1$ members. Every two members play exactly one of tennis, chess
+and table tennis with each other. Each member has $n$ tennis partners, $n$ chess
+partners and $n$ table tennis partners. Show that there are three members of the
+club who play all three games among themselves.
+
+\competition{1988}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56807
+\problem{1.}
+$P$ is a point inside a convex quadrilateral $ABCD$ such that the areas of the
+triangles $PAB$, $PBC$, $PCD$ and $PDA$ are all equal. Show that one of the
+diagonals of the quadrilateral must bisect its area.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56808
+\problem{2.}
+What is the largest possible number of triples $\{a,b,c\}$ with $a<b<c$ that can
+be chosen from the numbers $1, 2, \ldots, n$ such that for any two chosen
+triples $\{a,b,c\}$ and $\{a',b',c'\}$ at most one of the equations $a=a'$, $b
+=b'$, $c=c'$ holds?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56809
+\problem{3.}
+$PQRS$ is a convex quadrilateral whose vertices are lattice points. The
+diagonals of the quadrilateral intersect at $E$. Prove that if the sum of the
+angles at $P$ and $Q$ is less than \ang{180}, then the triangle $PQE$ contains a
+lattice point apart from $P$ and $Q$ either on its boundary or in its interior.
+
+\competition{1989}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56810
+\problem{1.}
+Given are two intersecting lines $e$ and $f$ and a circle which does not meet
+either line. Construct the line parallel to $f$ for which the ratio of the chord
+cut out of it by the circle to its segment between the line $e$ and the circle
+is as large as possible.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56811
+\problem{2.}
+Let $S(n)$ denote the sum of the decimal digits of the positive integer $n$.
+Find all positive integers $M$ such that $S(Mk)=S(M)$ for every integer $k$ with
+$1\le k\le M$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56812
+\problem{3.}
+Walking in the coordinate plane, we are allowed to move in one step from $(x,y)$
+to one of the four points $(x,y\pm 2x)$ and $(x\pm 2y,y)$, but we must not go
+straight back after any step. Prove that if we start at $(1,\sqrt{2})$, then we
+cannot return there in a finite number of steps.
+
+\competition{1990}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56813
+\problem{1.}
+Show that if $p$ is an odd prime and $n$ is a positive integer, then there is at
+most one positive divisor $d$ of $pn^{2}$ such that $d+n^{2}$ is a perfect
+square.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56814
+\problem{2.}
+$I$ is the incenter of the triangle $ABC$, and $A_{0}$, $B_{0}$, $C_{0}$ are the
+centers of the excircles opposite $A$, $B$ and $C$, respectively. The bisector
+of angle $BIC$ meets the side $BC$ at $A_{1}$, the bisector of angle $AIC$ meets
+the side $AC$ at $B_{1}$, and the bisector of angle $AIB$ meets the side $AB$ at
+$C_{1}$. Show that the lines $A_{0}A_{1}$, $B_{0}B_{1}$ and $C_{0}C_{1}$ are
+concurrent.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56815
+\problem{3.}
+We want to raffle off a present among $100$ children by tossing a biased coin
+several times. The coin is tossed $k$ times, after we have decided for each of
+the $2^{k}$ possible outcomes which child wins in that case. Show that the
+probability $p$ of heads and the value of $k$ can be chosen so that the $2^{k}$
+outcomes can be distributed among the children in such a way that each of them
+has the same chance of winning.
+
+\competition{1991}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56816
+\problem{1.}
+$a\ge 1$, $b\ge 1$ and $c>0$ are real numbers and $n$ is a positive integer.
+Show that
+\[\frac{{(ab+c)}^{n}-c}{{(b+c)}^{n}-c}\le a^{n}.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56817
+\problem{2.}
+A convex solid has two triangular and three quadrilateral faces. Each vertex of
+one of the triangular faces is joined to the point of intersection of the
+diagonals of the quadrilateral face opposite it. Show that the three lines are
+concurrent.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56818
+\problem{3.}
+There are $998$ red points in the plane, no three collinear. What is the
+smallest $k$ for which we can always choose $k$ blue points such that each
+triangle with red vertices has a blue point inside?
+
+\competition{1992}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56819
+\problem{1.}
+For $n$ given positive numbers, let $A$ be the quotient of the sum of their
+squares and their sum, and let $C$ be the cube root of the arithmetic mean of
+their cubes. Decide for $n=2$ which of the following is true:
+
+\emph{a)} $A$ is never less than $C$;
+
+\emph{b)} $A$ is never greater than $C$;
+
+\emph{c)} $A$ may be greater than $C$ or less than $C$, depending on the choice
+of the numbers.
+
+Which of the statements is true for $n=3$?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56820
+\problem{2.}
+For any positive integer $k$, let $f_{1}(k)$ be the square of the sum of the
+decimal digits of $k$, and for $n>1$ let $f_{n}(k)=f_{1}(f_{n-1}(k))$. Find
+$f_{1992}(2^{1991})$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=56821
+\problem{3.}
+A finite number of points are given in the plane, no three collinear. Show that
+the points can be colored with two colors so that there is no half-plane which
+contains exactly three of the points and these three are of the same color.
+
+\competition{1993}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64986
+\problem{1.}
+$a$ and $b$ are positive integers. Show that there are at most a finite number
+of integers $n$ such that $an^{2}+b$ and $a{(n+1)}^{2}+b$ are both perfect
+squares.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64987
+\problem{2.}
+The sides of the triangle $ABC$ are of different lengths. The incircle touches
+$BC$, $CA$, $AB$ at $K$, $L$, $M$, respectively. The line through $B$ parallel
+to $LM$ meets the line $KL$ at $D$, and the line through $C$ parallel to $LM$
+meets the line $KM$ at $E$. Show that the line $DE$ passes through the midpoint
+of the segment $LM$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64988
+\problem{3.}
+Let $n$ be a given positive integer. Find the minimum value of
+\[x^{2n}+2x^{2n-1}+3x^{2n-2}+\ldots+(2n+1-k)x^{k}+\ldots+2nx+(2n+1)\]
+for real $x$.
+
+\competition{1994}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64989
+\problem{1.}
+Let $r>1$ denote the ratio of two adjacent sides of a parallelogram. Determine
+how the largest possible value of the acute angle included by the diagonals
+depends on $r$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64990
+\problem{2.}
+Prove that after removing any $n-3$ diagonals of a convex $n$-gon, it is always
+possible to choose $n-3$ diagonals from among those remaining that do not
+intersect inside the polygon, but that $n-2$ diagonals can be removed so that
+this is no longer possible.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64991
+\problem{3.}
+For $k=1, 2, \ldots, n$, the set $H_{k}$ consists of $k$ pairwise disjoint
+intervals of the real line. Show that among the intervals forming the sets
+$H_{k}$ one can find $\left[(n+1)/2\right]$ pairwise disjoint intervals which
+belong to different sets $H_{k}$. ($[x]$ is the greatest integer less than or
+equal to $x$.)
+
+\competition{1995}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64992
+\problem{1.}
+A rectangle has its vertices at lattice points and its sides parallel to the
+axes. Its smaller side has length $k$. It is divided into triangles whose
+vertices are all lattice points, such that each triangle has area $1/2$. Prove
+that at least $2k$ of the triangles are right-angled.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64993
+\problem{2.}
+A polynomial in $n$ variables has the property that if each variable is given
+one of the values $1$ and $-1$, then the result is positive whenever the number
+of variables set to $-1$ is even and negative when it is odd. Prove that the
+degree of the polynomial is at least $n$. (That is, it has a term in which the
+sum of the exponents of the variables is at least $n$.)
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64994
+\problem{3.}
+$A$, $B$, $C$, $D$ are points in the plane, no three collinear. The lines $AB$
+and $CD$ meet at $E$, and the lines $BC$ and $DA$ meet at $F$. Prove that the
+three circles with diameters $AC$, $BD$ and $EF$ either pass through a common
+point or no two of them have a common point.
+
+\competition{1996}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64995
+\problem{1.}
+The diagonals of a trapezoid are perpendicular. Prove that the product of the
+two legs is not less than the product of the two parallel sides.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64996
+\problem{2.}
+Two delegations $A$ and $B$, with the same number of delegates, arrived at a
+conference. Some of the delegates knew each other already. Prove that there is a
+non-empty subset $A'$ of $A$ such that either each member of $B$ knew an odd
+number of members of $A'$, or each member of $B$ knew an even number of members
+of $A'$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=64997
+\problem{3.}
+Let $n$ and $k$ be non-negative integers, and suppose that $2kn+1$ diagonals are
+drawn in a convex $n$-gon. Prove that there is a broken line consisting of $2k
++1$ of these diagonals which does not go through any point more than once. Show
+that this is not necessarily true if $kn$ diagonals are drawn.
+
+\competition{1997}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69319
+\problem{1.}
+Let $p$ be an odd prime, and let $S$ be the set of points of the plane both of
+whose coordinates are among the numbers $0, 1, 2, \ldots, p-1$. Show that we can
+find $p$ points in $S$ with no three collinear.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69320
+\problem{2.}
+A triangle $ABC$ has incenter $I$ and circumcenter $O$. The incircle touches the
+sides at the points $A_{1}$, $B_{1}$, $C_{1}$, and $M$ is the orthocenter of the
+triangle $A_{1}B_{1}C_{1}$. Show that $I$, $O$ and $M$ are collinear.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69321
+\problem{3.}
+Show that the edges of any planar graph can be colored with three colors so that
+there is no monochromatic circuit.
+
+\competition{1998}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69470
+\problem{1.}
+Is there an infinite sequence of positive integers such that no member of the
+sequence divides any other member, any two members have a common divisor greater
+than $1$, but no integer greater than $1$ divides all members of the sequence?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69471
+\problem{2.}
+Show that for every positive integer $n$ there is a polynomial with integer
+coefficients whose values at $1, 2, \ldots, n$ are different powers of $2$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69472
+\problem{3.}
+For which integers $n\ge 3$ can we find $n$ points in the plane, no three
+collinear, so that every triangle whose vertices are three vertices of the
+convex hull of the points contains exactly one of the points in its interior?
+
+\competition{1999}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69959
+\problem{1.}
+Let $e(k)$ be the number of positive even divisors of $k$, and let $o(k)$ be the
+number of positive odd divisors of $k$. Show that the difference between
+\[e(1)+e(2)+\ldots+e(n)\ \text{and}\ o(1)+o(2)+\ldots+o(n)\]
+does not exceed $n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69960
+\problem{2.}
+Given a triangle $ABC$, construct the point $P$ in its interior for which the
+centroid of the triangle formed by the feet of the perpendiculars from $P$ to
+the lines of the sides is $P$ itself.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=69961
+\problem{3.}
+Let $k$ be a positive integer. Prove that every set of more than $2^{k}$
+integers has a subset $B$ with $k+2$ members such that any two different
+non-empty subsets of $B$ with the same number of members have different sums.
+
+\competition{2000}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70242
+\problem{1.}
+Each lattice point in the square $0\le x\le n$, $0\le y\le n$ is to be colored
+red or green so that each unit lattice square in it has exactly two red
+vertices. In how many ways can this be done?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70243
+\problem{2.}
+$ABC$ is a non-equilateral triangle, and $P$ is a point of its plane different
+from the vertices. Let the lines $PA$, $PB$ and $PC$ meet the circumcircle of
+the triangle again at $A_{P}$, $B_{P}$ and $C_{P}$, respectively. Show that
+there are exactly two points $P$ for which the triangle $A_{P}B_{P}C_{P}$ is
+equilateral, and that the line joining them passes through the circumcenter of
+the triangle $ABC$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70244
+\problem{3.}
+$k$ is a non-negative integer, and the integers $a_{1}, a_{2}, \ldots, a_{n}$
+give at least $2k$ different remainders on division by $n+k$. Prove that among
+the $a_{i}$ there are some whose sum is divisible by $n+k$.
+
+\competition{2001}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70245
+\problem{1.}
+Given any $3n-1$ points in the plane, no three collinear, show that it is
+possible to find $2n$ of them whose convex hull is not a triangle.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70246
+\problem{2.}
+Let $k\ge 3$ be an integer and $n>\binom{k}{3}$. Show that if $a_{i}$, $b_{i}$,
+$c_{i}$ ($1\le i\le n$) are $3n$ distinct real numbers, then there are at least
+$k+1$ distinct numbers among the numbers $a_{i}+b_{i}$, $a_{i}+c_{i}$, $b_{i}
++c_{i}$. Show that the statement is not always true for $n=\binom{k}{3}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70247
+\problem{3.}
+The vertices of the triangle $ABC$ are lattice points of a square lattice, and
+there is no smaller triangle similar to $ABC$ with its vertices at lattice
+points. Show that the circumcenter of $ABC$ is not a lattice point.
+
+\competition{2002}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70539
+\problem{1.}
+$ABC$ is an acute-angled triangle whose sides are all different. $H$ is its
+orthocenter, $I$ its incenter and $O$ its circumcenter. Show that if a circle
+passes through $H$, $I$, $O$ and one of the vertices of the triangle, then it
+also passes through another vertex.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70540
+\problem{2.}
+The Fibonacci numbers are defined by $f_{1}=f_{2}=1$ and $f_{n}=f_{n-1}+f_{n-2}$
+for $n\ge 3$. Suppose that $a$ and $b$ are positive integers such that the
+fraction $a/b$ is less than one and greater than the other of the fractions
+$f_{n}/f_{n-1}$ and $f_{n+1}/f_{n}$. Prove that $b\ge f_{n+1}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=70541
+\problem{3.}
+Show that the set of all sides and diagonals of a convex $3^{n}$-gon can be
+divided into groups of three so that the three segments of each group form a
+triangle.
+
+\competition{2003}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=71169
+\problem{1.}
+The line $e$ touches the circle $k$ of diameter $EF$ at the point $E$. Consider
+all pairs of points $A$, $B$ on the line $e$ such that the segment $AB$ contains
+the point $E$ and $AE\cdot EB$ is a fixed constant. For such a pair of points,
+let $A'$ and $B'$ be the intersections of the circle $k$ with the segments $AF$
+and $BF$, respectively. Prove that the segments $A'B'$ pass through a common
+point.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=71170
+\problem{2.}
+A $k$-coloring of a graph $G$ is a coloring of the vertices of $G$ using $k$
+possible colors such that the endpoints of every edge of $G$ have different
+colors. We say that $G$ is uniquely $k$-colorable if, on the one hand, $G$ has a
+$k$-coloring and, on the other hand, there are no vertices $u$ and $v$ of $G$
+that have the same color in some $k$-coloring of $G$ but receive different
+colors in another $k$-coloring of $G$.
+
+Prove that if the graph $G$ on $n$ vertices is uniquely 3-colorable and $n\ge
+3$, then $G$ has at least $2n-3$ edges.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=71171
+\problem{3.}
+Let $\left(a;b\right)$ denote the greatest common divisor of the integers $a$
+and $b$. Prove that, with finitely many exceptions, every positive integer $n$
+satisfies the inequality
+
+\[\sum_{i=1}^{n}\sum_{j=1}^{n}\left(i;j\right)>4n^{2}.\]
+
+\competition{2004}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78883
+\problem{1.}
+Given in the plane is the triangle $ABC$, whose circumcircle is touched from
+outside by the circle $k$. The circle $k$ also touches the rays $AB$ and $AC$,
+at the points $P$ and $Q$, respectively. Show that the midpoint of the segment
+$PQ$ coincides with the center of the excircle of triangle $ABC$ that belongs to
+side $BC$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78884
+\problem{2.}
+Determine the smallest positive integer $n$ different from $2004$ for which
+there exists a polynomial $f(x)$ with integer coefficients such that the
+equation $f(x)=2004$ has at least one, and the equation $f(x)=n$ has at least
+$2004$ different integer solutions.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78885
+\problem{3.}
+Some blue and red points are placed along a circle. The following operations may
+be performed on them:
+
+($a$) we insert a new red point somewhere and change its two neighbors to the
+opposite color.
+
+($b$) if there are at least three points and at least one of them is red, then
+we delete a red point and change its two neighbors to the opposite color.
+
+Initially there are two points on the circumference of the circle, both blue.
+Can we reach, by applying the steps repeatedly, a state where we again have two
+points, but these are red?
+
+\competition{2005}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73990
+\problem{1.}
+Let $N>1$, and let $a_{1},a_{2},\ldots,a_{N}$ be nonnegative real numbers whose
+sum is at most $500$. Prove that there exist an integer $k\geq1$ and integers $1
+=n_{0}<n_{1}<\cdots<n_{k}=N$ such that
+
+\[\sum_{i=1}^{k}n_{i}a_{n_{i-1}}<2005.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73991
+\problem{2.}
+$A$ and $B$ are playing tennis. The winner is the player who is the first to
+have won at least four rallies with at least two rallies more than the opponent.
+We know that player $A$ wins each rally, independently of the previous ones,
+with probability $p\leq 1/2$. Prove that the probability that player $A$ wins is
+at most $2p^{2}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73992
+\problem{3.}
+We build a tower from $2\times1$ dominoes in the following way. First we arrange
+$55$ dominoes so that they cover a $10\times11$ rectangle; this will be the
+first level of the tower. Then we build further levels, each consisting of $55$
+dominoes, on top of it, taking care that every level fits exactly over the
+previous one. The structure obtained in this way is called stable if above every
+interior point of the $10\times11$ rectangle that is not a lattice point there
+is an interior point of some domino. How many levels does the lowest stable
+tower consist of?
+
+\competition{2006}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73987
+\problem{1.}
+Is there a set $H$ of $2006$ points in $3$-dimensional space with the following
+properties:
+
+($a$) the points of $H$ do not lie in one plane,
+
+($b$) no three points of $H$ lie on one straight line, and
+
+($c$) for any line connecting two points of $H$ there is another line, different
+from it and parallel to it, that connects two points of $H$?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73988
+\problem{2.}
+Let $a$, $n$ and $t$ be positive integers such that $a\leq n$. Consider those
+subsets of the set $\left\{1,2,\ldots,n\right\}$ in which the difference of any
+two elements is at least $t$. Prove that among these sets, the number of those
+not containing $a$ is at most $t^{2}$ times the number of those containing $a$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73989
+\problem{3.}
+There are $n$ players sitting at a round table, and $n-1$ cards are distributed
+among them in some way. Then the players pass cards to one another according to
+the following rule: if there is a player who has at least two cards, then one
+such player gives one card to each of their two neighbors. Prove that no matter
+how the cards are passed, sooner or later every player will have at most one
+card.
+
+\competition{2007}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=72592
+\problem{1.}
+$n>3$ cards are arranged around a circle so that the back of each card is
+visible. In one step we may rearrange three adjacent cards as follows: one of
+the two outer cards of the three is put in the place of the other outer card,
+and the remaining two cards are each shifted by one place and turned over. Is it
+possible to achieve by a sequence of such steps that every card returns to its
+initial position and has its face visible?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=72593
+\problem{2.}
+An arithmetic progression (finite or infinite) of integers begins with 2. Prove
+that if among any 2007 consecutive terms of the progression there is one that is
+relatively prime to the other 2006, then among any 2008 consecutive terms there
+is one that is relatively prime to the other 2007.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=72594
+\problem{3.}
+Prove that from any finite set $H$ of lattice points in the plane one can select
+a subset $K$ with the following properties:
+
+(a) every line in the plane parallel to one of the axes (that is, every vertical
+or horizontal line) meets $K$ in at most 2 points,
+
+(b) every point of $H\setminus K$ lies on a segment that is parallel to one of
+the axes and has its endpoints in $K$.
+
+\competition{2008}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73270
+\problem{1.}
+Let $d\left(n\right)$ denote the number of positive divisors of the positive
+integer $n$. What is the smallest real number $c$ for which $d\left(n\right)\leq
+c\cdot\sqrt{n}$ holds for every positive integer $n$?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73271
+\problem{2.}
+Let $n\geq1$, and let $a_{1}<a_{2}<\ldots<a_{n}$ be integers. Prove that the
+number of pairs $1\leq i<j\leq n$ for which $a_{j}-a_{i}$ is a power of two is
+at most the number of pairs $1\leq i<j\leq n$ for which $j-i$ is a power of two.
+(The powers of $2$ with nonnegative integer exponents are called powers of two.)
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73272
+\problem{3.}
+In a country, one can travel between the cities by train and by bus. Both the
+railroad company and the bus company run services between certain pairs of
+cities, but there is not necessarily a service in both directions between two
+cities. We know that no matter how two cities are chosen, one can get from one
+of them to the other using a single kind of transportation (possibly with
+transfers), but not necessarily from the other one to the first one. Prove that
+there is a city from which every other city can be reached using a single kind
+of transportation, where the means of transportation may be different for
+different destinations.
+
+\competition{2009}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73708
+\problem{1.}
+Integers are written into an $n\times k$ table in such a way that each of the
+$n$ rows contains every integer from $1$ to $k$. Let $S$ denote the largest of
+the $k$ column sums obtained. For every $n$ and $k$, determine the smallest
+possible value of $S$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73709
+\problem{2.}
+Determine the pairs $\left(a,b\right)$ of positive integers for which the
+following statement is true: the set of positive integers can be partitioned
+into the union of two disjoint sets, $H_{1}$ and $H_{2}$, in such a way that
+neither $a$ nor $b$ can be written as the difference of two numbers in $H_{1}$
+or as the difference of two numbers in $H_{2}$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=73710
+\problem{3.}
+Determine the functions $f$ for which
+
+(i) $f$ is defined on the set of integers;
+
+(ii) $f\left(z\right)$ is a rational number for every integer $z$;
+
+(iii) if $f\left(x\right)<c<f\left(y\right)$ and $c$ is rational, then $f$ takes
+the value $c$; and
+
+(iv) if $x$, $y$, $z$ are integers whose sum is zero, then
+
+\[f\left(x\right)+f\left(y\right)+f\left(z\right)=f\left(x\right)f
+\left(y\right)f\left(z\right)\]
+holds.
+
+\competition{2010}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76360
+\problem{1.}
+We are given $n$ locked suitcases and $n$ keys such that each suitcase is opened
+by exactly one key and each key opens exactly one suitcase. Our aim is to find
+out for every suitcase which key opens it. An attempt consists of trying to open
+one of the suitcases with one of the keys. Determine the smallest number $p
+\left(n\right)$ for which there exists a procedure such that, by carrying it
+out, we will know for certain the $n$ matching suitcase--key pairs after at most
+$p\left(n\right)$ attempts.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76361
+\problem{2.}
+In triangle $ABC$, the points $C_{1}$ and $C_{2}$ are given in the interior of
+side $AB$, the points $A_{1}$ and $A_{2}$ in the interior of side $BC$, and the
+points $B_{1}$ and $B_{2}$ in the interior of side $CA$ such that $AC_{1}
+<AC_{2}$, $BA_{1}<BA_{2}$ and $CB_{1}<CB_{2}$. Let $A^{*}$ denote the point of
+intersection, different from $A$, of the circles $AB_{1}C_{1}$ and
+$AB_{2}C_{2}$, let $B^{*}$ be the point of intersection, different from $B$, of
+the circles $BC_{1}A_{1}$ and $BC_{2}A_{2}$, and let $C^{*}$ be the point of
+intersection, different from $C$, of the circles $CA_{1}B_{1}$ and
+$CA_{2}B_{2}$. Show that the lines $AA^{*}$, $BB^{*}$ and $CC^{*}$ pass through
+one point.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76362
+\problem{3.}
+For which positive integers $n$ and $k$ do there exist integers
+$a_{1},a_{2},\ldots,a_{n}$, $b_{1},b_{2},\ldots,b_{k}$ such that the products
+$a_{i}b_{j}$ ($1\leq i\leq n$, $1\leq j\leq k$) give pairwise different
+remainders when divided by $nk$?
+
+\competition{2011}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76363
+\problem{1.}
+Let $a_{1},a_{2},\ldots$ be an infinite sequence of positive integers such that
+$a_{k+\ell}$ is divisible by the greatest common divisor of $a_{k}$ and
+$a_{\ell}$ for any positive integers $k$ and $\ell$. Show that $a_{n}a_{n
+-1}\cdots a_{n-k+1}$ is divisible by $a_{k}a_{k-1}\cdots a_{1}$ for any $1\leq k
+\leq n$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76364
+\problem{2.}
+Let $n$ be a positive integer. Let $a\left(n\right)$ denote the number of
+partitions $n=x_{1}+x_{2}+\cdots$, where $x_{1}\leq x_{2}\leq\ldots$, and for
+every term $x_{i}$ of the sequence, $x_{i}+1$ is a power of $2$ with a positive
+integer exponent. Let $b\left(n\right)$ denote the number of partitions $n=y_{1}
++y_{2}+\cdots$, where every term $y_{i}$ is a positive integer, and $2\cdot
+y_{i}\leq y_{i+1}$ holds for every $y_{i}$ except the last one. Prove that $a
+\left(n\right)=b\left(n\right)$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76365
+\problem{3.}
+There are $2n$ points and $3n$ lines given in the plane. Prove that there is a
+point $P$ in the plane such that the sum of the distances of $P$ from the $3n$
+lines is less than the sum of the distances of $P$ from the $2n$ points.
+
+\competition{2012}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78880
+\problem{1.}
+Let $J_{A}$ and $J_{B}$ denote the centers of the excircles of triangle $ABC$
+opposite $A$ and $B$, respectively. Draw a chord $PQ$ of the circumcircle that
+is parallel to side $AB$ and intersects the sides $AC$ and $BC$. Let $R$ be the
+intersection of the lines $AB$ and $CP$. Prove that
+
+\[\sphericalangle J_{A}QJ_{B}+\sphericalangle J_{A}RJ_{B}=\ang{180}.\]
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78881
+\problem{2.}
+Let $E\left(n\right)$ denote the number of ones in the binary representation of
+the positive integer $n$. Call a positive integer $n$ \emph{interesting} if $n$
+is divisible by $E\left(n\right)$. Prove that
+
+($a$) there cannot be $5$ consecutive positive integers all of which are
+interesting, and that
+
+($b$) there are infinitely many positive integers $n$ such that the numbers $n$,
+$n+1$ and $n+2$ are all interesting.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78882
+\problem{3.}
+Consider $n$ events, each of which has probability $1/2$, and any two of which
+occur together with probability $1/4$.
+
+($a$) Prove that the probability that none of the events occurs is at most $1/(n
++1)$.
+
+($b$) Show that there are infinitely many natural numbers $n$ for which the
+events can be given in such a way that the probability that none of them occurs
+is exactly $1/(n+1)$.
+
+\competition{2013}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76633
+\problem{1.}
+Let $a$ and $b$ be two positive real numbers such that $2ab=a-b$. For every
+positive integer $k$, let $x_{k}$ and $y_{k}$ denote the integers closest to
+$ak$ and $bk$, respectively; if there are two closest integers to a number,
+choose the larger of them. Prove that a positive integer $n$ occurs in the
+sequence $x_{1},x_{2},\ldots$ if and only if $n$ occurs at least three times in
+the sequence $y_{1},y_{2},\ldots$
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76634
+\problem{2.}
+Suppose that the closed convex polygonal regions $P_{1}$, $P_{2}$ and $P_{3}$
+have the property that no matter how the points $A\in P_{1}$, $B\in P_{2}$ and
+$C\in P_{3}$ are chosen, the area of triangle $ABC$ is at most one unit.
+
+($a$) Prove that the area of one of the polygonal regions $P_{1}$, $P_{2}$ and
+$P_{3}$ is less than $4$.
+
+($b$) Show that there exist polygonal regions $P_{1}$, $P_{2}$ and $P_{3}$ with
+the above property such that the areas of both $P_{1}$ and $P_{2}$ are greater
+than $4$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76635
+\problem{3.}
+Is it true that if $n\geq2$ is an integer, and a nonnegative real number
+$l_{ij}$ is given for every pair $1\leq i<j\leq n$, then there exist nonnegative
+real numbers $a_{1},\ldots,a_{n}$ whose sum does not exceed the sum of the
+numbers $l_{ij}$, such that $|a_{i}-a_{j}|\geq l_{ij}$ for every pair $1\leq i<j
+\leq n$?
+
+\competition{2014}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=75915
+\problem{1.}
+Each member of a company of $n$ people knows at least one, but at most $n-2$ of
+the other members; acquaintance is always mutual. Prove that four suitably
+chosen members of the company can be seated around a table so that each of them
+knows exactly one of their two neighbors at the table.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=75916
+\problem{2.}
+Let $ABC$ be an acute triangle, and let $P$ be a point inside the triangle that
+does not lie on any of the altitude lines of the triangle. Let $A_{1}$, $B_{1}$
+and $C_{1}$ denote the feet of the altitudes drawn from the vertices $A$, $B$
+and $C$, respectively. Let the rays $AP$, $BP$ and $CP$ intersect the
+circumcircle of the triangle at the points $A_{2}$, $B_{2}$ and $C_{2}$,
+respectively. Prove that the circular arcs $AA_{1}A_{2}$, $BB_{1}B_{2}$ and
+$CC_{1}C_{2}$ pass through a common point.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=75917
+\problem{3.}
+Let $K$ be a closed convex polygonal region, and let $X$ be a point in the plane
+of $K$. Show that $X$ can be taken into the interior or onto the boundary of $K$
+by a finite sequence of reflections in certain side lines of $K$, performed in a
+suitable order, if reflection in the same side line is allowed more than once.
+
+\competition{2015}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76219
+\problem{1.}
+In fencing, a bout is won by the fencer who first reaches $15$ touches. Suppose
+that in the contest of $A$ and $B$ (at any time during the bout) $A$ scores the
+next touch with probability $p$, and $B$ with probability $q=1-p$. (The two
+never score a touch simultaneously.)
+
+Suppose that in a bout $A$ has already scored $14-k$ touches and $B$ has scored
+$14-\ell$ touches (where $k$ and $\ell$ are nonnegative integers less than
+$15$), and $A$ scores another touch. By how much has this increased the
+probability that $A$ eventually wins the bout?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76220
+\problem{2.}
+The point $D$ lies on side $AB$ of triangle $ABC$, and the point $I$ lies on the
+segment of the bisector of angle $ACB$ that is inside the triangle. The lines
+$AI$ and $CI$ meet the circle $ACD$ again at the points $P$ and $Q$,
+respectively. Similarly, the lines $BI$ and $CI$ meet the circle $BCD$ again at
+the points $R$ and $S$, respectively. Show that if $P\neq Q$ and $R\neq S$, then
+the lines $AB$, $PQ$ and $RS$ are either concurrent or parallel to each other.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76221
+\problem{3.}
+Let $Q$ be the set of sequences of $n$ terms in which every term is $0$ or $1$.
+Let $A$ be a subset of $Q$ with $2^{n-1}$ elements. Show that there are at least
+$2^{n-1}$ pairs $\left(a,b\right)$ such that $a\in A$, $b\in Q\setminus A$, and
+the sequences $a$ and $b$ differ in exactly one term.
+
+\competition{2016}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76522
+\problem{1.}
+Let $1\leq k\leq n$ be integers. At most how many $k$-element subsets of the set
+$\left\{1,2,\ldots,n\right\}$ can be chosen so that for any two of them, one of
+the two consists of the $k$ smallest elements of their union?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76523
+\problem{2.}
+Prove that every finite set $A$ of positive integers has a subset $B$ that
+satisfies the following two conditions.
+
+\begin{itemize}
+\item If $b_{1}$ and $b_{2}$ are distinct elements of $B$, then neither $b_{1}$
+and $b_{2}$ nor $b_{1}+1$ and $b_{2}+1$ are multiples of one another, and
+\item for every element $a$ of the set $A$ there is an element $b$ of $B$ such
+that $a$ divides $b$ or $\left(b+1\right)$ divides $\left(a+1\right)$.
+\end{itemize}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76524
+\problem{3.}
+Is it true that if $p\left(x\right)$ and $q\left(x\right)$ are polynomials with
+real coefficients such that $p\left(p\left(x\right)\right)=q{
+\left(x\right)}^{2}$ for all real $x$, then there exists a polynomial $r
+\left(x\right)$ with real coefficients such that $p\left(x\right)=r{
+\left(x\right)}^{2}$ for all real $x$?
+
+\competition{2017}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76973
+\problem{1.}
+Let $ABC$ be an arbitrary triangle, and choose the points $A'$, $B'$ and $C'$
+independently of each other, with uniform distribution, on the sides $BC$, $CA$
+and $AB$, respectively. For a point $Z$ of the plane, let $p\left(Z\right)$
+denote the probability that the triangle bounded by the lines $AA'$, $BB'$ and
+$CC'$ contains $Z$. Determine the interior point $Z$ of triangle $ABC$ for which
+$p\left(Z\right)$ is as large as possible.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76974
+\problem{2.}
+Are there polynomials $f\left(x\right)$ and $g\left(x\right)$ with real
+coefficients for which the polynomial $f{\left(x\right)}^{3}-g{
+\left(x\right)}^{2}$ is of degree one?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=76975
+\problem{3.}
+A number is written in each cell of an $n\times n$ table $T$ in such a way that
+no number occurs twice in any row. Prove that the numbers in $T$ can be
+rearranged so that every row of the resulting table $T^{*}$ contains exactly the
+same numbers as the corresponding row of $T$, but no number occurs twice in any
+column of $T^{*}$.
+
+\competition{2018}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=77315
+\problem{1.}
+The incircle of triangle $ABC$ touches the sides $BC$, $CA$ and $AB$ at the
+points $A_{1}$, $B_{1}$ and $C_{1}$, respectively, and the median of the
+triangle from $A$ intersects the segment $B_{1}C_{1}$ at the point $M$. Show
+that the segment $A_{1}M$ is perpendicular to the side $BC$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=77316
+\problem{2.}
+Let $\mathrm{v}_{1},\mathrm{v}_{2},\ldots,\mathrm{v}_{n}$ be pairwise distinct
+vectors of length $p$ with integer coordinates in a Cartesian coordinate system
+of space, where $p$ is a prime. Suppose that for any $1\leq j<k\leq n$ there is
+an integer $0<\ell<p$ such that all three coordinates of the vector
+$\mathrm{v}_{j}-\ell\cdot\mathrm{v}_{k}$ are divisible by $p$. Prove that $n
+\leq6$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=77317
+\problem{3.}
+In Aprajafalva, which consists of $k$ streets, there are $k\left(n-1\right)+1$
+clubs, each of which has $n$ dwarfs as members. A dwarf may be a member of
+several clubs, and two dwarfs certainly know each other if they are members of
+the same club or if they live in the same street. Prove that one can choose $n$
+different clubs and one member of each of them such that these $n$ members are
+pairwise different and any two of them know each other.
+
+\competition{2019}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=77709
+\problem{1.}
+In the acute triangle $ABC$, $AB<AC<BC$, and the feet of the altitudes from the
+vertices $A$, $B$, $C$ are $A_{1}$, $B_{1}$ and $C_{1}$, respectively. Let $P$
+be the reflection of the point $C_{1}$ in the line $BB_{1}$, and let $Q$ be the
+reflection of the point $B_{1}$ in the line $CC_{1}$. Show that the circumcircle
+of triangle $A_{1}PQ$ passes through the midpoint of side $BC$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=77710
+\problem{2.}
+Let $n$ be a positive integer. Determine all set systems $\mathcal{F}$
+consisting of certain subsets of the set $\left\{1,2,\ldots,n\right\}$ such that
+for every fixed nonempty $X\subseteq\left\{1,2,\ldots,n\right\}$, the number of
+elements of $A\cap X$ is even for exactly as many $A\in\mathcal{F}$ as it is
+odd.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=77711
+\problem{3.}
+Is it true that if $H$ and $A$ are bounded subsets of the number line, then $H$
+can be decomposed into pairwise disjoint translates of $A$ in at most one way?
+(Infinitely many translates are also allowed.)
+
+\competition{2020}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78107
+\problem{1.}
+Let $n$ and $k$ be positive integers. Given are $n$ closed disks in the plane
+such that no matter how we choose $k+1$ of them, there are always two of the
+chosen disks that have no point in common. Prove that the $n$ disks can be
+sorted into at most $10k$ classes so that two disks in the same class never have
+a point in common.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78108
+\problem{2.}
+Determine the functions $f$ defined on the set of rational numbers, taking
+nonnegative real values, such that for any rational numbers $x$, $y$
+
+\begin{itemize}
+\item $f\left(x+y\right)\leq f\left(x\right)+f\left(y\right)$,
+\item $f\left(xy\right)=f\left(x\right)f\left(y\right)$,
+\item $f\left(2\right)=1/2$.
+\end{itemize}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78109
+\problem{3.}
+There are $N$ houses in a city. Every Christmas, Santa Claus visits these houses
+in some order. Show that if $N$ is large enough, then it holds that for any
+three consecutive years there are always $13$ houses that he has visited in the
+same order in two years (out of the three). Determine the smallest $N$ for which
+this holds.
+
+\competition{2021}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78496
+\problem{1.}
+The origin $O=(0,0)$ is an interior point of the triangle formed by the points
+$P_{i}=(a_{i},b_{i})$ ($i=0$, $1$, $2$) of the Cartesian coordinate system of
+the plane. Prove that the areas of the triangles $P_{0}OP_{1}$, $P_{0}OP_{2}$,
+$P_{1}OP_{2}$ (in this order) form a geometric progression if and only if the
+system of equations
+\[a_{0}x^{2}+a_{1}x+a_{2}=b_{0}x^{2}+b_{1}x+b_{2}=0\]
+has a real solution $x$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78497
+\problem{2.}
+In Wonderland, $n$ airlines operate flights between $n$ cities. Each airline
+serves an odd number of cities, say $v_{1},v_{2},\ldots,v_{i}$, among which it
+runs a circular route in both directions: tickets can be bought for the flights
+$v_{j}v_{j+1}$ and $v_{j+1}v_{j}$ for $1\leq j\leq i$, where $v_{i+1}=v_{1}$.
+Prove that there is an odd number of cities, say $u_{1},u_{2},\ldots,u_{k}$,
+such that tickets can be bought for the flights
+$u_{1}u_{2},u_{2}u_{3},\ldots,u_{k-1}u_{k},u_{k}u_{1}$, all with different
+airlines.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78498
+\problem{3.}
+Let $A_{1}B_{3}A_{2}B_{1}A_{3}B_{2}$ be a cyclic hexagon whose diagonals
+$A_{1}B_{1}$, $A_{2}B_{2}$ and $A_{3}B_{3}$ pass through one point. For each $i
+=1$, $2$, $3$, let $C_{i}$ be the intersection of the diagonals $A_{i}B_{i}$ and
+$A_{i+1}A_{i+2}$, and let $D_{i}$ be the point, different from $B_{i}$, on the
+circumcircle of the hexagon for which the circle $B_{i}C_{i}D_{i}$ touches the
+line $A_{i+1}A_{i+2}$. (The points are numbered modulo $3$, so $A_{4}=A_{1}$ and
+$A_{5}=A_{2}$.) Prove that the segments $A_{1}D_{1}$, $A_{2}D_{2}$ and
+$A_{3}D_{3}$ pass through one point.
+
+\competition{2022}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78900
+\problem{1.}
+A square has been divided into $2022$ rectangles (so that no two rectangles have
+a common interior point). Consider all the lines containing the sides of all the
+rectangles. What is the maximum number of distinct lines that we can get?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78901
+\problem{2.}
+Suppose that for the primes $p$, $q$ that leave a remainder of $3$ when divided
+by $4$, the equation $x^{2}-pqy^{2}=1$ has a solution in positive integers $x$,
+$y$. Prove that the equation $|px^{2}-qy^{2}|=1$ also has a solution in positive
+integers $x$, $y$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=78902
+\problem{3.}
+Let $n$ be a positive integer. Prove that if the real numbers $a_{i,j}$ ($1\leq
+i\leq n$, $1\leq j\leq n$) satisfy $a_{i,j}+a_{j,i}=0$ for all $i$, $j$ (in
+particular, $a_{i,i}=0$ for all $i$), then the following inequality holds:
+\[\frac{1}{n}\sum_{i=1}^{n}{\left(\sum_{j=1}^{n}a_{i,j}\right)}^{2}\leq
+\frac{1}{2}\sum_{i=1}^{n} \sum_{j=1}^{n}a_{i,j}^{2}.\]
+When does equality hold?
+
+\competition{2023}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=79284
+\problem{1.}
+Let $f\left(x\right)=\sum_{i=0}^{d}a_{i}x^{i}$, where $d\geq1$, the coefficients
+$a_{0}$, $\ldots$, $a_{d}$ are nonnegative integers, and $a_{d}>0$. Prove that
+there are infinitely many positive integers $n$ for which $f\left(n\right)$ is
+not divisible by any of the numbers $f\left(2\right)$, $f\left(3\right)$,
+$\ldots$, $f\left(n-1\right)$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=79285
+\problem{2.}
+Let $n$ be a positive integer. Those points of the Cartesian coordinate system
+in the plane whose two coordinates both belong to the numbers $1,2,\ldots,n$ are
+called \emph{vertices}. The segments of unit length whose two endpoints are both
+vertices are called \emph{edges}. Some edges have been colored red in such a way
+that any two distinct vertices are joined by exactly one red broken line. A red
+edge $f$ is \emph{important} for an edge $e$ if the red broken line joining the
+two endpoints of $e$ passes through $f$. Prove that there is a red edge that is
+important for at least $n$ edges.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=79286
+\problem{3.}
+A convex cyclic pentagon $ABCDE$ and a point $P$ in its interior are given such
+that $AB=AE=AP$ and $BC=CE$. The lines $AD$ and $BE$ intersect at $Q$. The
+points $R$ and $S$ lie on the segments $CP$ and $BP$, respectively, such that
+$DR=QR$ and $SR\parallel BC$. Show that the circles $BEP$ and $PQS$ are tangent
+to each other.
+
+\competition{2024}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=79647
+\problem{1.}
+The quadrilateral $ABCD$ has been divided into cyclic quadrilaterals, no two of
+which have a common interior point. No vertex of any of the cyclic
+quadrilaterals in the dissection lies in the interior of a side of another
+cyclic quadrilateral of the dissection or of a side of quadrilateral $ABCD$.
+Prove that $ABCD$ is also a cyclic quadrilateral.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=79648
+\problem{2.}
+The ancient One-Dimensional Empire was situated along a straight line. Initially
+there were no cities. A total of $n$ different point-like cities were founded
+one by one; starting with the second one, each newly founded city and the
+already existing city closest to it (if there were two such cities, then the
+older one) declared each other sister cities.
+
+The surviving map of the empire shows the cities and the distances between them,
+but not the order in which they were founded. Historians are trying to deduce
+from the map that each city had at most 41 sister cities.
+
+(a) For $n=10^{6}$, give a map from which this conclusion can be drawn.
+
+(b) Prove that for $n=10^{13}$ this conclusion cannot be drawn from any map.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=79649
+\problem{3.}
+Let $p$ be a prime number, and let $H\subseteq\{0,1,\ldots,p-1\}$ be a nonempty
+set. Suppose that for every element $a\in H$ there exist elements $b\in H$ and
+$c\in H$, different from $a$, such that $b+c-2a$ is divisible by $p$. Show that
+$p<4^{k}$, where $k$ denotes the number of elements of the set $H$.
+
+\competition{2025}
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=80033
+\problem{1.}
+Let $n$ be a fixed positive integer. We write the numbers $0$, $1$, $\ldots$, $n
+-1$ on a blackboard in some order. Two numbers form an \emph{inversion} with
+each other if the larger one precedes the smaller one. Let us call a number $k$
+\emph{peculiar} if it forms an inversion with exactly $k$ other numbers. At most
+how many peculiar numbers can there be on the blackboard?
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=80034
+\problem{2.}
+This problem is about numbers written in the decimal system. We also allow
+numbers written with leading zeros. A number written with an even number of
+digits is called \emph{cuttable} if, when it is cut in half into two parts of
+equal length, the square of the sum of the parts is the original number. For
+example, $2025=(20+25)^2$ and $0001=(00+01)^2$ are four-digit cuttable numbers.
+Prove that for every $n$ the number of $2n$-digit cuttable positive integers is
+a power of $2$.
+
+% Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=80035
+\problem{3.}
+Given are $n\ge 10$ points in the plane, no three of them on a line. Prove that
+they can be colored red and blue in such a way that every half-plane that
+contains at least $10$ of the points contains both a red and a blue point.
+
+\end{document}

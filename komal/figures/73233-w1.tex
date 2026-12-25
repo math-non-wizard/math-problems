@@ -1,0 +1,15 @@
+% 73233, 2009
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (0,4);
+\coordinate (D) at ($(B)+(135:4)$);
+\coordinate (E) at ($(C)+(-45:4)$);
+\filldraw[fill=gray!55] (A) arc (180:135:4) -- (E) arc (315:270:4) -- cycle;
+\draw (A)--(B)--(C)--cycle;
+\node[below left=-2pt] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[above left=-2pt] at (C) {$C$};
+\node[above right=-2pt] at (D) {$D$};
+\node[above right=-2pt] at (E) {$E$};
+\end{tikzpicture}

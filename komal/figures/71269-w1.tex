@@ -1,0 +1,12 @@
+% 71269, 2005
+\begin{tikzpicture}[scale=1.5]
+  \foreach \y/\a/\b/\c in {0/4/7/8, 1/4/9/6, 2/5/4/6, 3/4/5/8}
+    \foreach \t [count=\x from 0] in {\a,\b,\c}
+      \draw (\x,\y) -- node[below] {$\t$} (\x+1,\y);
+  \foreach \y/\a/\b/\c/\d in {0/5/8/7/9, 1/4/6/5/5, 2/6/9/3/7}
+    \foreach \t [count=\x from 0] in {\a,\b,\c,\d}
+      \draw (\x,\y) -- node[left] {$\t$} (\x,\y+1);
+  \foreach \x in {0,...,3} \foreach \y in {0,...,3}
+    \draw[fill=white] (\x,\y) circle[radius=0.2];
+  \node at (0,0) {$A$}; \node at (3,3) {$B$};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% 77701, 2020
+\begin{tikzpicture}[x=0.34cm, y=0.34cm, line join=round]
+  \coordinate[label=below:$I_1$] (I1) at (-9,0);
+  \coordinate[label=below:$I_2$] (I2) at (10,0);
+  \coordinate[label=below:$A$] (A) at (-3,0);
+  \coordinate[label=below:$B$] (B) at (0,0);
+  \coordinate[label=below:$C$] (C) at (4,0);
+  \coordinate[label=left:$F$] (F) at (0,7.600);
+  \coordinate (A1) at (intersection of I1--F and {-3,0}--{-3,1});
+  \coordinate (C1) at (intersection of I2--F and {4,0}--{4,1});
+  \coordinate (H) at (intersection of A1--I2 and C1--I1);
+  \draw[thin] (I1) -- (I2) (I1) -- (A1) (I2) -- (C1) (A1) -- (I2) (C1) -- (I1);
+  \draw[thin, gray] (H) -- (H |- B);
+  \draw[very thick] (A) -- (C) -- (C1) -- (F) -- (A1) -- (A) (B) -- (F);
+  \foreach \p in {I1,I2,A,B,C,F,A1,C1} \fill (\p) circle[radius=1.6pt];
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Problem 275F
+\begin{tikzpicture}[scale=1.35]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.3,0);
+  \coordinate (C) at (1.95,1.79);
+  \coordinate (E) at (C |- A);
+  \coordinate (D) at ({(1.95^2+1.79^2)/5.3},0); % AD = AC^2/AB
+  \pic[draw,thin,angle radius=12mm] {angle=A--C--D};
+  \pic[draw,thin,angle radius=12mm] {angle=C--B--A};
+  \draw (D) -- (C) -- (E);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \foreach \p/\pos in {A/left,B/right,C/above,D/below,E/below}
+    \node[point,label=\pos:$\p$] at (\p) {};
+\end{tikzpicture}

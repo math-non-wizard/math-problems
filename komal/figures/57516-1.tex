@@ -1,0 +1,16 @@
+% Problem 417F, first figure
+% The figure is wrong on purpose, as in the original: the perpendiculars at L and M
+% meet much higher, and SD passes on the other side of B.
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.41,0);
+  \coordinate (C) at (-.58,-1.68);
+  \coordinate (D) at (3.41,-1.78);
+  \coordinate (L) at (1.68,0);
+  \coordinate (M) at ($(C)!.52!(D)$);
+  \coordinate (S) at (1.6,2.98);
+  \foreach \p in {A,B,C,D,L,M} \draw[thin] (S) -- (\p);
+  \draw[thick] (A) -- (B) -- (D) -- (C) -- cycle;
+  \foreach \p/\pos in {A/above left,B/above right,C/left,D/right,L/above right,
+    M/below,S/above} \node[point,label=\pos:$\p$] at (\p) {};
+\end{tikzpicture}

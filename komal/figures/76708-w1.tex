@@ -1,0 +1,18 @@
+% 76708, 2017
+\begin{tikzpicture}[scale=4.6]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1,0);
+  \coordinate (C) at (1,1);
+  \coordinate (D) at (0,1);
+  \coordinate (P) at (0.5,0);
+  \coordinate (Q) at (1,0.5);
+  \coordinate (R) at (0.5,1);
+  \coordinate (S) at (0,0.5);
+  \coordinate (T) at (intersection of D--P and B--S);
+  \coordinate (V) at (intersection of B--R and D--Q);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (D) -- (P) (D) -- (Q) (B) -- (R) (B) -- (S);
+  \foreach \p/\pos in {A/below left, B/below right, C/above right, D/above left,
+      P/below, Q/right, R/above, S/left, T/below left, V/above right}
+    {\fill (\p) circle (0.45pt); \node[\pos] at (\p) {$\p$};}
+\end{tikzpicture}

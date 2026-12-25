@@ -1,0 +1,14 @@
+% 70436, 2002
+\begin{tikzpicture}[scale=1]
+\def\s{2.8}
+\coordinate (A) at (0,0); \coordinate (B) at (\s,0);
+\coordinate (D) at (0.31*\s,0.21*\s); \coordinate (C) at ($(B)+(D)$);
+\coordinate (E) at (0,\s); \coordinate (F) at ($(E)+(B)$);
+\coordinate (G) at ($(E)+(C)$); \coordinate (H) at ($(E)+(D)$);
+\draw[dashed] (A) -- (D) -- (C) (D) -- (H);
+\draw[thick,line join=round] (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle (E) -- (F) -- (G) (F) -- (B);
+\node[below left=-1pt] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$};
+\node[above right=-1pt] at (D) {$D$}; \node[left] at (E) {$E$};
+\node[below right=-1pt] at (F) {$F$};
+\node[above right=-1pt] at (G) {$G$}; \node[above] at (H) {$H$};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% 38993, 1953
+\begin{tikzpicture}[scale=4.2,line join=round]
+\coordinate (A) at (0.0000,0.0000);
+\coordinate (B) at (1.0000,0.0000);
+\coordinate (C) at (0.2100,-0.4700);
+\coordinate (D) at (-0.7900,-0.4700);
+\coordinate (E) at (1.0000,1.0000);
+\coordinate (F) at (0.0000,1.0000);
+\coordinate (M) at (0.0630,-0.1410);
+\coordinate (N) at (0.3000,0.7000);
+\draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(E)--(F)--(A);
+\draw (A)--(C) (F)--(B);
+\draw[very thick] (M)--(N);
+\foreach \p in {M,N} \node[point] at (\p) {};
+\node[above left=-1pt] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[below] at (D) {$D$};
+\node[above] at (E) {$E$};
+\node[above] at (F) {$F$};
+\node[below left=-1pt] at (M) {$M$};
+\node[above right=-1pt] at (N) {$N$};
+\path (A)--(M) node[midway,below left=-2pt] {$x$};
+\path (F)--(N) node[midway,above right=-2pt] {$x$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Problem 613F, first figure
+\begin{tikzpicture}[scale=.4,part/.style={fill=white,inner sep=1pt}]
+  \draw[very thin] (0,0) grid (24,9);
+  \draw[thick] (0,0) rectangle (24,9) (22,0) -- (22,9) (0,7) -- (22,2)
+    (22,0) -- (24,9);
+  \path (0,9) -- node[above] {22} (22,9) -- node[above] {2} (24,9)
+    -- node[right] {9} (24,0) -- node[below] {2} (22,0) -- node[below] {22} (0,0)
+    -- node[left] {7} (0,7) -- node[left] {2} (0,9);
+  \node[part] at (14.5,6.5) {I};
+  \node[part] at (22.65,6.5) {\footnotesize II};
+  \node[part] at (9.5,2.5) {III};
+  \node[part] at (23.3,2.5) {\footnotesize IV};
+  \node[part] at (21.5,5.5) {\footnotesize 7};
+  \node[part] at (21.5,1) {\footnotesize 2};
+\end{tikzpicture}

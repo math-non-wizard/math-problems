@@ -1,0 +1,29 @@
+% 77423, 2019
+\begin{tikzpicture}[scale=0.75]
+  % unit: radius of k1
+  \coordinate (O) at (0,0);
+  \coordinate (T) at (0,1);
+  \coordinate (P) at (-0.7822,-0.6230);
+  \coordinate (Q) at (0.6611,-0.7503);
+  \coordinate (U) at (-1.7241,-1.0235);
+  \coordinate (V) at (1.6149,-1.4107);
+  \begin{scope}
+    \clip (-4.6,-3.0) rectangle (6,2.6);
+    \draw (0,0) circle[radius=1];
+    \draw (0,3) circle[radius=2];
+    \draw (-2.7183,0.4167) circle[radius=1.75];
+    \draw (3.3941,0.2) circle[radius=2.4];
+    \draw (-0.2755,-3.1221) circle[radius=2.55];
+  \end{scope}
+  \foreach \p in {T,P,Q,U,V} \fill (\p) circle[radius=1.8pt];
+  \node[above] at (0.08,1) {$T$};
+  \node[below left=-1pt] at (P) {$P$};
+  \node[below=2pt] at (0.66,-0.75) {$Q$};
+  \node[above left=-1pt] at (U) {$U$};
+  \node[above right=-1pt] at (V) {$V$};
+  \node at (-0.4,0.35) {$k_1$};
+  \node at (-1.4,2.15) {$k_2$};
+  \node at (-3.9,0.75) {$k_3$};
+  \node at (3.0,1.9) {$k_4$};
+  \node at (-2.05,-2.55) {$k_5$};
+\end{tikzpicture}

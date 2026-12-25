@@ -1,0 +1,9 @@
+% 79736, 2025
+\begin{tikzpicture}[x=1.8cm,y=1.8cm]
+  % side s of a small square: its top left corner lies on the diagonal, s = 4/17
+  \def\s{0.235294}
+  \filldraw[fill=gray!12,thick] (0,0) rectangle (4,1);
+  \draw (0,0) -- (4,1);
+  \foreach \k in {0,...,3}
+    \filldraw[fill=blue!45,draw=blue!70!black,thick] ({4-\s},\k*\s) rectangle (4,{(\k+1)*\s});
+\end{tikzpicture}

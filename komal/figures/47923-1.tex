@@ -1,0 +1,42 @@
+% 47923, 1966
+\begin{tikzpicture}[x=0.0115cm,y=-0.0115cm,>=stealth,
+  axis/.style={line width=2.2pt},hid/.style={thin,dashed}]
+  % parallel projection of a regular tetrahedron
+  \coordinate (F) at (252,44);
+  \coordinate (B) at (32,404);
+  \coordinate (K) at (120,593);
+  \coordinate (J) at (580,482);
+  \coordinate (O) at ($0.25*(F)+0.25*(B)+0.25*(K)+0.25*(J)$);
+  \coordinate (Mb) at ($(F)!0.5!(B)$);
+  \coordinate (Mk) at ($(F)!0.5!(K)$);
+  \coordinate (Mj) at ($(F)!0.5!(J)$);
+  \coordinate (Nb) at ($(K)!0.5!(J)$);
+  \coordinate (Nk) at ($(B)!0.5!(J)$);
+  \coordinate (Nj) at ($(B)!0.5!(K)$);
+  % ends of the axes
+  \coordinate (Tb) at ($(O)!1.80!(Mb)$);
+  \coordinate (Tk) at ($(O)!3.06!(Mk)$);
+  \coordinate (Tj) at ($(O)!1.62!(Mj)$);
+  \coordinate (Eb) at ($(O)!1.39!(Nb)$);
+  \coordinate (Ek) at ($(O)!3.30!(Nk)$);
+  \coordinate (Ej) at ($(O)!1.30!(Nj)$);
+  \coordinate (X) at (intersection of O--Ek and K--J);
+  \draw[hid] (B)--(J);
+  \draw (F)--(B)--(K)--(J)--cycle;
+  \draw[white,line width=7pt] ($(Mk)!0.2!(Tk)$)--($(Mk)!0.8!(Tk)$);
+  \draw (F)--(K);
+  \draw[hid] (Mb)--(Nb) (Mk)--(X) (Mj)--(Nj);
+  \draw[axis,->] (Mb)--(Tb);
+  \draw[axis,->] (Mk)--(Tk);
+  \draw[axis,->] (Mj)--(Tj);
+  \draw[axis] (Nb)--(Eb) (X)--(Ek) (Nj)--(Ej);
+  \foreach \p in {O,Mb,Mk,Mj,Nb,Nk,Nj} \node[point] at (\p) {};
+  \node[above] at (F) {$F$};
+  \node[left] at (B) {$B$};
+  \node[below] at (K) {$K$};
+  \node[right] at (J) {$J$};
+  \node at (246,338) {$O$};
+  \node at (105,120) {$b$};
+  \node at (70,246) {$k$};
+  \node at (492,240) {$j$};
+\end{tikzpicture}

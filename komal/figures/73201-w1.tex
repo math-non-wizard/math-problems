@@ -1,0 +1,18 @@
+% 73201, 2008
+\begin{tikzpicture}[scale=4.5]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (1,1);
+\coordinate (D) at (0,1);
+\coordinate (K) at (0.61,0);
+\coordinate (L) at (0.61,1);
+\coordinate (M) at (1,0.39);
+\coordinate (N) at (0,0.39);
+\coordinate (P) at (0.61,0.39);
+\coordinate (Q) at (intersection of B--N and D--K);
+\draw (A)--(B)--(C)--(D)--cycle (K)--(L) (N)--(M) (B)--(N) (D)--(K);
+\foreach \p in {A,B,C,D,K,L,M,N,P,Q} \fill (\p) circle (0.4pt);
+\foreach \p/\a in {A/below,K/below,B/below,D/above,L/above,C/above,N/left,M/right,P/above left}
+  \node[\a] at (\p) {$\p$};
+\node[below left] at (Q) {$Q$};
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+% Problem 294F
+\begin{tikzpicture}[ball/.style={circle,draw,inner sep=0pt,minimum size=2.6mm}]
+  \def\al{60.5} \def\be{44} % the angles of inclination
+  \coordinate (O) at (0,0);
+  % The points of the planes at A, B, M, N; N is at such a height that the
+  % centers of the two balls are on a horizontal line.
+  \coordinate (A) at (\al:3.6);
+  \coordinate (B) at (180-\be:3.6);
+  \coordinate (M) at (\al:1.8);
+  \coordinate (N) at (180-\be:{(1.8*sin(\al)+.13*cos(\al)-.13*cos(\be))/sin(\be)});
+  \draw[thick] (-4,0) -- (3,0) (O) -- (\al:4.4) (O) -- (180-\be:4.6);
+  \draw[thin] (.8,0) arc[start angle=0,end angle=\al,radius=.8]
+    (180-\be:1.2) arc[start angle=180-\be,end angle=180,radius=1.2]
+    (\al:.6) arc[start angle=\al,end angle=180-\be,radius=.6];
+  \node at (\al/2:.52) {$\alpha$};
+  \node at (180-\be/2:.9) {$\beta$};
+  \node at ({(180+\al-\be)/2}:.87) {$\varphi$};
+  \node[ball] at ($(A)+(\al+90:1.3mm)$) {};
+  \node[ball] at ($(B)+(90-\be:1.3mm)$) {};
+  \node[ball,fill] (m) at ($(M)+(\al+90:1.3mm)$) {};
+  \node[ball,fill] (n) at ($(N)+(90-\be:1.3mm)$) {};
+  \draw[dashed] (m) -- (n);
+  \node[below right] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (M) {$M$};
+  \node[below left] at (N) {$N$};
+  \node[below] at (O) {$O$};
+\end{tikzpicture}

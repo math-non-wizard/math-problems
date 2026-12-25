@@ -1,0 +1,12 @@
+% 75179, 2013
+\begin{tikzpicture}[x=1.4mm, y=1.4mm]
+  % semicircle: centre (0,0), radius 20; inner arc: centre (15,0), radius 25
+  \foreach \s in {1,-1} {
+    \filldraw[fill=gray!80] (-12.8571,\s*9.0351) circle (4.2857);
+    \draw (-8.6170,\s*14.8022) circle (2.8723);
+    \draw (-5.0380,\s*17.6143) circle (1.6793);
+  }
+  \draw (-15,0) circle (5);
+  \draw[thick] (0,20) arc[start angle=90, end angle=270, radius=20];
+  \draw[thick] (0,20) arc[start angle=126.87, end angle=233.13, radius=25];
+\end{tikzpicture}

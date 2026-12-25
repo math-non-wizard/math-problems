@@ -1,0 +1,14 @@
+% Problem 2821F (Hungarian Problem Book II, Figures 48 and 49)
+\begin{tikzpicture}[scale=1.9]
+  % k = 1 joins each division point to the next, k = 3 to the next but two.
+  \foreach \k/\shift/\fig in {1/0/48,3/3.1/49} {
+    \begin{scope}[xshift=\shift cm]
+      \draw[thin] (0,0) circle[radius=1];
+      \foreach \n [count=\i from 0] in {A,...,J} {
+        \draw[very thick] (108-36*\i:1) -- (108-36*\i-36*\k:1);
+        \node at (108-36*\i:1.17) {$\n$};
+      }
+      \node at (0,-1.5) {Figure \fig};
+    \end{scope}
+  }
+\end{tikzpicture}

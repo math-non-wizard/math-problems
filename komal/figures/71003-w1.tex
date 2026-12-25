@@ -1,0 +1,13 @@
+% 71003, 2004
+\begin{tikzpicture}[scale=0.035]
+  \coordinate (A) at (0,0); \coordinate (B) at (55,-21);
+  \coordinate (D) at (100,58); \coordinate (C) at ($(B)+(D)$);
+  \coordinate (E) at (0,48); \coordinate (F) at ($(B)+(E)$);
+  \coordinate (G) at ($(C)+(E)$); \coordinate (H) at ($(D)+(E)$);
+  \draw[dashed] (A) -- (D) -- (C) (D) -- (H);
+  \draw[thick] (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle (E) -- (F) -- (G) (B) -- (F);
+  \node[left] at (A) {$A$}; \node[below] at (B) {$B$};
+  \node[right] at (C) {$C$}; \node[above left=-2pt] at (D) {$D$};
+  \node[left] at (E) {$E$}; \node[below right=-2pt] at (F) {$F$};
+  \node[right] at (G) {$G$}; \node[above] at (H) {$H$};
+\end{tikzpicture}

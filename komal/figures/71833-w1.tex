@@ -1,0 +1,7 @@
+% 71833, 2006
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+  \foreach \x/\y in {0/0, 1/0, 2/0, 1/1, 2/1}
+    \draw[gray,thin] (\x,\y) rectangle ++(1,1);
+  \draw[very thick] (0,0) -- (3,0) -- (3,2) -- (1,2) -- (1,1) -- (0,1) -- cycle;
+  \node at (0.5,0.5) {1};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% 71062, 2004
+\begin{tikzpicture}[scale=0.5]
+  % right angle at D in triangle ADB (5-12-13) and at C in BCD (3-4-5)
+  \coordinate (A) at (0,0); \coordinate (D) at (-2:12);
+  \coordinate (B) at ($(D)+(-92:5)$);
+  % DC = 3 at angle atan(4/3) from DB, towards A
+  \coordinate (C) at ($(D)+(-145.13:3)$);
+  \draw[thick] (A) -- node[above] {$12$} (D) -- node[below right=-2pt] {$3$} (C)
+    -- node[right] {$4$} (B) -- node[below left=-1pt] {$13$} cycle;
+  \node[left] at (A) {$A$}; \node[below right=-1pt] at (B) {$B$};
+  \node[left=1pt] at (C) {$C$}; \node[right] at (D) {$D$};
+\end{tikzpicture}

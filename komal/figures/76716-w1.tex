@@ -1,0 +1,19 @@
+% 76716, 2017
+\begin{tikzpicture}[x=0.035cm,y=0.035cm]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (92,-18);
+  \coordinate (D) at (43,26);
+  \coordinate (C) at ($(B)+(D)$);
+  \foreach \p in {A,B,C,D} \coordinate (\p') at ($(\p)+(0,91)$);
+  \draw[dashed] (A) -- (D) -- (C) (D) -- (D');
+  \draw[thick] (A) -- (B) -- (C) -- (C') -- (D') -- (A') -- cycle;
+  \draw[thick] (A') -- (B') -- (C') (B) -- (B');
+  \node[below] at (A) {$A$};
+  \node[below] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[left] at (A') {$A'$};
+  \node[above] at (B') {$B'$};
+  \node[right] at (C') {$C'$};
+  \node[above] at (D') {$D'$};
+\end{tikzpicture}

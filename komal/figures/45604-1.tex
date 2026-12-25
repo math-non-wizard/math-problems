@@ -1,0 +1,23 @@
+% 45604, 1950
+\begin{tikzpicture}[scale=4,line join=round]
+\coordinate (A) at (-0.3000,-0.5500);
+\coordinate (B) at (0.7000,-0.5500);
+\coordinate (C) at (1.0000,0.0000);
+\coordinate (D) at (0.0000,0.0000);
+\coordinate (E) at (0.0000,1.0000);
+\coordinate (F) at (1.0000,1.0000);
+\coordinate (G) at (0.2000,-1.0500);
+\coordinate (H) at (0.6500,1.2750);
+\coordinate (K) at (0.6500,-0.2250);
+\draw[thick] (A)--(B)--(C)--(D)--cycle (C)--(F)--(E)--(D) (A)--(G)--(B) (E)--(H)--(F);
+\draw[dashed] (G)--(K)--(H) (D)--(K)--(C);
+\node[left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[left] at (E) {$E$};
+\node[right] at (F) {$F$};
+\node[below] at (G) {$G$};
+\node[above] at (H) {$H$};
+\node[below right=0pt] at (K) {$K$};
+\end{tikzpicture}

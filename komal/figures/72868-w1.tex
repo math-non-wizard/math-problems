@@ -1,0 +1,12 @@
+% 72868, 2006
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,line join=round]
+  % one unit = 2 m
+  \draw (-2,-4) rectangle (2,0);
+  \foreach \s in {1,-1} {
+    \begin{scope}[xscale=\s]
+      \draw (2,0) -- (4,2) -- (2,4) -- (0,2) -- cycle;
+      \draw (4,2) rectangle (6,4);
+      \draw (2,4) rectangle (4,6);
+    \end{scope}
+  }
+\end{tikzpicture}

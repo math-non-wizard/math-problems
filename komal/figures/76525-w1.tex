@@ -1,0 +1,11 @@
+% 76525, 2017
+\begin{tikzpicture}[scale=2.6]
+  \foreach \i in {0,...,4} {
+    \coordinate (T\i) at ({90-72*\i}:1);
+    \coordinate (I\i) at ({-90-72*\i}:0.381966);
+  }
+  \draw (T0) -- (T2) -- (T4) -- (T1) -- (T3) -- cycle;
+  \foreach \i in {0,...,4}
+    \foreach \p in {T\i, I\i}
+      \draw[fill=white] (\p) circle (0.175);
+\end{tikzpicture}

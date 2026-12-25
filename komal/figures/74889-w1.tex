@@ -1,0 +1,10 @@
+% 74889, 2011
+\begin{tikzpicture}[x={(0.85cm,0.03cm)}, y={(-0.14cm,-1cm)}, z={(0.585cm,-0.325cm)}, line join=round]
+\foreach \a/\b/\c in {2/4/0,2/3/0,2/2/0,2/1/0,0/2/-1,2/0/0,1/2/0,0/4/0,2/2/1,0/3/0,0/2/0,0/1/0,0/0/0} {
+  \begin{scope}[shift={(\a,\b,\c)}]
+    \filldraw[fill=white] (0,0,0) -- (1,0,0) -- (1,0,1) -- (0,0,1) -- cycle;
+    \filldraw[fill=white] (0,0,0) -- (0,0,1) -- (0,1,1) -- (0,1,0) -- cycle;
+    \filldraw[fill=white] (0,0,1) -- (1,0,1) -- (1,1,1) -- (0,1,1) -- cycle;
+  \end{scope}
+}
+\end{tikzpicture}

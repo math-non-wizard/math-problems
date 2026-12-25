@@ -1,0 +1,12 @@
+% 77686, 2020
+\begin{tikzpicture}[scale=1.25]
+  % side 3; the inner point is (2,1)
+  \coordinate (I) at (2,1);
+  \draw (0,0) rectangle (3,3);
+  \draw (2,3) -- (I) -- (3,1) (0,2) -- (I) -- (1,0);
+  \draw (2.28,3) arc[start angle=0, end angle=-90, radius=0.28];
+  \fill (2.11,2.89) circle[radius=0.8pt];
+  \draw (3,1.28) arc[start angle=90, end angle=180, radius=0.28];
+  \fill (2.89,1.11) circle[radius=0.8pt];
+  \node at (2.2,0.48) {$24$};
+\end{tikzpicture}

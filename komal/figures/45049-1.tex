@@ -1,0 +1,10 @@
+% 45049, 1991
+\begin{tikzpicture}[scale=1.8]
+\begin{scope}
+\clip (-0.685,1.842) -- (1.592,0.785) -- (0.535,-1.492) -- (-1.742,-0.435) -- cycle;
+\foreach \c in {-3.4,-3.24,...,3.4} \draw[semithick] (-2,{\c+2}) -- (2,{\c-2});
+\end{scope}
+\fill[white] (-1.26,-1.26) rectangle (1.26,1.26);
+\draw[very thick] (-1.26,-1.26) rectangle (1.26,1.26);
+\draw[very thick, line join=round] (-0.685,1.842) -- (1.592,0.785) -- (0.535,-1.492) -- (-1.742,-0.435) -- cycle;
+\end{tikzpicture}
