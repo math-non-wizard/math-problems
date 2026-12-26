@@ -37,12 +37,14 @@ rise and set on 19 May, when the declination of the sun is $\delta
 the Earth about its axis?
 
 % Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=57146
-\problem{27F}{5}
-Solve the system of equations
-\[a=\frac{ax+cy}{bz+1},\]
-\[b=\frac{bx+y}{bz+1},\]
-\[c=\frac{az+c}{bz+1}\]
-for $x$, $y$ and $z$, if $a\lessgtr bc$.
+\problem{27F}{5} % pdf and MathML of the original is different
+Solve the system of equations % system of equation always in the align* env
+\begin{align*}
+	a&=\frac{ax+cy}{bz+1}\\
+	b&=\frac{bx+y}{bz+1}\\
+	c&=\frac{az+c}{bz+1}
+\end{align*}
+for $x$, $y$ and $z$, if $a \neq bc$.% \lessgtr is just stupid
 
 % Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=57147
 \problem{28F}{6}
@@ -50,8 +52,11 @@ Given two lines in the plane; on one of them there are four points: $A$, $B$,
 $C$ and $D$; on the other one also four points: $A'$, $B'$, $C'$ and $D'$.
 Construct a point $X$ on the first line and a point $X'$ on the second line such
 that
-\[AX:BX=A'X':B'X',\]
-\[CX:DX=C'X':D'X'.\]
+\[
+	\frac{AX}{BX}=\frac{A'X'}{B'X'} \quad \text{and} \quad
+	\frac{CX}{DX}=\frac{C'X'}{D'X'}
+\]
+
 
 % Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=57148
 \problem{29F}{7}
@@ -86,7 +91,9 @@ station. How far are the villages from each other?
 % Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=57152
 \problem{33F}{11}
 What values must be given to $x$ so that
-\[\frac{4x^{4}-20x^{2}+18}{x^{4}-5x^{2}+4}<3?\]
+\[
+	\frac{4x^{4}-20x^{2}+18}{x^{4}-5x^{2}+4}<3
+\]
 
 % Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=57153
 \problem{34F}{12}
@@ -98,8 +105,10 @@ this symbol take when the letters $A$, $B$, $C$ and $D$ in it are permuted?
 % Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=57154
 \problem{35F}{1}
 Solve the following system of equations:
-\[\left(x^{2}+y^{2}\right)\left(x^{3}+y^{3}\right)=455,\]
-\[\left(x+y\right)=5\]
+\begin{align*}
+	\left(x^{2}+y^{2}\right)\left(x^{3}+y^{3}\right)&=455\\
+	\left(x+y\right)&=5
+\end{align*}
 
 % Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=57155
 \problem{36F}{2}
@@ -240,9 +249,11 @@ Given the ellipse with equation $x^{2}+4y^{2}-25=0$. Given further the point
 $P_{0}$ with coordinates $x_{0}=8$, $y_{0}=3$. If this point is joined to an
 arbitrary point $P'$ of the plane, with coordinates $x'$ and $y'$, the joining
 line intersects the ellipse at two points whose coordinates are
-\[x_{k}=\frac{8m_{k}+x'}{m_{k}+1},\ y_{k}=\frac{8m_{k}+y'}{m_{k}+1}\]
-\[\left(k=1\ \text{and}\ 2\right);\]
-what is the locus of the points $P'$ for which $m_{2}=m_{1}$?
+\[
+	x_{k}=\frac{8m_{k}+x'}{m_{k}+1},\quad
+	y_{k}=\frac{8m_{k}+y'}{m_{k}+1}
+\]
+(for \(k = 1, 2\)). What is the locus of the points $P'$ for which $m_{2}=m_{1}$?
 
 % Hungarian original: https://db.komal.hu/KomalHU/feladat.phtml?id=57174
 \problem{55F}{14}
